@@ -1,58 +1,71 @@
-"""
-Script untuk membuat notebook import_bigquery_fif_inovasi.ipynb
-"""
+"""Bangun notebook dari sel Markdown dan kode di bawah ini."""
 
 import json
-import pathlib
+from pathlib import Path
 
 cells = []
 
-def md(text: str):
-    lines = text.strip().split("\n")
-    source = [l + "\n" for l in lines[:-1]] + [lines[-1]]
-    cells.append({
-        "cell_type": "markdown",
-        "metadata": {},
-        "source": source
-    })
 
-def code(code_text: str):
-    lines = code_text.strip().split("\n")
-    source = [l + "\n" for l in lines[:-1]] + [lines[-1]]
-    cells.append({
-        "cell_type": "code",
-        "execution_count": None,
-        "metadata": {},
-        "outputs": [],
-        "source": source
-    })
+# Simpan narasi dengan pengenal yang stabil untuk setiap sel.
+def md(cell_id, source):
+    cells.append(dict(cell_type="markdown", id=cell_id, metadata={}, source=source.splitlines(True)))
 
-# --- Header Notebook ---
-md("""# Pipeline Import Star Schema ke Google BigQuery
+
+# Periksa sintaks Python sebelum menyimpan sel kode.
+def code(cell_id, source):
+    compile(source, cell_id, "exec")
+    cells.append(dict(cell_type="code", id=cell_id, metadata={}, source=source.splitlines(True),
+                      execution_count=None, outputs=[]))
+
+md("6cfcccdd", r'''# Pemuatan gudang data inovasi FIF ke BigQuery
 Notebook ini memuat data warehouse Star Schema dari file Excel ke Google BigQuery menggunakan Service Account.
 
 Spesifikasi:
 - Project ID: tubes-dwh
 - Dataset ID: tubes-dwh.fif_inovasi (fif_inovasi)
 - Lokasi Dataset: US
-- File Input: star_schema_fif_inovasi.xlsx (14 tabel: 9 dimensi, 5 fakta)
-- Kredensial: Service Account JSON""")
+- File Input: star_schema_fif_inovasi.xlsx (13 tabel: 9 dimensi, 4 fakta)
+- Kredensial: Service Account JSON''')
 
-# --- 1. Install Library ---
-md("""## 1. Install library
-Menginstall paket yang dibutuhkan untuk koneksi Google Cloud BigQuery, manipulasi data, dan pembacaan file Excel.""")
+md("7f93fb7c", r'''## 1. Pemasangan pustaka
+Sel ini memasang paket yang dibutuhkan untuk koneksi Google Cloud BigQuery, manipulasi data, dan pembacaan file Excel.''')
 
-code("""# Install library pendukung
-!pip -q install --upgrade google-cloud-bigquery pandas==2.2.3 openpyxl pyarrow db-dtypes
+code("9dcd4020", r'''import subprocess
+import sys
+
+subprocess.check_call([
+    sys.executable, "-m", "pip", "install", "--quiet", "google-cloud-bigquery",
+    "pandas==2.2.3", "openpyxl", "pyarrow", "db-dtypes",
+])
 
 import pandas as pd
-print("Pandas version:", pd.__version__)""")
+print("Versi pandas:", pd.__version__)
 
-# --- 2. Autentikasi Service Account ---
-md("""## 2. Autentikasi Menggunakan Service Account
-Koneksi ke BigQuery menggunakan kredensial Service Account. File JSON dapat dibaca langsung dari path lokal atau diunggah jika dijalankan pada Google Colab.""")
+from html import escape
+from IPython.display import display
 
-code("""import os
+# Sajikan tabel dengan judul, label kolom, dan ruang gulir untuk kolom yang lebar.
+def tampilkan_tabel(data, judul):
+    tabel = data.copy()
+    tabel.columns = [str(k).replace("_", " ").capitalize() for k in tabel.columns]
+    gaya = (
+        tabel.style.hide(axis="index")
+        .format(na_rep="—", precision=2, decimal=",", escape="html")
+        .set_caption(escape(judul))
+        .set_table_styles([
+            {"selector": "caption", "props": "caption-side:top;text-align:left;font-weight:600;padding:8px 0"},
+            {"selector": "th", "props": "position:sticky;top:0;background:#244667;color:white;text-align:left;padding:7px 10px"},
+            {"selector": "td", "props": "color:#172e42;background:#fff;padding:6px 10px;vertical-align:top;border-bottom:1px solid #d6e1ea;min-width:5em;max-width:32em;white-space:normal;overflow-wrap:anywhere"},
+            {"selector": "tbody tr:nth-child(even) td", "props": "background:#eef4f8"},
+        ])
+    )
+    html = '<div style="max-width:100%;max-height:32rem;overflow:auto">' + gaya.to_html() + '</div>'
+    display({"text/html": html, "text/plain": judul + "\n" + tabel.to_string(index=False)}, raw=True)''')
+
+md("d9ab9aa4", r'''## 2. Autentikasi Menggunakan Service Account
+Koneksi ke BigQuery menggunakan kredensial Service Account. File JSON dapat dibaca langsung dari path lokal atau diunggah jika dijalankan pada Google Colab.''')
+
+code("677f30f1", r'''import os
 import json
 import pathlib
 from google.cloud import bigquery
@@ -113,13 +126,12 @@ print("Autentikasi Service Account berhasil.")
 print("Service Account:", sa_info.get("client_email"))
 print("Project tujuan :", PROJECT_ID)
 print("Dataset tujuan :", f"{PROJECT_ID}.{DATASET_ID}")
-print("Location       :", LOCATION)""")
+print("Location       :", LOCATION)''')
 
-# --- 3. Upload / Baca File Excel Hasil Transformasi ---
-md("""## 3. Upload Excel hasil transformasi
-Membaca file Excel Star Schema yang memuat 14 tabel (9 tabel dimensi dan 5 tabel fakta).""")
+md("3891c5e5", r'''## 3. Pembacaan hasil transformasi
+Membaca file Excel Star Schema yang memuat 13 tabel (9 tabel dimensi dan 4 tabel fakta).''')
 
-code("""# Path default file Excel
+code("df366701", r'''# Path default file Excel
 POSSIBLE_EXCEL_PATHS = [
     "output/datawarehouse/excel/star_schema_fif_inovasi.xlsx",
     "../output/datawarehouse/excel/star_schema_fif_inovasi.xlsx",
@@ -147,7 +159,7 @@ if not EXCEL_FILE or not os.path.exists(EXCEL_FILE):
 
 print("File yang digunakan:", EXCEL_FILE)
 
-# Daftar 14 tabel yang harus tersedia dalam workbook
+# Daftar 13 tabel yang harus tersedia dalam workbook
 expected_sheets = [
     "dim_waktu",
     "dim_inovasi",
@@ -161,7 +173,6 @@ expected_sheets = [
     "fact_ki",
     "fact_startup",
     "fact_kolaborasi",
-    "fact_hibah",
     "fact_pkm"
 ]
 
@@ -175,15 +186,15 @@ dataframes = {
     for sheet in expected_sheets
 }
 
-print("Daftar tabel yang berhasil dimuat:")
-for name, df in dataframes.items():
-    print(f"- {name:<26}: {df.shape[0]:>3} baris, {df.shape[1]:>2} kolom")""")
+tampilkan_tabel(pd.DataFrame(
+    [(nama, len(df), len(df.columns)) for nama, df in dataframes.items()],
+    columns=["Nama tabel", "Jumlah baris", "Jumlah kolom"],
+), "Tabel dari buku kerja")''')
 
-# --- 4. Periksa Struktur Kolom dan Kualitas Data ---
-md("""## 4. Periksa struktur kolom dan kualitas data
-Tahap ini memastikan file yang dimuat sesuai dengan struktur Star Schema, surrogate key bersifat unik dan tidak null, serta foreign key pada fact table memiliki referensi yang valid pada tabel dimensi.""")
+md("2b4548cb", r'''## 4. Periksa struktur kolom dan kualitas data
+Tahap ini memastikan file yang dimuat sesuai dengan struktur Star Schema, surrogate key bersifat unik dan tidak null, serta foreign key pada fact table memiliki referensi yang valid pada tabel dimensi.''')
 
-code("""# Definisi kolom yang diharapkan per tabel
+code("d3fda78d", r'''# Definisi kolom yang diharapkan per tabel
 expected_columns = {
     "dim_waktu": ["id_waktu", "bulan", "semester", "tahun", "tahun_akademik", "triwulan"],
     "dim_inovasi": ["id_inovasi", "judul_inovasi", "kategori_inovasi", "bidang_inovasi"],
@@ -208,10 +219,6 @@ expected_columns = {
         "id_program_studi", "jumlah_kolaborasi", "indikator_terkomersialisasi",
         "nama_kontributor", "nama_mitra_text"
     ],
-    "fact_hibah": [
-        "id_fakta_hibah", "id_waktu_penerimaan", "id_mitra", "id_inovasi",
-        "jumlah_hibah", "nilai_hibah", "objek_komersialisasi_text", "nama_pemilik_ki", "kategori_ki"
-    ],
     "fact_pkm": [
         "id_fakta_penelitian", "id_waktu", "id_program_studi", "id_jenis_kegiatan",
         "id_inovasi", "id_tim_startup", "jumlah_kegiatan", "indikator_bermuara_startup",
@@ -224,8 +231,8 @@ for table, cols in expected_columns.items():
     actual = list(dataframes[table].columns)
     if actual != cols:
         raise ValueError(
-            f"Struktur kolom {table} tidak sesuai.\\n"
-            f"Seharusnya: {cols}\\n"
+            f"Struktur kolom {table} tidak sesuai.\n"
+            f"Seharusnya: {cols}\n"
             f"Ditemukan : {actual}"
         )
 
@@ -243,7 +250,6 @@ surrogate_keys = [
     ("fact_ki", "id_fakta_ki"),
     ("fact_startup", "id_fakta_startup"),
     ("fact_kolaborasi", "id_fakta_kolaborasi"),
-    ("fact_hibah", "id_fakta_hibah"),
     ("fact_pkm", "id_fakta_penelitian")
 ]
 
@@ -262,8 +268,6 @@ fk_validations = [
     ("fact_startup", "id_status_pendanaan", "dim_status_pendanaan", "id_status_pendanaan"),
     ("fact_kolaborasi", "id_waktu_mulai", "dim_waktu", "id_waktu"),
     ("fact_kolaborasi", "id_inovasi", "dim_inovasi", "id_inovasi"),
-    ("fact_hibah", "id_waktu_penerimaan", "dim_waktu", "id_waktu"),
-    ("fact_hibah", "id_inovasi", "dim_inovasi", "id_inovasi"),
     ("fact_pkm", "id_waktu", "dim_waktu", "id_waktu"),
     ("fact_pkm", "id_jenis_kegiatan", "dim_jenis_kegiatan", "id_jenis_kegiatan")
 ]
@@ -275,13 +279,12 @@ for f_tbl, f_col, d_tbl, d_col in fk_validations:
     if invalid:
         raise ValueError(f"Foreign key {f_tbl}.{f_col} tidak valid terhadap {d_tbl}.{d_col}: {invalid}")
 
-print("Validasi struktur, surrogate key, dan foreign key berhasil.")""")
+print("Validasi struktur, surrogate key, dan foreign key berhasil.")''')
 
-# --- 5. Buat atau Verifikasi Dataset BigQuery ---
-md("""## 5. Buat atau verifikasi dataset BigQuery
-Memastikan dataset target sudah tersedia pada project BigQuery dengan lokasi yang sesuai.""")
+md("1d783335", r'''## 5. Buat atau verifikasi dataset BigQuery
+Memastikan dataset target sudah tersedia pada project BigQuery dengan lokasi yang sesuai.''')
 
-code("""dataset_ref = bigquery.Dataset(f"{PROJECT_ID}.{DATASET_ID}")
+code("47789a40", r'''dataset_ref = bigquery.Dataset(f"{PROJECT_ID}.{DATASET_ID}")
 dataset_ref.location = LOCATION
 
 try:
@@ -295,13 +298,12 @@ except Exception:
         raise RuntimeError(
             f"Gagal mengakses atau membuat dataset {PROJECT_ID}.{DATASET_ID}. "
             "Periksa Project ID, BigQuery API, izin akun, dan LOCATION."
-        ) from exc""")
+        ) from exc''')
 
-# --- 6. Tentukan Skema BigQuery ---
-md("""## 6. Tentukan skema BigQuery
-Skema didefinisikan secara eksplisit untuk menjamin konsistensi tipe data di BigQuery tanpa bergantung pada inferensi otomatis.""")
+md("dddf72e7", r'''## 6. Tentukan skema BigQuery
+Skema didefinisikan secara eksplisit untuk menjamin konsistensi tipe data di BigQuery tanpa bergantung pada inferensi otomatis.''')
 
-code("""SCHEMAS = {
+code("4740b2ac", r'''SCHEMAS = {
     "dim_waktu": [
         bigquery.SchemaField("id_waktu", "INT64", mode="REQUIRED"),
         bigquery.SchemaField("bulan", "INT64", mode="NULLABLE"),
@@ -397,17 +399,6 @@ code("""SCHEMAS = {
         bigquery.SchemaField("nama_kontributor", "STRING", mode="NULLABLE"),
         bigquery.SchemaField("nama_mitra_text", "STRING", mode="NULLABLE"),
     ],
-    "fact_hibah": [
-        bigquery.SchemaField("id_fakta_hibah", "INT64", mode="REQUIRED"),
-        bigquery.SchemaField("id_waktu_penerimaan", "INT64", mode="NULLABLE"),
-        bigquery.SchemaField("id_mitra", "INT64", mode="NULLABLE"),
-        bigquery.SchemaField("id_inovasi", "INT64", mode="NULLABLE"),
-        bigquery.SchemaField("jumlah_hibah", "INT64", mode="NULLABLE"),
-        bigquery.SchemaField("nilai_hibah", "FLOAT64", mode="NULLABLE"),
-        bigquery.SchemaField("objek_komersialisasi_text", "STRING", mode="NULLABLE"),
-        bigquery.SchemaField("nama_pemilik_ki", "STRING", mode="NULLABLE"),
-        bigquery.SchemaField("kategori_ki", "STRING", mode="NULLABLE"),
-    ],
     "fact_pkm": [
         bigquery.SchemaField("id_fakta_penelitian", "INT64", mode="REQUIRED"),
         bigquery.SchemaField("id_waktu", "INT64", mode="NULLABLE"),
@@ -423,13 +414,12 @@ code("""SCHEMAS = {
     ]
 }
 
-print(f"Skema eksplisit telah didefinisikan untuk {len(SCHEMAS)} tabel.")""")
+print(f"Skema eksplisit telah didefinisikan untuk {len(SCHEMAS)} tabel.")''')
 
-# --- 7. Upload Tabel ke BigQuery ---
-md("""## 7. Upload tabel ke BigQuery
-Memuat tabel dimensi terlebih dahulu, kemudian tabel fakta. Operasi menggunakan WRITE_TRUNCATE untuk mengganti isi tabel jika sudah ada.""")
+md("11497b0e", r'''## 7. Pemuatan tabel ke BigQuery
+Memuat tabel dimensi terlebih dahulu, kemudian tabel fakta. Operasi menggunakan WRITE_TRUNCATE untuk mengganti isi tabel jika sudah ada.''')
 
-code("""LOAD_ORDER = [
+code("58d6c7b2", r'''LOAD_ORDER = [
     # Dimensi
     "dim_waktu",
     "dim_inovasi",
@@ -444,7 +434,6 @@ code("""LOAD_ORDER = [
     "fact_ki",
     "fact_startup",
     "fact_kolaborasi",
-    "fact_hibah",
     "fact_pkm"
 ]
 
@@ -483,30 +472,28 @@ for table_name in LOAD_ORDER:
         "baris_dimuat": destination_table.num_rows,
         "status": "Sukses"
     })
-    print(f"Berhasil memuat {table_name:<26}: {destination_table.num_rows:>3} baris")
 
 summary_df = pd.DataFrame(load_results)
-print("\\nProses pemuatan seluruh tabel selesai.")""")
+tampilkan_tabel(summary_df, "Hasil pemuatan tabel ke BigQuery")''')
 
-# --- 8. Verifikasi Tabel di BigQuery ---
-md("""## 8. Verifikasi tabel di BigQuery
-Memeriksa jumlah baris yang tersimpan pada masing-masing tabel langsung melalui query BigQuery.""")
+md("836fb5f7", r'''## 8. Verifikasi tabel di BigQuery
+Memeriksa jumlah baris yang tersimpan pada masing-masing tabel langsung melalui query BigQuery.''')
 
-code("""union_queries = [
+code("eac1e650", r'''union_queries = [
     f"SELECT '{tbl}' AS nama_tabel, COUNT(*) AS jumlah_record FROM `{PROJECT_ID}.{DATASET_ID}.{tbl}`"
     for tbl in LOAD_ORDER
 ]
-verification_sql = "\\nUNION ALL\\n".join(union_queries) + "\\nORDER BY nama_tabel"
+verification_sql = "\nUNION ALL\n".join(union_queries) + "\nORDER BY nama_tabel"
 
 verification_df = client.query(verification_sql).to_dataframe(create_bqstorage_client=False)
-display(verification_df)""")
+tampilkan_tabel(verification_df, "Jumlah baris di BigQuery")''')
 
-# --- 9. Contoh Query Analitik JOIN Star Schema ---
-md("""## 9. Contoh query JOIN Star Schema
-Pengujian query analitik yang menggabungkan tabel fakta dengan tabel dimensi yang bersesuaian.""")
+md("a79bf312", r'''## 9. Analisis tabel fakta dan dimensi
 
-code("""# Query 1: Analisis Kekayaan Intelektual berdasarkan Kategori dan Status Implementasi
-query_ki = f\"\"\"
+Jumlah KI dihitung menurut jenis karya, status DJKI, dan status implementasi.''')
+
+code("447cf129", r'''# Query 1: Analisis Kekayaan Intelektual berdasarkan Kategori dan Status Implementasi
+query_ki = f"""
 SELECT
     j.nama_jenis_ki AS jenis_ki,
     s.nama_status AS status_djki,
@@ -519,14 +506,15 @@ JOIN `{PROJECT_ID}.{DATASET_ID}.dim_status_impl_ki` AS s
     ON f.id_status_implementasi = s.id_status_implementasi
 GROUP BY jenis_ki, status_djki, f.indikator_terimplementasi
 ORDER BY jenis_ki, jumlah_ki DESC
-\"\"\"
+"""
 
-print("Hasil Analisis Kekayaan Intelektual:")
 df_res_ki = client.query(query_ki).to_dataframe(create_bqstorage_client=False)
-display(df_res_ki)""")
+tampilkan_tabel(df_res_ki, "Hasil Analisis Kekayaan Intelektual")''')
 
-code("""# Query 2: Analisis Startup Inkubasi berdasarkan Program Studi dan Kampus
-query_startup = f\"\"\"
+md("9213eb61", r'''Jumlah peserta dan tim inkubasi dihitung menurut program studi, kampus, dan kelompok pembinaan.''')
+
+code("0abd9f70", r'''# Query 2: Analisis Startup Inkubasi berdasarkan Program Studi dan Kampus
+query_startup = f"""
 SELECT
     p.nama_prodi,
     p.kampus,
@@ -540,14 +528,15 @@ LEFT JOIN `{PROJECT_ID}.{DATASET_ID}.dim_program_studi` AS p
     ON f.id_program_studi = p.id_program_studi
 GROUP BY p.nama_prodi, p.kampus, t.batch_pembinaan
 ORDER BY jumlah_peserta DESC
-\"\"\"
+"""
 
-print("Hasil Analisis Startup Inkubasi:")
 df_res_startup = client.query(query_startup).to_dataframe(create_bqstorage_client=False)
-display(df_res_startup)""")
+tampilkan_tabel(df_res_startup, "Hasil Analisis Startup Inkubasi")''')
 
-code("""# Query 3: Analisis Kolaborasi Industri dan Tingkat Komersialisasi
-query_kolaborasi = f\"\"\"
+md("a70de5f3", r'''Jumlah kolaborasi dan persentase komersialisasi dibandingkan antarsektor mitra.''')
+
+code("a78638f1", r'''# Query 3: Analisis Kolaborasi Industri dan Tingkat Komersialisasi
+query_kolaborasi = f"""
 SELECT
     m.sektor_industri,
     COUNT(k.id_fakta_kolaborasi) AS total_kolaborasi,
@@ -558,28 +547,20 @@ JOIN `{PROJECT_ID}.{DATASET_ID}.dim_mitra` AS m
     ON k.id_mitra = m.id_mitra
 GROUP BY m.sektor_industri
 ORDER BY total_kolaborasi DESC
-\"\"\"
+"""
 
-print("Hasil Analisis Kolaborasi Industri:")
 df_res_kolaborasi = client.query(query_kolaborasi).to_dataframe(create_bqstorage_client=False)
-display(df_res_kolaborasi)""")
+tampilkan_tabel(df_res_kolaborasi, "Hasil Analisis Kolaborasi Industri")''')
 
-# --- 10. Pengukuran dan Analisis 5 KPI Utama ---
-md("""## 10. Pengukuran dan Analisis 5 KPI Utama
-Bagian ini memuat implementasi query SQL BigQuery untuk menjawab 5 Key Performance Indicators (KPI) utama sesuai rancangan proses bisnis (PB1 - PB5) Enterprise Constellation Schema DWH Inovasi FIF:
-- K1 (PB1): Kolaborasi Industri (per mitra, per inovasi komersial)
-- K2 (PB2): Jumlah Pendanaan Hibah Industri (per mitra)
-- K3 (PB3): Jumlah Penelitian dan PkM yang Memiliki Startup
-- K4 (PB4): Jumlah Kekayaan Intelektual (per jenis KI, per status implementasi)
-- K5 (PB5): Jumlah Tim Startup (per status pendanaan)""")
+md("940029db", r'''## 10. Pengukuran kinerja inovasi FIF
 
-# KPI 1
-md("""### 10.1 KPI 1 (PB1) - Kolaborasi Industri
-Tujuan: Menghitung total kolaborasi industri per mitra dan rasio inovasi yang berhasil dikomersialisasikan.
-Tabel fakta: fact_kolaborasi (PB1 - Transaction Fact)
-Ukuran (measures): jumlah_kolaborasi, jumlah inovasi dikomersialisasikan""")
+Empat indikator mencakup kolaborasi industri, kegiatan penelitian dan PkM yang menghasilkan startup, kekayaan intelektual, serta tim startup menurut status pendanaan.''')
 
-code("""query_kpi1 = f\"\"\"
+md("f74ead0f", r'''### 10.1 KPI 1 (PB1) - Kolaborasi Industri
+
+Jumlah kolaborasi dan persentase kolaborasi yang menghasilkan komersialisasi dihitung per mitra.''')
+
+code("c165b7d9", r'''query_kpi1 = f"""
 SELECT
     COALESCE(m.nama_mitra, 'Mitra Tidak Teridentifikasi') AS nama_mitra,
     m.sektor_industri,
@@ -593,49 +574,16 @@ LEFT JOIN `{PROJECT_ID}.{DATASET_ID}.dim_mitra` AS m
 GROUP BY nama_mitra, m.sektor_industri
 ORDER BY total_kolaborasi DESC, jumlah_inovasi_dikomersialisasikan DESC
 LIMIT 15;
-\"\"\"
+"""
 
-print("KPI 1 - Kolaborasi Industri per Mitra:")
 df_kpi1 = client.query(query_kpi1).to_dataframe(create_bqstorage_client=False)
-display(df_kpi1)""")
+tampilkan_tabel(df_kpi1, "KPI 1 - Kolaborasi Industri per Mitra")''')
 
-# KPI 2
-md("""### 10.2 KPI 2 (PB2) - Jumlah Pendanaan Hibah Industri
-Tujuan: Menghitung total pendanaan hibah dan frekuensi penerimaan hibah industri per mitra.
-Tabel fakta: fact_hibah (PB2 - Transaction Fact)
-Ukuran (measures): total pendanaan hibah, frekuensi penerimaan hibah
-Catatan: Nominal pendanaan saat ini berstatus belum tersedia (menunggu persetujuan data CoE MREC), namun catatan transaksi penerimaan hibah per mitra/objek telah terekam.""")
+md("ac683d9a", r'''### 10.2 KPI 3 (PB3) - Jumlah Penelitian dan PkM yang Memiliki Startup
 
-code("""query_kpi2 = f\"\"\"
-SELECT
-    COALESCE(m.nama_mitra, h.objek_komersialisasi_text, 'Mitra Belum Teridentifikasi') AS nama_mitra,
-    m.sektor_industri,
-    COUNT(h.id_fakta_hibah) AS frekuensi_penerimaan_hibah,
-    COUNT(DISTINCT h.id_inovasi) AS jumlah_inovasi_komersil,
-    COALESCE(SUM(h.nilai_hibah), 0) AS total_nominal_hibah,
-    CASE 
-        WHEN SUM(h.nilai_hibah) IS NULL THEN 'Data Nominal Belum Tersedia (Menunggu CoE MREC)'
-        ELSE 'Tersedia'
-    END AS status_data_pendanaan
-FROM `{PROJECT_ID}.{DATASET_ID}.fact_hibah` AS h
-LEFT JOIN `{PROJECT_ID}.{DATASET_ID}.dim_mitra` AS m
-    ON h.id_mitra = m.id_mitra
-GROUP BY nama_mitra, m.sektor_industri, h.objek_komersialisasi_text
-ORDER BY frekuensi_penerimaan_hibah DESC
-LIMIT 15;
-\"\"\"
+Jumlah dan persentase kegiatan yang bermuara pada startup dihitung per jenis kegiatan.''')
 
-print("KPI 2 - Pendanaan Hibah Industri per Mitra:")
-df_kpi2 = client.query(query_kpi2).to_dataframe(create_bqstorage_client=False)
-display(df_kpi2)""")
-
-# KPI 3
-md("""### 10.3 KPI 3 (PB3) - Jumlah Penelitian dan PkM yang Memiliki Startup
-Tujuan: Menghitung jumlah kegiatan penelitian dan pengabdian masyarakat (PkM) yang bermuara menjadi startup mahasiswa.
-Tabel fakta: fact_pkm (PB3 - Transaction Fact)
-Ukuran (measures): jumlah penelitian dan PkM bermuara startup, rasio keberhasilan hilirisasi startup""")
-
-code("""query_kpi3 = f\"\"\"
+code("37ac9321", r'''query_kpi3 = f"""
 SELECT
     jk.nama_jenis AS jenis_kegiatan,
     COUNT(p.id_fakta_penelitian) AS total_kegiatan,
@@ -648,19 +596,16 @@ JOIN `{PROJECT_ID}.{DATASET_ID}.dim_jenis_kegiatan` AS jk
     ON p.id_jenis_kegiatan = jk.id_jenis_kegiatan
 GROUP BY jk.nama_jenis
 ORDER BY total_kegiatan DESC;
-\"\"\"
+"""
 
-print("KPI 3 - Penelitian dan PkM yang Memiliki Startup:")
 df_kpi3 = client.query(query_kpi3).to_dataframe(create_bqstorage_client=False)
-display(df_kpi3)""")
+tampilkan_tabel(df_kpi3, "KPI 3 - Penelitian dan PkM yang Memiliki Startup")''')
 
-# KPI 4
-md("""### 10.4 KPI 4 (PB4) - Jumlah Kekayaan Intelektual
-Tujuan: Menghitung jumlah pendaftaran KI menurut jenis KI, status penetapan DJKI, dan status implementasi di industri/masyarakat.
-Tabel fakta: fact_ki (PB4 - Accumulating Snapshot Fact)
-Ukuran (measures): jumlah KI, jumlah KI terimplementasi, persentase implementasi""")
+md("3d667caf", r'''### 10.3 KPI 4 (PB4) - Jumlah Kekayaan Intelektual
 
-code("""query_kpi4 = f\"\"\"
+Jumlah karya KI dan status implementasinya dirangkum menurut jenis KI dan status DJKI.''')
+
+code("7a7f63b1", r'''query_kpi4 = f"""
 SELECT
     j.nama_jenis_ki AS jenis_ki,
     s.nama_status AS status_djki,
@@ -676,19 +621,16 @@ JOIN `{PROJECT_ID}.{DATASET_ID}.dim_status_impl_ki` AS s
     ON f.id_status_implementasi = s.id_status_implementasi
 GROUP BY jenis_ki, status_djki
 ORDER BY total_ki DESC;
-\"\"\"
+"""
 
-print("KPI 4 - Kekayaan Intelektual per Jenis dan Status Implementasi:")
 df_kpi4 = client.query(query_kpi4).to_dataframe(create_bqstorage_client=False)
-display(df_kpi4)""")
+tampilkan_tabel(df_kpi4, "KPI 4 - Kekayaan Intelektual per Jenis dan Status Implementasi")''')
 
-# KPI 5
-md("""### 10.5 KPI 5 (PB5) - Jumlah Tim Startup per Status Pendanaan
-Tujuan: Menghitung sebaran jumlah tim startup dan keterlibatan mahasiswa berdasarkan status pendanaan dan batch pembinaan inkubasi.
-Tabel fakta: fact_startup (PB5 - Periodic Snapshot Fact)
-Ukuran (measures): jumlah tim startup, jumlah tim didanai/tidak didanai, rata-rata anggota per tim""")
+md("7ee53820", r'''### 10.4 KPI 5 (PB5) - Jumlah Tim Startup per Status Pendanaan
 
-code("""query_kpi5 = f\"\"\"
+Jumlah tim unik, peserta, dan rata-rata anggota per tim dihitung per status pendanaan.''')
+
+code("0c75b31b", r'''query_kpi5 = f"""
 SELECT
     sp.nama_status AS status_pendanaan_inkubasi,
     sp.kode_status,
@@ -700,53 +642,27 @@ JOIN `{PROJECT_ID}.{DATASET_ID}.dim_status_pendanaan` AS sp
     ON f.id_status_pendanaan = sp.id_status_pendanaan
 GROUP BY status_pendanaan_inkubasi, sp.kode_status
 ORDER BY jumlah_tim_startup DESC;
-\"\"\"
+"""
 
-print("KPI 5 - Jumlah Tim Startup per Status Pendanaan:")
 df_kpi5 = client.query(query_kpi5).to_dataframe(create_bqstorage_client=False)
-display(df_kpi5)""")
+tampilkan_tabel(df_kpi5, "KPI 5 - Jumlah Tim Startup per Status Pendanaan")''')
 
-# --- 11. Catatan Penggunaan, Izin, dan Keamanan ---
-md("""## 11. Catatan penggunaan, izin, dan keamanan
+md("09e97a85", r'''## 11. Catatan penggunaan, izin, dan keamanan
 - Project ID: Gunakan Project ID 'tubes-dwh' (bukan display name).
 - Identitas eksekusi: Operasi BigQuery dijalankan menggunakan Service Account 'colab-bigquery-loader@tubes-dwh.iam.gserviceaccount.com'.
 - Izin minimum yang disarankan: Peran BigQuery Job User pada level project dan BigQuery Data Editor pada dataset 'fif_inovasi'.
 - Lokasi dataset: LOCATION disetel ke 'US' sesuai konfigurasi dataset pada Google Cloud.
 - Penimpaan data: WRITE_TRUNCATE mengganti seluruh isi tabel target saat dimuat ulang.
 - Surrogate key: Surrogate key yang sudah dibentuk pada tahap transformasi dimuat langsung ke BigQuery tanpa auto-increment ulang.
-- Keamanan kunci privat: File JSON kredensial tidak boleh diunggah ke repositori publik (tambahkan folder env/ dan *.json ke .gitignore).""")
-
-# Validate notebook syntax
-for i, cell in enumerate(cells):
-    if cell["cell_type"] == "code":
-        code_str = "".join(cell["source"])
-        # Remove shell lines like !pip for syntax check
-        clean_code = "\n".join([line for line in code_str.split("\n") if not line.strip().startswith("!")])
-        try:
-            compile(clean_code, f"cell_{i}", "exec")
-        except SyntaxError as e:
-            print(f"Syntax error in cell {i}: {e}")
+- Keamanan kunci privat: File JSON kredensial tidak boleh diunggah ke repositori publik (tambahkan folder env/ dan *.json ke .gitignore).''')
 
 notebook = {
     "nbformat": 4,
     "nbformat_minor": 5,
-    "metadata": {
-        "kernelspec": {
-            "display_name": "Python 3",
-            "language": "python",
-            "name": "python3"
-        },
-        "language_info": {
-            "name": "python",
-            "version": "3.11.0"
-        }
-    },
-    "cells": cells
+    "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
+    "cells": cells,
 }
-
-notebook_path = pathlib.Path(__file__).resolve().parent / "import_bigquery_fif_inovasi.ipynb"
-with open(notebook_path, "w", encoding="utf-8") as f:
-    json.dump(notebook, f, ensure_ascii=False, indent=1)
-
-print(f"Notebook berhasil disimpan di {notebook_path}")
-print(f"Total cell: {len(cells)}")
+path = Path(__file__).resolve().parents[1] / "notebook" / "import_bigquery_fif_inovasi.ipynb"
+with path.open("w", encoding="utf-8") as file:
+    json.dump(notebook, file, ensure_ascii=False, indent=1)
+    file.write("\n")

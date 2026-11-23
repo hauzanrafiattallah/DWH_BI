@@ -1,131 +1,74 @@
-"""
-Script pembangun notebook DWH — jalankan sekali untuk generate .ipynb
-"""
+"""Bangun notebook dari sel Markdown dan kode di bawah ini."""
 
 import json
+from pathlib import Path
 
 cells = []
-exec_counter = [0]  # mutable counter
 
 
-def md(text: str):
-    """Tambah markdown cell."""
-    lines = text.split("\n")
-    source = [l + "\n" for l in lines[:-1]] + [lines[-1]]
-    cells.append({"cell_type": "markdown", "metadata": {}, "source": source})
+# Simpan narasi dengan pengenal yang stabil untuk setiap sel.
+def md(cell_id, source):
+    cells.append(dict(cell_type="markdown", id=cell_id, metadata={}, source=source.splitlines(True)))
 
 
-def code(lines_or_str, comment_header: str = ""):
-    """Tambah code cell dari list baris atau string multiline."""
-    exec_counter[0] += 1
-    if isinstance(lines_or_str, str):
-        raw = lines_or_str.strip().split("\n")
-    else:
-        raw = lines_or_str
-    source = [l + "\n" for l in raw[:-1]] + [raw[-1]]
-    cells.append(
-        {
-            "cell_type": "code",
-            "execution_count": None,
-            "metadata": {},
-            "outputs": [],
-            "source": source,
-        }
-    )
+# Periksa sintaks Python sebelum menyimpan sel kode.
+def code(cell_id, source):
+    compile(source, cell_id, "exec")
+    cells.append(dict(cell_type="code", id=cell_id, metadata={}, source=source.splitlines(True),
+                      execution_count=None, outputs=[]))
 
+md("2c30e369", r'''# Gudang data inovasi dan kewirausahaan FIF
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  COVER
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
-# 🏗️ Data Warehouse — DWH Inovasi & Kewirausahaan FIF
-## Enterprise Constellation Schema: 5 Fact + 9 Dimension Tables
+Tiga CSV hasil ETL di `output/` menjadi sumber sembilan tabel dimensi dan empat tabel fakta. Tabel disimpan di `output/datawarehouse/` dalam format CSV dan Excel. Buku kerja `excel/star_schema_fif_inovasi.xlsx` menjadi masukan untuk impor BigQuery.''')
 
-**Tanggal:** 2026-11-18  
-**Sumber:** output ETL pipeline (`output/*.csv`)  
-**Output:** `output/datawarehouse/`  
-**Referensi skema:** Enterprise Constellation Schema DWH Inovasi FIF
+md("1123deeb", r'''## 0. Inisialisasi
 
----
+### 0.1 Pustaka pengolahan data
 
-### 🗺️ Arsitektur
+Pandas mengolah data tabular dan openpyxl menulis hasil transformasi ke Excel.''')
 
-```
-output/datawarehouse/
-├── dimensions/          ← 9 tabel dimensi (CSV)
-│   ├── dim_waktu.csv
-│   ├── dim_inovasi.csv
-│   ├── dim_program_studi.csv
-│   ├── dim_mitra.csv
-│   ├── dim_jenis_ki.csv
-│   ├── dim_status_implementasi_ki.csv
-│   ├── dim_tim_startup.csv
-│   ├── dim_status_pendanaan.csv
-│   └── dim_jenis_kegiatan.csv
-├── facts/               ← 5 tabel fakta (CSV)
-│   ├── fact_kekayaan_intelektual.csv
-│   ├── fact_status_startup.csv
-│   ├── fact_kolaborasi_industri.csv
-│   ├── fact_hibah_industri.csv
-│   └── fact_penelitian_pkm.csv
-└── excel/
-    ├── dim_waktu.xlsx
-    ├── dim_inovasi.xlsx
-    ├── ... (satu file per tabel)
-    └── star_schema_fif_inovasi.xlsx  ← semua sheet dalam 1 workbook
-```
-
-### 📊 Diagram Skema
-```
-                    dim_waktu (conformed)
-                         │
-dim_jenis_ki ──► fact_kekayaan_intelektual ◄── dim_inovasi (conformed)
-dim_status_ki ──►                         ◄── dim_mitra (conformed)
-
-dim_tim_startup ──► fact_status_startup ◄── dim_waktu
-dim_status_pendanaan ►
-
-dim_mitra ──► fact_kolaborasi_industri ◄── dim_inovasi
-              fact_hibah_industri      ◄── dim_program_studi (conformed)
-              fact_penelitian_pkm     ◄── dim_jenis_kegiatan
-```
-""")
-
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 0 — INISIALISASI
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 📦 Phase 0 — Inisialisasi
-
-### 0.1 Import Library
-""")
-
-code("""\
-# ── Standard library ─────────────────────────────────────────────────────
+code("598c7239", r'''# Standard library
 import pathlib
 import datetime
 
-# ── Data processing ───────────────────────────────────────────────────────
+# Data processing
 import pandas as pd
 import numpy as np
 
-# ── Excel export ──────────────────────────────────────────────────────────
+# Excel export
 import openpyxl
 from openpyxl.styles import PatternFill, Font, Alignment, Border, Side
 from openpyxl.utils.dataframe import dataframe_to_rows
 
-print("✅ Library berhasil diimport")
-print(f"   pandas  : {pd.__version__}")
-print(f"   numpy   : {np.__version__}")
-print(f"   openpyxl: {openpyxl.__version__}")
-""")
+from html import escape
+from IPython.display import display
 
-md("### 0.2 Setup Path & Folder Output")
+# Sajikan tabel dengan judul, label kolom, dan ruang gulir untuk kolom yang lebar.
+def tampilkan_tabel(data, judul):
+    tabel = data.copy()
+    tabel.columns = [str(k).replace("_", " ").capitalize() for k in tabel.columns]
+    gaya = (
+        tabel.style.hide(axis="index")
+        .format(na_rep="—", precision=2, decimal=",", escape="html")
+        .set_caption(escape(judul))
+        .set_table_styles([
+            {"selector": "caption", "props": "caption-side:top;text-align:left;font-weight:600;padding:8px 0"},
+            {"selector": "th", "props": "position:sticky;top:0;background:#244667;color:white;text-align:left;padding:7px 10px"},
+            {"selector": "td", "props": "color:#172e42;background:#fff;padding:6px 10px;vertical-align:top;border-bottom:1px solid #d6e1ea;min-width:5em;max-width:32em;white-space:normal;overflow-wrap:anywhere"},
+            {"selector": "tbody tr:nth-child(even) td", "props": "background:#eef4f8"},
+        ])
+    )
+    html = '<div style="max-width:100%;max-height:32rem;overflow:auto">' + gaya.to_html() + '</div>'
+    display({"text/html": html, "text/plain": judul + "\n" + tabel.to_string(index=False)}, raw=True)''')
 
-code("""\
-# ── Root project ──────────────────────────────────────────────────────────
-ROOT = pathlib.Path("..").resolve()          # satu level di atas folder code/
+md("4bcec7bf", r'''### 0.2 Lokasi data dan hasil ekspor
+
+Lokasi CSV hasil ETL dan folder keluaran ditentukan relatif terhadap akar proyek.''')
+
+code("39f30301", r'''# Root project
+ROOT = pathlib.Path.cwd().resolve()
+if not (ROOT / "output").is_dir():
+    ROOT = ROOT.parent
 OUT_CLEAN = ROOT / "output"                  # CSV bersih dari ETL pipeline
 DWH = ROOT / "output" / "datawarehouse"     # folder DWH utama
 DIM_DIR = DWH / "dimensions"                # subfolder dimensi
@@ -136,80 +79,61 @@ XL_DIR = DWH / "excel"                      # subfolder excel
 for folder in [DWH, DIM_DIR, FACT_DIR, XL_DIR]:
     folder.mkdir(parents=True, exist_ok=True)
 
-print("📁 Struktur folder output:")
-for f in [DWH, DIM_DIR, FACT_DIR, XL_DIR]:
-    print(f"   {f.relative_to(ROOT)}")
-print("\\n✅ Semua folder siap")
-""")
+print(f"Folder keluaran: {DWH.relative_to(ROOT)}")''')
 
-md("### 0.3 Load Data Sumber (CSV Bersih dari ETL Pipeline)")
+md("18bf3b48", r'''### 0.3 Pembacaan CSV hasil ETL
 
-code("""\
-# ── Load 3 dataset bersih ─────────────────────────────────────────────────
+Tiga berkas CSV bersih menyediakan data KI, startup, dan peserta inkubasi.''')
+
+code("5cfdc6b5", r'''# Load 3 dataset bersih
 df_ki  = pd.read_csv(OUT_CLEAN / "clean_data_ki_fif.csv")
 df_st  = pd.read_csv(OUT_CLEAN / "clean_data_startup_fif.csv")
 df_ink = pd.read_csv(OUT_CLEAN / "clean_peserta_inkubasi_fif.csv")
 
-# Tampilkan ringkasan
-for name, df in [("KI FIF", df_ki), ("Startup FIF", df_st), ("Inkubasi FIF", df_ink)]:
-    print(f"📄 {name:15s} → {df.shape[0]:3d} baris × {df.shape[1]} kolom  "
-          f"| kolom: {list(df.columns)}")
-""")
+sumber = [("Kekayaan intelektual", df_ki), ("Startup", df_st), ("Peserta inkubasi", df_ink)]
+tampilkan_tabel(pd.DataFrame(
+    [(nama, len(df), len(df.columns)) for nama, df in sumber],
+    columns=["Sumber data", "Jumlah baris", "Jumlah kolom"],
+), "Ukuran tabel sumber")''')
 
-md("### 0.4 Pra-proses Tipe Data")
+md("b9db2939", r'''### 0.4 Pra-proses Tipe Data
 
-code("""\
-# ── KI: konversi boolean yang terbaca sebagai string/object ───────────────
+Nilai boolean, NIM, dan nomor batch diseragamkan sebelum pembentukan tabel.''')
+
+code("eeae7819", r'''# KI: konversi boolean yang terbaca sebagai string/object
 bool_map = {"True": True, "False": False, True: True, False: False}
 df_ki["sudah_di_aplikasikan"]       = df_ki["sudah_di_aplikasikan"].map(bool_map)
 df_ki["sudah_di_komersialisasikan"] = df_ki["sudah_di_komersialisasikan"].map(bool_map)
 df_ki["flag_aplikasi_tanpa_objek"]  = df_ki["flag_aplikasi_tanpa_objek"].astype(bool)
 
-# ── Inkubasi: NIM dari float → string bersih ──────────────────────────────
+# Inkubasi: NIM dari float → string bersih
 df_ink["nim"] = df_ink["nim"].apply(
     lambda x: str(int(x)) if pd.notna(x) else None
 )
 df_ink["flag_nim_duplikat"] = df_ink["flag_nim_duplikat"].astype(bool)
 
-# ── Startup: batch dari float → Int64 (nullable integer) ─────────────────
+# Startup: batch dari float → Int64 (nullable integer)
 df_st["batch"] = df_st["batch"].astype("Int64")
 
-print("✅ Tipe data sudah dikonversi")
-print("\\n--- KI dtypes ---")
-print(df_ki.dtypes)
-print("\\n--- Startup dtypes ---")
-print(df_st.dtypes)
-print("\\n--- Inkubasi dtypes ---")
-print(df_ink.dtypes)
-""")
+for nama, df in sumber:
+    tipe = df.dtypes.astype(str).rename_axis("Kolom").reset_index(name="Tipe data")
+    tampilkan_tabel(tipe, f"Tipe data kolom — {nama}")''')
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  HELPER
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 🛠️ Phase 0.5 — Helper Functions
+md("0bf69970", r'''### 0.5 Penyimpanan tabel
 
-Fungsi bantu untuk: (1) menyimpan CSV, (2) menyimpan Excel per tabel dengan styling, \
-(3) format sheet di workbook gabungan.
-""")
+Fungsi berikut menyimpan CSV, mengatur format lembar Excel, dan menyusun buku kerja gabungan.''')
 
-code("""\
-# ═════════════════════════════════════════════════════════════════════════
-# HELPER: simpan CSV
-# ═════════════════════════════════════════════════════════════════════════
+code("c0985a7d", r'''# HELPER: simpan CSV
+# Simpan tabel sebagai CSV tanpa menyertakan indeks baris.
 def save_csv(df: pd.DataFrame, folder: pathlib.Path, filename: str) -> pathlib.Path:
-    \"\"\"Simpan DataFrame ke CSV dan cetak konfirmasi.\"\"\"
+    """Simpan DataFrame ke CSV dan cetak konfirmasi."""
     path = folder / filename
     df.to_csv(path, index=False, encoding="utf-8-sig")
-    print(f"   💾 CSV  → {path.relative_to(ROOT)}  ({len(df)} baris)")
+    print(f"   CSV  → {path.relative_to(ROOT)}  ({len(df)} baris)")
     return path
 
 
-# ═════════════════════════════════════════════════════════════════════════
 # HELPER: styling Excel
-# ═════════════════════════════════════════════════════════════════════════
-
 # Palet warna tema
 THEME = {
     "dim_conformed": "FF7F3E",   # orange  → dimensi conformed
@@ -227,14 +151,15 @@ BORDER_THIN = Border(
 )
 
 
+# Atur format kepala tabel dan lebar kolom agar lembar kerja mudah dibaca.
 def style_worksheet(ws, header_color: str, freeze: bool = True):
-    \"\"\"
+    """
     Terapkan styling ke worksheet openpyxl:
     - Header tebal + fill warna + border
     - Baris alternating fill
     - Auto-width kolom
     - Freeze baris pertama
-    \"\"\"
+    """
     header_fill = PatternFill("solid", fgColor=header_color)
     alt_fill    = PatternFill("solid", fgColor=THEME["alt_row"])
     header_font = Font(bold=True, color=THEME["header_text"], size=11)
@@ -275,10 +200,11 @@ def style_worksheet(ws, header_color: str, freeze: bool = True):
         ws.freeze_panes = "A2"
 
 
+# Tulis data dan keterangan tabel dalam satu berkas Excel.
 def save_excel_single(df: pd.DataFrame, folder: pathlib.Path,
                       filename: str, sheet_name: str,
                       header_color: str, table_type: str = ""):
-    \"\"\"Simpan satu DataFrame ke Excel file individual dengan styling.\"\"\"
+    """Simpan satu DataFrame ke Excel file individual dengan styling."""
     path = folder / filename
     wb = openpyxl.Workbook()
     ws = wb.active
@@ -306,54 +232,29 @@ def save_excel_single(df: pd.DataFrame, folder: pathlib.Path,
     ws_meta["B6"] = ", ".join(df.columns)
 
     wb.save(path)
-    print(f"   📊 XLSX → {path.relative_to(ROOT)}  ({len(df)} baris)")
+    print(f"   XLSX → {path.relative_to(ROOT)}  ({len(df)} baris)")
     return path
 
 
+# Tambahkan satu tabel ke buku kerja gabungan.
 def add_to_master_wb(wb_master, df: pd.DataFrame, sheet_name: str, header_color: str):
-    \"\"\"Tambahkan sheet ke workbook master.\"\"\"
+    """Tambahkan sheet ke workbook master."""
     ws = wb_master.create_sheet(title=sheet_name)
     for r in dataframe_to_rows(df, index=False, header=True):
         ws.append(r)
-    style_worksheet(ws, header_color)
+    style_worksheet(ws, header_color)''')
 
+md("0a1b4b73", r'''## 1. Tabel dimensi
 
-print("✅ Helper functions siap")
-""")
+Kunci pengganti menghubungkan catatan fakta dengan dimensi waktu, inovasi, program studi, mitra, dan dimensi khusus tiap proses.''')
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 1 — DIMENSION TABLES
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 🧊 Phase 1 — Dimension Tables
+md("9d78065d", r'''### 1.1 `dim_waktu` — Dimensi Waktu Akademik _(Conformed — BP1, BP3, BP4, BP5)_
 
-> **Urutan pembuatan:** Conformed dimensions dulu, kemudian local dimensions.  
-> Setiap dimensi memiliki surrogate key (`id_xxx`) sebagai Primary Key.
+Setiap tahun pada data startup dipetakan ke semester ganjil dan genap.''')
 
-### Conformed Dimensions (berbagi antar Fact Table)
-- `dim_waktu` — dimensi waktu akademik
-- `dim_inovasi` — judul & kategori inovasi/KI
-- `dim_program_studi` — prodi, jenjang, kampus
-- `dim_mitra` — institusi mitra/aplikasi KI
-
-### Local Dimensions (spesifik per Business Process)
-- `dim_jenis_ki` — jenis KI + dasar hukum
-- `dim_status_implementasi_ki` — status DJKI
-- `dim_tim_startup` — identitas tim startup
-- `dim_status_pendanaan` — batch & status inkubasi
-- `dim_jenis_kegiatan` — kategori kegiatan (placeholder)
-""")
-
-# 1a — dim_waktu
-md("### 1.1 `dim_waktu` — Dimensi Waktu Akademik _(Conformed — BP1 s/d BP5)_")
-
-code("""\
-# ── dim_waktu ──────────────────────────────────────────────────────────────
+code("4f19c2ff", r'''# dim_waktu
 # Sumber: derived dari tahun yang ada di data startup & KI
 # Grain  : 1 baris = 1 periode semester akademik (Ganjil/Genap)
-# ─────────────────────────────────────────────────────────────────────────
-
 # Tahun akademik yang diketahui dari data
 tahun_list = sorted(df_st["tahun"].dropna().unique().tolist())  # [2025, 2026]
 
@@ -372,32 +273,26 @@ dim_waktu = pd.DataFrame(rows_waktu)
 # Surrogate key
 dim_waktu.insert(0, "id_waktu", range(1, len(dim_waktu) + 1))
 
-print("📋 dim_waktu")
-print(dim_waktu.to_string(index=False))
-print(f"\\nShape: {dim_waktu.shape}")
-""")
+tampilkan_tabel(dim_waktu, "Dimensi waktu")
+print(f"Ukuran tabel: {len(dim_waktu)} baris dan {len(dim_waktu.columns)} kolom.")''')
 
-code("""\
-# ── Simpan dim_waktu ──────────────────────────────────────────────────────
-print("💾 Menyimpan dim_waktu...")
+md("1381c113", r'''Tabel `dim_waktu` disimpan dalam format CSV dan Excel.''')
+
+code("8e4c93f1", r'''# Simpan dim_waktu
 save_csv(dim_waktu, DIM_DIR, "dim_waktu.csv")
 save_excel_single(dim_waktu, XL_DIR, "dim_waktu.xlsx",
                   sheet_name="dim_waktu",
                   header_color=THEME["dim_conformed"],
-                  table_type="Conformed Dimension")
-print("\\n✅ dim_waktu selesai")
-""")
+                  table_type="Conformed Dimension")''')
 
-# 1b — dim_inovasi
-md("### 1.2 `dim_inovasi` — Dimensi Inovasi/KI _(Conformed — BP1, BP2, BP3)_")
+md("8534d87b", r'''### 1.2 `dim_inovasi` — Dimensi Inovasi/KI _(Conformed — BP1, BP3)_
 
-code("""\
-# ── dim_inovasi ────────────────────────────────────────────────────────────
+Setiap karya KI diberi kunci untuk menghubungkan inovasi dengan catatan fakta.''')
+
+code("a2751025", r'''# dim_inovasi
 # Sumber: df_ki (kolom judul, kategori)
 # Grain  : 1 baris = 1 karya inovasi/KI unik
 # Bidang inovasi diturunkan dari kategori KI
-# ─────────────────────────────────────────────────────────────────────────
-
 # Mapping kategori → bidang inovasi
 bidang_map = {
     "HAK CIPTA"      : "Perangkat Lunak & Karya Cipta",
@@ -417,33 +312,27 @@ dim_inovasi["bidang_inovasi"] = dim_inovasi["kategori_inovasi"].map(bidang_map)
 # Kolom akhir sesuai skema
 dim_inovasi = dim_inovasi[["id_inovasi", "judul_inovasi", "kategori_inovasi", "bidang_inovasi"]]
 
-print("📋 dim_inovasi (5 baris pertama)")
-print(dim_inovasi.head(5).to_string(index=False))
-print(f"\\nShape: {dim_inovasi.shape}")
-print("\\nDistribusi kategori_inovasi:")
-print(dim_inovasi["kategori_inovasi"].value_counts().to_string())
-""")
+tampilkan_tabel(dim_inovasi.head(5), "Dimensi inovasi (5 baris pertama)")
+print(f"Ukuran tabel: {len(dim_inovasi)} baris dan {len(dim_inovasi.columns)} kolom.")
+tampilkan_tabel(dim_inovasi["kategori_inovasi"].value_counts().rename_axis("kategori_inovasi").reset_index(name="Jumlah baris"),
+                "Distribusi kategori inovasi")''')
 
-code("""\
-# ── Simpan dim_inovasi ────────────────────────────────────────────────────
-print("💾 Menyimpan dim_inovasi...")
+md("167551bd", r'''Tabel `dim_inovasi` disimpan dalam format CSV dan Excel.''')
+
+code("0f3178fc", r'''# Simpan dim_inovasi
 save_csv(dim_inovasi, DIM_DIR, "dim_inovasi.csv")
 save_excel_single(dim_inovasi, XL_DIR, "dim_inovasi.xlsx",
                   sheet_name="dim_inovasi",
                   header_color=THEME["dim_conformed"],
-                  table_type="Conformed Dimension")
-print("\\n✅ dim_inovasi selesai")
-""")
+                  table_type="Conformed Dimension")''')
 
-# 1c — dim_program_studi
-md("### 1.3 `dim_program_studi` — Dimensi Program Studi _(Conformed — BP1, BP3)_")
+md("91315ef3", r'''### 1.3 `dim_program_studi` — Dimensi Program Studi _(Conformed — BP1, BP3)_
 
-code("""\
-# ── dim_program_studi ─────────────────────────────────────────────────────
+Program studi dan kampus peserta digunakan untuk membentuk dimensi program studi.''')
+
+code("2c94ee49", r'''# dim_program_studi
 # Sumber: df_ink (kolom prodi, universitas, fakultas)
 # Grain  : 1 baris = 1 kombinasi unik program studi + kampus
-# ─────────────────────────────────────────────────────────────────────────
-
 # Ambil kombinasi unik prodi × kampus
 prodi_uniq = (
     df_ink[["prodi", "fakultas", "universitas"]]
@@ -453,6 +342,7 @@ prodi_uniq = (
 )
 
 # Mapping jenjang dari nama prodi
+# Ambil jenjang pendidikan dari nama program studi.
 def parse_jenjang(prodi_nama: str) -> str:
     if prodi_nama.upper().startswith("S1"):
         return "Sarjana (S1)"
@@ -482,33 +372,28 @@ dim_program_studi = dim_program_studi[[
     "jenjang", "fakultas", "kampus"
 ]]
 
-print("📋 dim_program_studi")
-print(dim_program_studi.to_string(index=False))
-print(f"\\nShape: {dim_program_studi.shape}")
-""")
+tampilkan_tabel(dim_program_studi, "Dimensi program studi")
+print(f"Ukuran tabel: {len(dim_program_studi)} baris dan {len(dim_program_studi.columns)} kolom.")''')
 
-code("""\
-# ── Simpan dim_program_studi ──────────────────────────────────────────────
-print("💾 Menyimpan dim_program_studi...")
+md("73aadd97", r'''Tabel `dim_program_studi` disimpan dalam format CSV dan Excel.''')
+
+code("163c9ded", r'''# Simpan dim_program_studi
 save_csv(dim_program_studi, DIM_DIR, "dim_program_studi.csv")
 save_excel_single(dim_program_studi, XL_DIR, "dim_program_studi.xlsx",
                   sheet_name="dim_program_studi",
                   header_color=THEME["dim_conformed"],
-                  table_type="Conformed Dimension")
-print("\\n✅ dim_program_studi selesai")
-""")
+                  table_type="Conformed Dimension")''')
 
-# 1d — dim_mitra
-md("### 1.4 `dim_mitra` — Dimensi Mitra Industri/Institusi _(Conformed — BP1, BP2)_")
+md("befb885b", r'''### 1.4 `dim_mitra` — Dimensi Mitra Industri/Institusi _(Conformed — BP1)_
 
-code("""\
-# ── dim_mitra ─────────────────────────────────────────────────────────────
+Nama mitra diambil dari objek aplikasi KI. Sektor, skala, dan wilayah diperkirakan dari informasi yang tersedia.''')
+
+code("49562d75", r'''# dim_mitra
 # Sumber: df_ki (kolom objek_pengaplikasian) — setiap entri objek = 1 mitra
 # Grain  : 1 baris = 1 mitra/institusi unik
 # Note   : Data mitra hanya dari KI yang sudah diaplikasikan
-# ─────────────────────────────────────────────────────────────────────────
-
 # Mapping sektor dari nama mitra (rule-based sederhana)
+# Perkirakan sektor mitra dari kata kunci pada namanya.
 def infer_sektor(nama: str) -> str:
     n = nama.lower()
     if any(k in n for k in ["universitas", "telkom", "telu", "mahasiswa", "kampus",
@@ -528,6 +413,7 @@ def infer_sektor(nama: str) -> str:
         return "UMKM & Masyarakat"
     return "Lainnya"
 
+# Petakan sektor mitra ke perkiraan skala organisasi.
 def infer_skala(sektor: str) -> str:
     if sektor in ("Industri & Manufaktur",):
         return "Besar"
@@ -535,6 +421,7 @@ def infer_skala(sektor: str) -> str:
         return "Menengah"
     return "Kecil"
 
+# Kenali wilayah mitra dari nama yang tercatat.
 def infer_wilayah(nama: str) -> str:
     n = nama.lower()
     if any(k in n for k in ["surabaya", "jatim", "jawa timur"]):
@@ -567,33 +454,27 @@ for nama in sorted(mitra_raw):
 dim_mitra = pd.DataFrame(rows_mitra)
 dim_mitra.insert(0, "id_mitra", range(1, len(dim_mitra) + 1))
 
-print("📋 dim_mitra")
-print(dim_mitra.to_string(index=False))
-print(f"\\nShape: {dim_mitra.shape}")
-print("\\nDistribusi sektor:")
-print(dim_mitra["sektor_industri"].value_counts().to_string())
-""")
+tampilkan_tabel(dim_mitra, "Dimensi mitra")
+print(f"Ukuran tabel: {len(dim_mitra)} baris dan {len(dim_mitra.columns)} kolom.")
+tampilkan_tabel(dim_mitra["sektor_industri"].value_counts().rename_axis("sektor_industri").reset_index(name="Jumlah baris"),
+                "Distribusi sektor")''')
 
-code("""\
-# ── Simpan dim_mitra ──────────────────────────────────────────────────────
-print("💾 Menyimpan dim_mitra...")
+md("2cf0cee7", r'''Tabel `dim_mitra` disimpan dalam format CSV dan Excel.''')
+
+code("14469e78", r'''# Simpan dim_mitra
 save_csv(dim_mitra, DIM_DIR, "dim_mitra.csv")
 save_excel_single(dim_mitra, XL_DIR, "dim_mitra.xlsx",
                   sheet_name="dim_mitra",
                   header_color=THEME["dim_conformed"],
-                  table_type="Conformed Dimension")
-print("\\n✅ dim_mitra selesai")
-""")
+                  table_type="Conformed Dimension")''')
 
-# 1e — dim_jenis_ki
-md("### 1.5 `dim_jenis_ki` — Dimensi Jenis KI _(Local — BP4)_")
+md("71a4e72c", r'''### 1.5 `dim_jenis_ki` — Dimensi Jenis KI _(Local — BP4)_
 
-code("""\
-# ── dim_jenis_ki ──────────────────────────────────────────────────────────
+Daftar jenis KI digunakan untuk mengelompokkan karya menurut kategori pendaftarannya.''')
+
+code("108c6e48", r'''# dim_jenis_ki
 # Sumber: statis — 4 jenis KI yang diakui DJKI
 # Grain  : 1 baris = 1 jenis KI
-# ─────────────────────────────────────────────────────────────────────────
-
 dim_jenis_ki = pd.DataFrame([
     {
         "id_jenis_ki" : 1,
@@ -621,30 +502,24 @@ dim_jenis_ki = pd.DataFrame([
     },
 ])
 
-print("📋 dim_jenis_ki")
-print(dim_jenis_ki.to_string(index=False))
-""")
+tampilkan_tabel(dim_jenis_ki, "Dimensi jenis KI")''')
 
-code("""\
-# ── Simpan dim_jenis_ki ───────────────────────────────────────────────────
-print("💾 Menyimpan dim_jenis_ki...")
+md("7545a4c9", r'''Tabel `dim_jenis_ki` disimpan dalam format CSV dan Excel.''')
+
+code("e58e4cba", r'''# Simpan dim_jenis_ki
 save_csv(dim_jenis_ki, DIM_DIR, "dim_jenis_ki.csv")
 save_excel_single(dim_jenis_ki, XL_DIR, "dim_jenis_ki.xlsx",
                   sheet_name="dim_jenis_ki",
                   header_color=THEME["dim_local"],
-                  table_type="Local Dimension — BP4")
-print("\\n✅ dim_jenis_ki selesai")
-""")
+                  table_type="Local Dimension — BP4")''')
 
-# 1f — dim_status_implementasi_ki
-md("### 1.6 `dim_status_implementasi_ki` — Status Implementasi KI _(Local — BP4)_")
+md("48c89535", r'''### 1.6 `dim_status_implementasi_ki` — Status Implementasi KI _(Local — BP4)_
 
-code("""\
-# ── dim_status_implementasi_ki ────────────────────────────────────────────
+Setiap status DJKI diberi kode untuk mengelompokkan catatan KI.''')
+
+code("e458341b", r'''# dim_status_implementasi_ki
 # Sumber: statis — status yang ada di data KI + status aplikasi/komersialisasi
 # Grain  : 1 baris = 1 status unik
-# ─────────────────────────────────────────────────────────────────────────
-
 dim_status_implementasi_ki = pd.DataFrame([
     {"id_status_implementasi": 1, "kode_status": "SELESAI",
      "nama_status": "Sertifikat Selesai",
@@ -666,31 +541,25 @@ dim_status_implementasi_ki = pd.DataFrame([
      "deskripsi"  : "KI belum menghasilkan nilai ekonomi"},
 ])
 
-print("📋 dim_status_implementasi_ki")
-print(dim_status_implementasi_ki.to_string(index=False))
-""")
+tampilkan_tabel(dim_status_implementasi_ki, "Dimensi status implementasi KI")''')
 
-code("""\
-# ── Simpan dim_status_implementasi_ki ────────────────────────────────────
-print("💾 Menyimpan dim_status_implementasi_ki...")
+md("33fee71f", r'''Tabel `dim_status_implementasi_ki` disimpan dalam format CSV dan Excel.''')
+
+code("d34b8e39", r'''# Simpan dim_status_implementasi_ki
 save_csv(dim_status_implementasi_ki, DIM_DIR, "dim_status_implementasi_ki.csv")
 save_excel_single(dim_status_implementasi_ki, XL_DIR,
                   "dim_status_implementasi_ki.xlsx",
                   sheet_name="dim_status_impl_ki",
                   header_color=THEME["dim_local"],
-                  table_type="Local Dimension — BP4")
-print("\\n✅ dim_status_implementasi_ki selesai")
-""")
+                  table_type="Local Dimension — BP4")''')
 
-# 1g — dim_tim_startup
-md("### 1.7 `dim_tim_startup` — Dimensi Tim Startup _(Local — BP5)_")
+md("ffd7dd11", r'''### 1.7 `dim_tim_startup` — Dimensi Tim Startup _(Local — BP5)_
 
-code("""\
-# ── dim_tim_startup ───────────────────────────────────────────────────────
+Data startup dan peserta inkubasi digunakan untuk menyusun identitas tim.''')
+
+code("c25bc486", r'''# dim_tim_startup
 # Sumber: df_st (nama startup, batch, deskripsi) + df_ink (prodi mayoritas)
 # Grain  : 1 baris = 1 tim startup unik
-# ─────────────────────────────────────────────────────────────────────────
-
 # Hitung prodi mayoritas per startup dari data inkubasi
 prodi_mayoritas = (
     df_ink.groupby("nama_startup")["prodi"]
@@ -700,6 +569,7 @@ prodi_mayoritas = (
 )
 
 # Inferensi bidang usaha dari deskripsi
+# Kelompokkan bidang usaha berdasarkan kata kunci dalam deskripsi.
 def infer_bidang_usaha(deskripsi: str) -> str:
     d = str(deskripsi).lower()
     if any(k in d for k in ["ai", "artificial intelligence", "machine learning",
@@ -740,33 +610,27 @@ dim_tim_startup = dim_tim_startup[[
     "batch_pembinaan", "tahun_terdaftar", "prodi_mayoritas"
 ]]
 
-print("📋 dim_tim_startup (10 baris)")
-print(dim_tim_startup.head(10).to_string(index=False))
-print(f"\\nShape: {dim_tim_startup.shape}")
-print("\\nDistribusi bidang_usaha:")
-print(dim_tim_startup["bidang_usaha"].value_counts().to_string())
-""")
+tampilkan_tabel(dim_tim_startup.head(10), "Dimensi tim startup (10 baris)")
+print(f"Ukuran tabel: {len(dim_tim_startup)} baris dan {len(dim_tim_startup.columns)} kolom.")
+tampilkan_tabel(dim_tim_startup["bidang_usaha"].value_counts().rename_axis("bidang_usaha").reset_index(name="Jumlah baris"),
+                "Distribusi bidang usaha")''')
 
-code("""\
-# ── Simpan dim_tim_startup ────────────────────────────────────────────────
-print("💾 Menyimpan dim_tim_startup...")
+md("9a731347", r'''Tabel `dim_tim_startup` disimpan dalam format CSV dan Excel.''')
+
+code("c6043508", r'''# Simpan dim_tim_startup
 save_csv(dim_tim_startup, DIM_DIR, "dim_tim_startup.csv")
 save_excel_single(dim_tim_startup, XL_DIR, "dim_tim_startup.xlsx",
                   sheet_name="dim_tim_startup",
                   header_color=THEME["dim_local"],
-                  table_type="Local Dimension — BP5")
-print("\\n✅ dim_tim_startup selesai")
-""")
+                  table_type="Local Dimension — BP5")''')
 
-# 1h — dim_status_pendanaan
-md("### 1.8 `dim_status_pendanaan` — Status Pendanaan/Inkubasi _(Local — BP5)_")
+md("8a1e347f", r'''### 1.8 `dim_status_pendanaan` — Status Pendanaan/Inkubasi _(Local — BP5)_
 
-code("""\
-# ── dim_status_pendanaan ──────────────────────────────────────────────────
+Kode status membedakan kelompok pembinaan dan pendanaan startup.''')
+
+code("d1b4b91e", r'''# dim_status_pendanaan
 # Sumber: statis — status pendanaan/inkubasi startup
 # Grain  : 1 baris = 1 status pendanaan unik
-# ─────────────────────────────────────────────────────────────────────────
-
 dim_status_pendanaan = pd.DataFrame([
     {"id_status_pendanaan": 1, "kode_status": "INKUBASI_AKTIF",
      "nama_status": "Aktif Inkubasi",
@@ -788,30 +652,24 @@ dim_status_pendanaan = pd.DataFrame([
      "deskripsi"  : "Startup dalam gelombang Batch 24 tahun 2026"},
 ])
 
-print("📋 dim_status_pendanaan")
-print(dim_status_pendanaan.to_string(index=False))
-""")
+tampilkan_tabel(dim_status_pendanaan, "Dimensi status pendanaan")''')
 
-code("""\
-# ── Simpan dim_status_pendanaan ───────────────────────────────────────────
-print("💾 Menyimpan dim_status_pendanaan...")
+md("db05afc1", r'''Tabel `dim_status_pendanaan` disimpan dalam format CSV dan Excel.''')
+
+code("a711fef3", r'''# Simpan dim_status_pendanaan
 save_csv(dim_status_pendanaan, DIM_DIR, "dim_status_pendanaan.csv")
 save_excel_single(dim_status_pendanaan, XL_DIR, "dim_status_pendanaan.xlsx",
                   sheet_name="dim_status_pendanaan",
                   header_color=THEME["dim_local"],
-                  table_type="Local Dimension — BP5")
-print("\\n✅ dim_status_pendanaan selesai")
-""")
+                  table_type="Local Dimension — BP5")''')
 
-# 1i — dim_jenis_kegiatan
-md("### 1.9 `dim_jenis_kegiatan` — Dimensi Jenis Kegiatan _(Local — BP3)_")
+md("712e0cb6", r'''### 1.9 `dim_jenis_kegiatan` — Dimensi Jenis Kegiatan _(Local — BP3)_
 
-code("""\
-# ── dim_jenis_kegiatan ────────────────────────────────────────────────────
+Kode kegiatan mengelompokkan catatan penelitian dan pengabdian kepada masyarakat.''')
+
+code("f28f70a3", r'''# dim_jenis_kegiatan
 # Sumber: statis — kategori kegiatan penelitian & PKM
 # Grain  : 1 baris = 1 jenis kegiatan
-# ─────────────────────────────────────────────────────────────────────────
-
 dim_jenis_kegiatan = pd.DataFrame([
     {"id_jenis_kegiatan": 1,  "kode_jenis": "PKM-RE",
      "nama_jenis": "PKM Riset Eksakta"},
@@ -835,30 +693,22 @@ dim_jenis_kegiatan = pd.DataFrame([
      "nama_jenis": "Kompetisi Inovasi"},
 ])
 
-print("📋 dim_jenis_kegiatan")
-print(dim_jenis_kegiatan.to_string(index=False))
-""")
+tampilkan_tabel(dim_jenis_kegiatan, "Dimensi jenis kegiatan")''')
 
-code("""\
-# ── Simpan dim_jenis_kegiatan ─────────────────────────────────────────────
-print("💾 Menyimpan dim_jenis_kegiatan...")
+md("b8893393", r'''Tabel `dim_jenis_kegiatan` disimpan dalam format CSV dan Excel.''')
+
+code("d47d8b13", r'''# Simpan dim_jenis_kegiatan
 save_csv(dim_jenis_kegiatan, DIM_DIR, "dim_jenis_kegiatan.csv")
 save_excel_single(dim_jenis_kegiatan, XL_DIR, "dim_jenis_kegiatan.xlsx",
                   sheet_name="dim_jenis_kegiatan",
                   header_color=THEME["dim_local"],
-                  table_type="Local Dimension — BP3")
-print("\\n✅ dim_jenis_kegiatan selesai")
-""")
+                  table_type="Local Dimension — BP3")''')
 
-md("### 1.10 Ringkasan Semua Dimensi")
+md("83cb28d8", r'''### 1.10 Ringkasan Semua Dimensi
 
-code("""\
-# ── Ringkasan dimensi yang telah dibuat ───────────────────────────────────
-print("=" * 65)
-print(f"{'TABEL':<35} {'TIPE':<15} {'BARIS':>5} {'KOLOM':>5}")
-print("=" * 65)
+Jumlah baris dan kolom dirangkum untuk sembilan tabel dimensi.''')
 
-all_dims = [
+code("8ef1d71e", r'''all_dims = [
     (dim_waktu,                  "Conformed"),
     (dim_inovasi,                "Conformed"),
     (dim_program_studi,          "Conformed"),
@@ -876,37 +726,29 @@ dim_names = [
     "dim_tim_startup", "dim_status_pendanaan", "dim_jenis_kegiatan",
 ]
 
-for name, (df, tipe) in zip(dim_names, all_dims):
-    print(f"  {name:<33} {tipe:<15} {len(df):>5} {len(df.columns):>5}")
+ringkasan = pd.DataFrame(
+    [(name, tipe, len(df), len(df.columns)) for name, (df, tipe) in zip(dim_names, all_dims)],
+    columns=["Nama tabel", "Jenis", "Jumlah baris", "Jumlah kolom"],
+)
+tampilkan_tabel(ringkasan, "Ringkasan tabel dimensi")''')
 
-print("=" * 65)
-print(f"  {'TOTAL':<33} {'':15} {sum(len(d) for d, _ in all_dims):>5}")
-""")
+md("f7bb579e", r'''## 2. Tabel fakta
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 2 — FACT TABLES
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 📊 Phase 2 — Fact Tables
+Setiap tabel menyimpan ukuran pada tingkat rincian sesuai proses bisnisnya.
 
-> Setiap fact table berisi Foreign Key ke dimensi terkait + measure.  
-> Semua PK fact table menggunakan surrogate key `id_fakta_xxx`.
-
-| Fact Table | Business Process | Tipe Grain |
+| Tabel fakta | Proses bisnis | Jenis fakta |
 |---|---|---|
 | `fact_kekayaan_intelektual` | BP4 | Accumulating Snapshot |
 | `fact_status_startup` | BP5 | Periodic Snapshot |
 | `fact_kolaborasi_industri` | BP1 | Transaction |
-| `fact_hibah_industri` | BP2 | Transaction |
 | `fact_penelitian_pkm` | BP3 | Transaction |
-""")
+''')
 
-# Lookup tables
-md("### 2.0 Buat Lookup Table (FK Resolver)")
+md("2d0941db", r'''### 2.0 Pemetaan kunci dimensi
 
-code("""\
-# ── Lookup dict untuk resolve FK ─────────────────────────────────────────
+Pemetaan nilai sumber ke kunci dimensi digunakan saat menyusun tabel fakta.''')
+
+code("7a89a6c3", r'''# Lookup dict untuk resolve FK
 # Mapping dari nilai natural key → surrogate key
 
 # dim_waktu: (tahun, semester) → id_waktu
@@ -935,6 +777,7 @@ mitra_lookup = dict(zip(dim_mitra["nama_mitra"], dim_mitra["id_mitra"]))
 tim_lookup = dict(zip(dim_tim_startup["nama_tim"], dim_tim_startup["id_tim_startup"]))
 
 # dim_status_pendanaan: batch + tahun → id_status_pendanaan
+# Petakan tahun dan batch pembinaan ke kunci status pendanaan.
 def resolve_status_pendanaan(batch, tahun) -> int:
     if pd.isna(batch):
         return 3   # MANDIRI
@@ -950,30 +793,20 @@ prodi_lookup = {
     for _, row in dim_program_studi.iterrows()
 }
 
-print("✅ Semua lookup table siap")
-print(f"   waktu_lookup     : {len(waktu_lookup)} entry")
-print(f"   jenis_ki_lookup  : {len(jenis_ki_lookup)} entry")
-print(f"   mitra_lookup     : {len(mitra_lookup)} entry")
-print(f"   tim_lookup       : {len(tim_lookup)} entry")
-print(f"   prodi_lookup     : {len(prodi_lookup)} entry")
-""")
+pemetaan = {"Waktu": waktu_lookup, "Jenis KI": jenis_ki_lookup, "Mitra": mitra_lookup,
+            "Tim startup": tim_lookup, "Program studi": prodi_lookup}
+tampilkan_tabel(pd.DataFrame([(nama, len(kunci)) for nama, kunci in pemetaan.items()],
+                             columns=["Dimensi", "Jumlah entri"]), "Pemetaan kunci dimensi")''')
 
-# fact_kekayaan_intelektual
-md("""\
-### 2.1 `fact_kekayaan_intelektual` — Accumulating Snapshot _(BP4)_
+md("5c58c1c5", r'''### 2.1 `fact_kekayaan_intelektual` — Accumulating Snapshot _(BP4)_
 
-Grain: **1 baris = 1 karya KI** dengan snapshot status terkini  
-Measure: `jumlah_ki` (always=1), `indikator_terimplementasi`, `selang_waktu_impl_hari`
-""")
+Setiap baris mewakili satu karya KI beserta status implementasinya. Kolom `jumlah_ki` bernilai satu agar karya dapat dijumlahkan per kategori atau status.''')
 
-code("""\
-# ── fact_kekayaan_intelektual ─────────────────────────────────────────────
+code("3b5ea2dc", r'''# fact_kekayaan_intelektual
 # Sumber: df_ki (semua baris)
 # Kolom FK: id_waktu_pendaftaran, id_waktu_implementasi, id_jenis_ki,
 #            id_status_implementasi, id_inovasi (opsional), id_mitra (opsional)
 # Measure : jumlah_ki, indikator_terimplementasi, selang_waktu_impl_hari
-# ─────────────────────────────────────────────────────────────────────────
-
 rows_fact_ki = []
 
 # Waktu default: semua data KI diasumsikan dari periode Des 2025 – Jul 2026
@@ -996,7 +829,7 @@ for _, row in df_ki.iterrows():
     objek_apl = row.get("objek_pengaplikasian")
     id_mitra_fk = mitra_lookup.get(str(objek_apl), None) if pd.notna(objek_apl) else None
 
-    # Measure: indikator_terimplementasi (1 jika sudah aplikasi DAN komersialisasi)
+    # Ukuran: indikator_terimplementasi (1 jika sudah aplikasi DAN komersialisasi)
     apl = row["sudah_di_aplikasikan"]
     kom = row["sudah_di_komersialisasikan"]
 
@@ -1025,41 +858,30 @@ for _, row in df_ki.iterrows():
 fact_ki = pd.DataFrame(rows_fact_ki)
 fact_ki.insert(0, "id_fakta_ki", range(1, len(fact_ki) + 1))
 
-print("📋 fact_kekayaan_intelektual (5 baris)")
-print(fact_ki.head(5).to_string(index=False))
-print(f"\\nShape: {fact_ki.shape}")
-print("\\nDistribusi indikator_terimplementasi:")
-print(fact_ki["indikator_terimplementasi"].value_counts().to_string())
-print(f"\\nNull id_mitra (KI belum diaplikasikan): {fact_ki['id_mitra'].isna().sum()}")
-""")
+tampilkan_tabel(fact_ki.head(5), "Fakta kekayaan intelektual (5 baris)")
+print(f"Ukuran tabel: {len(fact_ki)} baris dan {len(fact_ki.columns)} kolom.")
+tampilkan_tabel(fact_ki["indikator_terimplementasi"].value_counts().rename_axis("indikator_terimplementasi").reset_index(name="Jumlah baris"),
+                "Distribusi indikator terimplementasi")
+print(f"\nNull id_mitra (KI belum diaplikasikan): {fact_ki['id_mitra'].isna().sum()}")''')
 
-code("""\
-# ── Simpan fact_kekayaan_intelektual ─────────────────────────────────────
-print("💾 Menyimpan fact_kekayaan_intelektual...")
+md("b97e6f23", r'''Tabel `fact_kekayaan_intelektual` disimpan dalam format CSV dan Excel.''')
+
+code("ada4d46a", r'''# Simpan fact_kekayaan_intelektual
 save_csv(fact_ki, FACT_DIR, "fact_kekayaan_intelektual.csv")
 save_excel_single(fact_ki, XL_DIR, "fact_kekayaan_intelektual.xlsx",
                   sheet_name="fact_ki",
                   header_color=THEME["fact"],
-                  table_type="Accumulating Snapshot — BP4")
-print("\\n✅ fact_kekayaan_intelektual selesai")
-""")
+                  table_type="Accumulating Snapshot — BP4")''')
 
-# fact_status_startup
-md("""\
-### 2.2 `fact_status_startup` — Periodic Snapshot _(BP5)_
+md("a1bacc05", r'''### 2.2 `fact_status_startup` — Periodic Snapshot _(BP5)_
 
-Grain: **1 baris = 1 anggota tim startup pada 1 periode**  
-Measure: `jumlah_tim` (count anggota per startup), `is_nim_duplikat`
-""")
+Setiap baris mewakili satu peserta dalam satu periode inkubasi. Ukuran tim dan penanda NIM duplikat disertakan pada catatan peserta.''')
 
-code("""\
-# ── fact_status_startup ───────────────────────────────────────────────────
+code("f2442a1d", r'''# fact_status_startup
 # Sumber: df_ink (peserta inkubasi) + df_st (data startup master)
 # Grain  : 1 baris = 1 peserta × 1 periode inkubasi
 # FK     : id_waktu_periode, id_tim_startup, id_status_pendanaan, id_program_studi
-# Measure: jumlah_tim (denormalized per startup), is_nim_duplikat
-# ─────────────────────────────────────────────────────────────────────────
-
+# Ukuran: jumlah_tim (denormalized per startup), is_nim_duplikat
 # Hitung jumlah anggota per startup
 tim_size = df_ink.groupby("nama_startup").size().rename("jumlah_tim").reset_index()
 
@@ -1101,41 +923,30 @@ for _, row in df_ink.iterrows():
 fact_startup = pd.DataFrame(rows_fact_st)
 fact_startup.insert(0, "id_fakta_startup", range(1, len(fact_startup) + 1))
 
-print("📋 fact_status_startup (5 baris)")
-print(fact_startup.head(5).to_string(index=False))
-print(f"\\nShape: {fact_startup.shape}")
-print(f"\\nNIM duplikat: {fact_startup['is_nim_duplikat'].sum()} baris")
-print("\\nDistribusi id_status_pendanaan:")
-print(fact_startup["id_status_pendanaan"].value_counts().to_string())
-""")
+tampilkan_tabel(fact_startup.head(5), "Fakta status startup (5 baris)")
+print(f"Ukuran tabel: {len(fact_startup)} baris dan {len(fact_startup.columns)} kolom.")
+print(f"\nNIM duplikat: {fact_startup['is_nim_duplikat'].sum()} baris")
+tampilkan_tabel(fact_startup["id_status_pendanaan"].value_counts().rename_axis("id_status_pendanaan").reset_index(name="Jumlah baris"),
+                "Distribusi id status pendanaan")''')
 
-code("""\
-# ── Simpan fact_status_startup ────────────────────────────────────────────
-print("💾 Menyimpan fact_status_startup...")
+md("698910d4", r'''Tabel `fact_status_startup` disimpan dalam format CSV dan Excel.''')
+
+code("6fabe59e", r'''# Simpan fact_status_startup
 save_csv(fact_startup, FACT_DIR, "fact_status_startup.csv")
 save_excel_single(fact_startup, XL_DIR, "fact_status_startup.xlsx",
                   sheet_name="fact_startup",
                   header_color=THEME["fact"],
-                  table_type="Periodic Snapshot — BP5")
-print("\\n✅ fact_status_startup selesai")
-""")
+                  table_type="Periodic Snapshot — BP5")''')
 
-# fact_kolaborasi_industri
-md("""\
-### 2.3 `fact_kolaborasi_industri` — Transaction Fact _(BP1)_
+md("cdfe89bb", r'''### 2.3 `fact_kolaborasi_industri` — Transaction Fact _(BP1)_
 
-Grain: **1 baris = 1 event kolaborasi** antara FIF dengan mitra industri  
-Sumber: KI yang sudah diaplikasikan → setiap KI + mitra = 1 transaksi kolaborasi
-""")
+Setiap baris mencatat kolaborasi berdasarkan karya KI yang sudah diaplikasikan dan memiliki keterangan mitra.''')
 
-code("""\
-# ── fact_kolaborasi_industri ──────────────────────────────────────────────
+code("748fd3bf", r'''# fact_kolaborasi_industri
 # Sumber: df_ki yang sudah_di_aplikasikan = True
 # Grain  : 1 baris = 1 kolaborasi (1 KI × 1 mitra)
 # FK     : id_waktu_mulai, id_mitra, id_inovasi, id_program_studi
-# Measure: jumlah_kolaborasi (=1), indikator_terkomersialisasi
-# ─────────────────────────────────────────────────────────────────────────
-
+# Ukuran: jumlah_kolaborasi (=1), indikator_terkomersialisasi
 # Ambil KI yang sudah diaplikasikan & memiliki data mitra
 ki_applied = df_ki[
     (df_ki["sudah_di_aplikasikan"] == True) &
@@ -1166,96 +977,29 @@ for _, row in ki_applied.iterrows():
 fact_kolab = pd.DataFrame(rows_kolab)
 fact_kolab.insert(0, "id_fakta_kolaborasi", range(1, len(fact_kolab) + 1))
 
-print("📋 fact_kolaborasi_industri")
-print(fact_kolab.to_string(index=False))
-print(f"\\nShape: {fact_kolab.shape}")
-print(f"\\nKolaborasi terkomersialisasi: {fact_kolab['indikator_terkomersialisasi'].sum()}")
-""")
+tampilkan_tabel(fact_kolab, "Fakta kolaborasi industri")
+print(f"Ukuran tabel: {len(fact_kolab)} baris dan {len(fact_kolab.columns)} kolom.")
+print(f"\nKolaborasi terkomersialisasi: {fact_kolab['indikator_terkomersialisasi'].sum()}")''')
 
-code("""\
-# ── Simpan fact_kolaborasi_industri ───────────────────────────────────────
-print("💾 Menyimpan fact_kolaborasi_industri...")
+md("d5e047c6", r'''Tabel `fact_kolaborasi_industri` disimpan dalam format CSV dan Excel.''')
+
+code("01b6ecc0", r'''# Simpan fact_kolaborasi_industri
 save_csv(fact_kolab, FACT_DIR, "fact_kolaborasi_industri.csv")
 save_excel_single(fact_kolab, XL_DIR, "fact_kolaborasi_industri.xlsx",
                   sheet_name="fact_kolaborasi",
                   header_color=THEME["fact"],
-                  table_type="Transaction Fact — BP1")
-print("\\n✅ fact_kolaborasi_industri selesai")
-""")
+                  table_type="Transaction Fact — BP1")''')
 
-# fact_hibah_industri
-md("""\
-### 2.4 `fact_hibah_industri` — Transaction Fact _(BP2)_
+md("1670d92a", r'''### 2.4 `fact_penelitian_pkm` — Transaction Fact _(BP3)_
 
-Grain: **1 baris = 1 KI yang dikomersialisasikan** dengan nilai estimasi  
-Sumber: KI yang sudah_di_komersialisasikan = True
-""")
+Setiap baris mewakili kegiatan yang dikaitkan dengan satu startup. Jenis kegiatan dan jumlah pelaksana digunakan untuk merangkum keterlibatan mahasiswa.''')
 
-code("""\
-# ── fact_hibah_industri ───────────────────────────────────────────────────
-# Sumber: df_ki yang sudah_di_komersialisasikan = True
-# Grain  : 1 baris = 1 KI yang telah menghasilkan nilai ekonomi / hibah
-# FK     : id_waktu_penerimaan, id_mitra, id_inovasi
-# Measure: nilai_hibah (NULL — tidak ada di data), jumlah_hibah (=1)
-# Note   : nilai_hibah tidak tersedia di sumber data, diisi None/0
-# ─────────────────────────────────────────────────────────────────────────
-
-ki_komersialisasi = df_ki[df_ki["sudah_di_komersialisasikan"] == True].copy()
-
-rows_hibah = []
-for _, row in ki_komersialisasi.iterrows():
-    objek_kom = row.get("objek_komersialisasi")
-    id_mitra_fk = mitra_lookup.get(str(objek_kom), None) if pd.notna(objek_kom) else None
-
-    rows_hibah.append({
-        "id_waktu_penerimaan": waktu_lookup.get((2025, "Ganjil"), 1),
-        "id_mitra"           : id_mitra_fk,
-        "id_inovasi"         : int(row["no"]),
-        "jumlah_hibah"       : 1,
-        "nilai_hibah"        : None,         # tidak ada di data sumber
-        "objek_komersialisasi_text": str(objek_kom) if pd.notna(objek_kom) else None,
-        "nama_pemilik_ki"    : row["nama"],
-        "kategori_ki"        : row["kategori"],
-    })
-
-fact_hibah = pd.DataFrame(rows_hibah)
-fact_hibah.insert(0, "id_fakta_hibah", range(1, len(fact_hibah) + 1))
-
-print("📋 fact_hibah_industri")
-print(fact_hibah.head(10).to_string(index=False))
-print(f"\\nShape: {fact_hibah.shape}")
-print("\\nDistribusi kategori_ki pada KI yang dikomersialisasikan:")
-print(fact_hibah["kategori_ki"].value_counts().to_string())
-""")
-
-code("""\
-# ── Simpan fact_hibah_industri ────────────────────────────────────────────
-print("💾 Menyimpan fact_hibah_industri...")
-save_csv(fact_hibah, FACT_DIR, "fact_hibah_industri.csv")
-save_excel_single(fact_hibah, XL_DIR, "fact_hibah_industri.xlsx",
-                  sheet_name="fact_hibah",
-                  header_color=THEME["fact"],
-                  table_type="Transaction Fact — BP2")
-print("\\n✅ fact_hibah_industri selesai")
-""")
-
-# fact_penelitian_pkm
-md("""\
-### 2.5 `fact_penelitian_pkm` — Transaction Fact _(BP3)_
-
-Grain: **1 baris = 1 kegiatan penelitian/PKM** per tim/startup  
-Sumber: df_st (startup dengan prodi) + dim_jenis_kegiatan (PKM-K = kewirausahaan)
-""")
-
-code("""\
-# ── fact_penelitian_pkm ───────────────────────────────────────────────────
+code("84da1fba", r'''# fact_penelitian_pkm
 # Sumber: df_st (semua startup = representasi kegiatan PKM-K / inkubasi)
 # Grain  : 1 baris = 1 startup × 1 jenis kegiatan (PKM-K atau INKUBASI)
 # FK     : id_waktu, id_program_studi, id_jenis_kegiatan, id_inovasi (opsional)
-# Measure: jumlah_kegiatan (=1), indikator_bermuara_startup,
+# Ukuran: jumlah_kegiatan (=1), indikator_bermuara_startup,
 #           jumlah_pelaksana_mahasiswa
-# ─────────────────────────────────────────────────────────────────────────
-
 # Jumlah mahasiswa per startup dari inkubasi
 anggota_per_startup = (
     df_ink.groupby("nama_startup")
@@ -1312,90 +1056,55 @@ for _, row in df_st.iterrows():
 fact_pkm = pd.DataFrame(rows_pkm)
 fact_pkm.insert(0, "id_fakta_penelitian", range(1, len(fact_pkm) + 1))
 
-print("📋 fact_penelitian_pkm (8 baris pertama)")
-print(fact_pkm.head(8).to_string(index=False))
-print(f"\\nShape: {fact_pkm.shape}")
-print(f"\\nBermuara startup: {fact_pkm['indikator_bermuara_startup'].sum()} / {len(fact_pkm)}")
-print(f"Rata-rata mahasiswa per kegiatan: {fact_pkm['jumlah_pelaksana_mahasiswa'].mean():.1f}")
-""")
+tampilkan_tabel(fact_pkm.head(8), "Fakta penelitian dan PkM (8 baris pertama)")
+print(f"Ukuran tabel: {len(fact_pkm)} baris dan {len(fact_pkm.columns)} kolom.")
+print(f"\nBermuara startup: {fact_pkm['indikator_bermuara_startup'].sum()} / {len(fact_pkm)}")
+print(f"Rata-rata mahasiswa per kegiatan: {fact_pkm['jumlah_pelaksana_mahasiswa'].mean():.1f}")''')
 
-code("""\
-# ── Simpan fact_penelitian_pkm ────────────────────────────────────────────
-print("💾 Menyimpan fact_penelitian_pkm...")
+md("e2574d57", r'''Tabel `fact_penelitian_pkm` disimpan dalam format CSV dan Excel.''')
+
+code("2effe0e2", r'''# Simpan fact_penelitian_pkm
 save_csv(fact_pkm, FACT_DIR, "fact_penelitian_pkm.csv")
 save_excel_single(fact_pkm, XL_DIR, "fact_penelitian_pkm.xlsx",
                   sheet_name="fact_pkm",
                   header_color=THEME["fact"],
-                  table_type="Transaction Fact — BP3")
-print("\\n✅ fact_penelitian_pkm selesai")
-""")
+                  table_type="Transaction Fact — BP3")''')
 
-md("### 2.6 Ringkasan Semua Fact Tables")
+md("08653551", r'''### 2.5 Ringkasan tabel fakta
 
-code("""\
-# ── Ringkasan fact tables ─────────────────────────────────────────────────
-print("=" * 65)
-print(f"{'TABEL':<35} {'TIPE':<20} {'BARIS':>5} {'KOLOM':>5}")
-print("=" * 65)
+Jumlah baris dan kolom dirangkum untuk empat tabel fakta.''')
 
-all_facts = [
+code("6f2e33ea", r'''all_facts = [
     ("fact_kekayaan_intelektual", fact_ki,     "Accumulating — BP4"),
     ("fact_status_startup",       fact_startup, "Periodic Snap — BP5"),
     ("fact_kolaborasi_industri",  fact_kolab,   "Transaction — BP1"),
-    ("fact_hibah_industri",       fact_hibah,   "Transaction — BP2"),
     ("fact_penelitian_pkm",       fact_pkm,     "Transaction — BP3"),
 ]
 
-for name, df, tipe in all_facts:
-    print(f"  {name:<33} {tipe:<20} {len(df):>5} {len(df.columns):>5}")
+ringkasan = pd.DataFrame(
+    [(name, tipe, len(df), len(df.columns)) for name, df, tipe in all_facts],
+    columns=["Nama tabel", "Jenis", "Jumlah baris", "Jumlah kolom"],
+)
+tampilkan_tabel(ringkasan, "Ringkasan tabel fakta")''')
 
-print("=" * 65)
-print(f"  {'TOTAL BARIS':<33} {'':20} {sum(len(d) for _, d, _ in all_facts):>5}")
-""")
+md("0fe7c392", r'''## 3. Validasi kunci asing
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 3 — STAR SCHEMA VALIDATION
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 🔗 Phase 3 — Validasi Referential Integrity (Star Schema)
+Setiap kunci asing yang terisi harus merujuk pada baris dimensi. Kunci yang wajib terisi juga diperiksa terhadap nilai kosong.''')
 
-Pastikan semua FK di fact table merujuk ke PK yang valid di dimensi.
-""")
-
-code("""\
-# ── Fungsi validasi FK ────────────────────────────────────────────────────
+code("a1eb06ae", r'''# Fungsi validasi FK
+# Periksa kesesuaian kunci asing dengan kunci pada dimensi tujuan.
 def check_fk(fact_df, fk_col, dim_df, pk_col, fact_name, dim_name,
              allow_null=True):
-    \"\"\"
+    """
     Cek apakah FK di fact_df (fk_col) semuanya ada di dim_df (pk_col).
     Null FK hanya diterima jika allow_null=True.
-    \"\"\"
-    valid_pks = set(dim_df[pk_col].dropna().unique())
-    fk_vals   = fact_df[fk_col]
+    """
+    keys = fact_df[fk_col]
+    invalid = keys.notna() & ~keys.isin(dim_df[pk_col])
+    if invalid.any() or (not allow_null and keys.isna().any()):
+        raise ValueError(f"Kunci asing tidak valid pada {fact_name}.{fk_col} terhadap {dim_name}.{pk_col}")
 
-    if allow_null:
-        fk_non_null = fk_vals.dropna()
-    else:
-        null_count = fk_vals.isna().sum()
-        if null_count > 0:
-            print(f"  ⚠️  {fact_name}.{fk_col} → {null_count} null FK (not allowed)")
-        fk_non_null = fk_vals.dropna()
 
-    invalid = fk_non_null[~fk_non_null.astype(str).isin(
-        set(str(v) for v in valid_pks)
-    )]
-
-    null_count = fk_vals.isna().sum()
-    status = "✅" if len(invalid) == 0 else "❌"
-    print(f"  {status} {fact_name}.{fk_col:<35} → {dim_name}.{pk_col}"
-          f"  | null={null_count}, invalid={len(invalid)}")
-
-print("=" * 70)
-print("  REFERENTIAL INTEGRITY CHECK")
-print("=" * 70)
-
-print("\\n📊 fact_kekayaan_intelektual (BP4)")
 check_fk(fact_ki, "id_waktu_pendaftaran",    dim_waktu, "id_waktu",
          "fact_ki", "dim_waktu", allow_null=False)
 check_fk(fact_ki, "id_jenis_ki",             dim_jenis_ki, "id_jenis_ki",
@@ -1407,7 +1116,6 @@ check_fk(fact_ki, "id_inovasi",              dim_inovasi, "id_inovasi",
 check_fk(fact_ki, "id_mitra",               dim_mitra, "id_mitra",
          "fact_ki", "dim_mitra", allow_null=True)
 
-print("\\n📊 fact_status_startup (BP5)")
 check_fk(fact_startup, "id_waktu_periode",    dim_waktu, "id_waktu",
          "fact_startup", "dim_waktu", allow_null=False)
 check_fk(fact_startup, "id_tim_startup",      dim_tim_startup, "id_tim_startup",
@@ -1417,7 +1125,6 @@ check_fk(fact_startup, "id_status_pendanaan", dim_status_pendanaan, "id_status_p
 check_fk(fact_startup, "id_program_studi",    dim_program_studi, "id_program_studi",
          "fact_startup", "dim_prodi", allow_null=True)
 
-print("\\n📊 fact_kolaborasi_industri (BP1)")
 check_fk(fact_kolab, "id_waktu_mulai", dim_waktu, "id_waktu",
          "fact_kolab", "dim_waktu", allow_null=False)
 check_fk(fact_kolab, "id_mitra",       dim_mitra, "id_mitra",
@@ -1425,15 +1132,6 @@ check_fk(fact_kolab, "id_mitra",       dim_mitra, "id_mitra",
 check_fk(fact_kolab, "id_inovasi",     dim_inovasi, "id_inovasi",
          "fact_kolab", "dim_inovasi", allow_null=False)
 
-print("\\n📊 fact_hibah_industri (BP2)")
-check_fk(fact_hibah, "id_waktu_penerimaan", dim_waktu, "id_waktu",
-         "fact_hibah", "dim_waktu", allow_null=False)
-check_fk(fact_hibah, "id_mitra",           dim_mitra, "id_mitra",
-         "fact_hibah", "dim_mitra", allow_null=True)
-check_fk(fact_hibah, "id_inovasi",         dim_inovasi, "id_inovasi",
-         "fact_hibah", "dim_inovasi", allow_null=False)
-
-print("\\n📊 fact_penelitian_pkm (BP3)")
 check_fk(fact_pkm, "id_waktu",         dim_waktu, "id_waktu",
          "fact_pkm", "dim_waktu", allow_null=False)
 check_fk(fact_pkm, "id_program_studi", dim_program_studi, "id_program_studi",
@@ -1443,31 +1141,20 @@ check_fk(fact_pkm, "id_jenis_kegiatan",dim_jenis_kegiatan, "id_jenis_kegiatan",
 check_fk(fact_pkm, "id_tim_startup",   dim_tim_startup, "id_tim_startup",
          "fact_pkm", "dim_tim", allow_null=True)
 
-print("\\n" + "=" * 70)
-print("  Validasi selesai ✅")
-""")
+print("Seluruh kunci asing yang diperiksa sesuai dengan tabel dimensi.")''')
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 4 — EXPORT MASTER EXCEL
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 📤 Phase 4 — Export Master Excel (All-in-One Workbook)
+md("52e59545", r'''## 4. Ekspor buku kerja gabungan
 
-Semua tabel (9 dimensi + 5 fakta) digabung dalam 1 file Excel dengan  
-sheet terpisah, styling warna per tipe tabel, dan sheet indeks.
-""")
+Lembar indeks mencatat nama, ukuran, dan deskripsi sembilan tabel dimensi serta empat tabel fakta.''')
 
-code("""\
-# ── Buat workbook master ──────────────────────────────────────────────────
-print("📊 Membuat star_schema_fif_inovasi.xlsx...")
+code("ca44f176", r'''# Buat workbook master
 wb_master = openpyxl.Workbook()
 
 # Hapus sheet default kosong
 wb_master.remove(wb_master.active)
 
-# ── INDEX SHEET ───────────────────────────────────────────────────────────
-ws_idx = wb_master.create_sheet("📋 INDEX", 0)
+# INDEX SHEET
+ws_idx = wb_master.create_sheet("INDEX", 0)
 ws_idx.column_dimensions["A"].width = 35
 ws_idx.column_dimensions["B"].width = 25
 ws_idx.column_dimensions["C"].width = 10
@@ -1502,15 +1189,13 @@ idx_data = [
      len(dim_status_pendanaan.columns), "Status pendanaan / batch inkubasi"),
     ("dim_jenis_kegiatan",       "Local Dim BP3",    len(dim_jenis_kegiatan),
      len(dim_jenis_kegiatan.columns), "Kategori kegiatan (PKM, Penelitian, dll)"),
-    # Fact Tables
+    # Tabel fakta
     ("fact_kekayaan_intelektual","Fact BP4",         len(fact_ki),
      len(fact_ki.columns),       "KI accumulating snapshot — status aplikasi & komersialisasi"),
     ("fact_status_startup",      "Fact BP5",         len(fact_startup),
      len(fact_startup.columns),  "Peserta inkubasi periodic snapshot"),
     ("fact_kolaborasi_industri", "Fact BP1",         len(fact_kolab),
      len(fact_kolab.columns),    "Kolaborasi KI dengan mitra industri"),
-    ("fact_hibah_industri",      "Fact BP2",         len(fact_hibah),
-     len(fact_hibah.columns),    "KI yang dikomersialisasikan / hibah"),
     ("fact_penelitian_pkm",      "Fact BP3",         len(fact_pkm),
      len(fact_pkm.columns),      "Kegiatan PKM / penelitian per startup"),
 ]
@@ -1521,7 +1206,6 @@ tipe_color = {
     "Local Dim BP4": "E8F5E9",
     "Local Dim BP5": "E8F5E9",
     "Fact BP1": "E3F2FD",
-    "Fact BP2": "E3F2FD",
     "Fact BP3": "E3F2FD",
     "Fact BP4": "E3F2FD",
     "Fact BP5": "E3F2FD",
@@ -1536,13 +1220,11 @@ for row_data in idx_data:
         cell.alignment = Alignment(vertical="center")
         cell.border = BORDER_THIN
 
-ws_idx.freeze_panes = "A2"
+ws_idx.freeze_panes = "A2"''')
 
-print("  ✅ Sheet INDEX dibuat")
-""")
+md("10d2e09b", r'''Setiap tabel ditulis pada lembar tersendiri sebelum buku kerja disimpan.''')
 
-code("""\
-# ── Tambahkan semua sheet dimensi & fakta ─────────────────────────────────
+code("0c3eba68", r'''# Tambahkan semua sheet dimensi & fakta
 sheets_to_add = [
     # (DataFrame, nama_sheet, warna_header)
     (dim_waktu,                  "dim_waktu",          THEME["dim_conformed"]),
@@ -1557,40 +1239,22 @@ sheets_to_add = [
     (fact_ki,                    "fact_ki",             THEME["fact"]),
     (fact_startup,               "fact_startup",        THEME["fact"]),
     (fact_kolab,                 "fact_kolaborasi",     THEME["fact"]),
-    (fact_hibah,                 "fact_hibah",          THEME["fact"]),
     (fact_pkm,                   "fact_pkm",            THEME["fact"]),
 ]
 
 for df, sheet_name, color in sheets_to_add:
     add_to_master_wb(wb_master, df, sheet_name, color)
-    print(f"  ✅ Sheet '{sheet_name}' ditambahkan ({len(df)} baris)")
 
 # Simpan
 master_path = XL_DIR / "star_schema_fif_inovasi.xlsx"
 wb_master.save(master_path)
+print(f"Buku kerja tersimpan dengan {len(wb_master.sheetnames)} lembar, termasuk indeks.")''')
 
-print(f"\\n💾 Master workbook disimpan:")
-print(f"   {master_path.relative_to(ROOT)}")
-print(f"   Total sheets: {len(wb_master.sheetnames)}")
-print(f"   Sheets: {wb_master.sheetnames}")
-""")
+md("4466ed15", r'''## 5. Analisis tabel fakta dan dimensi
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 5 — SAMPLE QUERIES / ANALISIS
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## 🔍 Phase 5 — Contoh Query Analitik (JOIN Dimensi × Fakta)
+Jumlah karya KI dibandingkan menurut kategori dan status implementasi.''')
 
-Demonstrasi bahwa skema bintang dapat digunakan untuk menjawab  
-pertanyaan bisnis nyata.
-""")
-
-code("""\
-# ── Query 1: KI per Kategori × Status Implementasi ────────────────────────
-print("=" * 60)
-print("  QUERY 1: Jumlah KI per Kategori × Status Implementasi")
-print("=" * 60)
+code("69af1bd2", r'''# Query 1: KI per Kategori × Status Implementasi
 
 q1 = (
     fact_ki
@@ -1605,14 +1269,11 @@ q1 = (
     .sort_values(["nama_jenis_ki", "jumlah_ki"], ascending=[True, False])
 )
 
-print(q1.to_string(index=False))
-""")
+tampilkan_tabel(q1, "Jumlah KI per Kategori × Status Implementasi")''')
 
-code("""\
-# ── Query 2: Startup per Bidang Usaha × Batch Pembinaan ──────────────────
-print("=" * 60)
-print("  QUERY 2: Startup per Bidang Usaha × Batch Pembinaan")
-print("=" * 60)
+md("a81430a8", r'''Jumlah startup dibandingkan menurut bidang usaha dan kelompok pembinaan.''')
+
+code("3dd83ff3", r'''# Query 2: Startup per Bidang Usaha × Batch Pembinaan
 
 q2 = (
     fact_pkm
@@ -1626,14 +1287,11 @@ q2 = (
     .sort_values("jumlah_startup", ascending=False)
 )
 
-print(q2.to_string(index=False))
-""")
+tampilkan_tabel(q2, "Startup per Bidang Usaha × Batch Pembinaan")''')
 
-code("""\
-# ── Query 3: Peserta Inkubasi per Prodi × Kampus ─────────────────────────
-print("=" * 60)
-print("  QUERY 3: Peserta Inkubasi per Program Studi × Kampus")
-print("=" * 60)
+md("f6b4519d", r'''Jumlah peserta inkubasi dihitung per program studi dan kampus.''')
+
+code("f7373cc1", r'''# Query 3: Peserta Inkubasi per Prodi × Kampus
 
 q3 = (
     fact_startup
@@ -1646,14 +1304,11 @@ q3 = (
     .sort_values("jumlah_peserta", ascending=False)
 )
 
-print(q3.to_string(index=False))
-""")
+tampilkan_tabel(q3, "Peserta Inkubasi per Program Studi × Kampus")''')
 
-code("""\
-# ── Query 4: Top 5 Mitra Kolaborasi ──────────────────────────────────────
-print("=" * 60)
-print("  QUERY 4: Top 5 Mitra Kolaborasi")
-print("=" * 60)
+md("292364ca", r'''Lima mitra dengan jumlah kolaborasi tertinggi ditampilkan.''')
+
+code("e9f1696d", r'''# Query 4: Top 5 Mitra Kolaborasi
 
 q4 = (
     fact_kolab
@@ -1668,109 +1323,28 @@ q4 = (
 )
 
 q4["pct_terkomersialisasi"] = (q4["pct_terkomersialisasi"] * 100).round(0).astype(int)
-print(q4.to_string(index=False))
-""")
+tampilkan_tabel(q4, "Lima Mitra Kolaborasi")''')
 
-code("""\
-# ── Query 5: Ringkasan Star Schema ───────────────────────────────────────
-print("=" * 60)
-print("  RINGKASAN STAR SCHEMA")
-print("=" * 60)
+md("b8481a65", r'''Jumlah tabel dan baris dirangkum untuk seluruh skema.''')
 
-print(f"\\n  📐 Arsitektur  : Enterprise Constellation Schema")
-print(f"  🔵 Fact Tables : 5 tabel")
-print(f"  🟠 Dim Conformed: 4 tabel (Waktu, Inovasi, Prodi, Mitra)")
-print(f"  🟢 Dim Local   : 5 tabel")
-print(f"  📊 Total Dimensi: 9 tabel")
+code("b5083aff", r'''tampilkan_tabel(pd.DataFrame([
+    ("Dimensi", len(all_dims), sum(len(df) for df, _ in all_dims)),
+    ("Fakta", len(all_facts), sum(len(df) for _, df, _ in all_facts)),
+], columns=["Jenis tabel", "Jumlah tabel", "Jumlah baris"]), "Ringkasan gudang data")''')
 
-total_baris = (
-    len(fact_ki) + len(fact_startup) + len(fact_kolab) +
-    len(fact_hibah) + len(fact_pkm)
-)
-print(f"\\n  Total baris fact tables : {total_baris}")
-print(f"  Total baris dim tables  : "
-      f"{sum(len(d) for d in [dim_waktu, dim_inovasi, dim_program_studi, dim_mitra, dim_jenis_ki, dim_status_implementasi_ki, dim_tim_startup, dim_status_pendanaan, dim_jenis_kegiatan])}")
-""")
+md("cb176ef9", r'''## 6. Hasil ekspor
 
-# ═══════════════════════════════════════════════════════════════════════════
-#  PHASE 6 — FINAL REPORT
-# ═══════════════════════════════════════════════════════════════════════════
-md("""\
----
-## ✅ Phase 6 — Laporan Akhir & Verifikasi File
-""")
+Buku kerja gabungan berikut memuat empat tabel fakta dan sembilan tabel dimensi untuk impor BigQuery.''')
 
-code("""\
-# ── Verifikasi file output ────────────────────────────────────────────────
-import os
-
-print("=" * 65)
-print("  VERIFIKASI FILE OUTPUT")
-print("=" * 65)
-
-print(f"\\n📁 {DWH.relative_to(ROOT)}/")
-
-for subfolder in [DIM_DIR, FACT_DIR, XL_DIR]:
-    sub_name = subfolder.name
-    files = sorted(subfolder.iterdir())
-    total_size = sum(f.stat().st_size for f in files)
-    print(f"\\n  📂 {sub_name}/  ({len(files)} file, "
-          f"total {total_size/1024:.1f} KB)")
-    for f in files:
-        size_kb = f.stat().st_size / 1024
-        print(f"     {'📊' if f.suffix == '.xlsx' else '📄'} "
-              f"{f.name:<45} {size_kb:>7.1f} KB")
-
-print("\\n" + "=" * 65)
-print("  ✅ SEMUA FILE BERHASIL DIBUAT")
-print("=" * 65)
-print(f"\\n  Notebook selesai dieksekusi pada:")
-print(f"  {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-""")
-
-# ═══════════════════════════════════════════════════════════════════════════
-#  SAVE NOTEBOOK
-# ═══════════════════════════════════════════════════════════════════════════
-# Validate all code cells
-errors = 0
-for i, cell in enumerate(cells):
-    if cell["cell_type"] == "code":
-        src = "".join(cell["source"])
-        try:
-            compile(src, f"cell_{i}", "exec")
-        except SyntaxError as e:
-            print(f"❌ SyntaxError cell {i}: {e}")
-            errors += 1
-
-if errors == 0:
-    print(f"✅ Semua {sum(1 for c in cells if c['cell_type']=='code')} "
-          f"code cells valid (tidak ada SyntaxError)")
-
-import pathlib as _pathlib
-import json as _json
+code("d6472ffa", r'''print(f"Buku kerja untuk impor BigQuery: {master_path.relative_to(ROOT)}")''')
 
 notebook = {
     "nbformat": 4,
     "nbformat_minor": 5,
-    "metadata": {
-        "kernelspec": {
-            "display_name": "Python 3",
-            "language": "python",
-            "name": "python3",
-        },
-        "language_info": {
-            "name": "python",
-            "version": "3.11.0",
-        },
-    },
+    "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
     "cells": cells,
 }
-
-out_path = _pathlib.Path(__file__).parent / "dwh_star_schema_fif.ipynb"
-with open(out_path, "w", encoding="utf-8") as f:
-    _json.dump(notebook, f, ensure_ascii=False, indent=1)
-
-print(f"✅ Notebook disimpan → {out_path}")
-print(f"   Total cells: {len(cells)}")
-print(f"   Code cells : {sum(1 for c in cells if c['cell_type']=='code')}")
-print(f"   MD cells   : {sum(1 for c in cells if c['cell_type']=='markdown')}")
+path = Path(__file__).resolve().parents[1] / "notebook" / "dwh_star_schema_fif.ipynb"
+with path.open("w", encoding="utf-8") as file:
+    json.dump(notebook, file, ensure_ascii=False, indent=1)
+    file.write("\n")
