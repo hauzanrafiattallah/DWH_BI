@@ -1,0 +1,3935 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Inovasi dan Kewirausahaan FIF · Telkom University</title>
+    <style>
+      :root {
+        --navy: #142b42;
+        --ink: #132a40;
+        --blue: #215a9a;
+        --sky: #afd2ea;
+        --soft: #edf4fa;
+        --muted: #536779;
+        --line: #d6dfe5;
+        --paper: #f4f6f7;
+        --teal: #197276;
+        --focus: #c97919;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font:
+          15px/1.45 Inter,
+          "Helvetica Neue",
+          Arial,
+          sans-serif;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button {
+        color: inherit;
+      }
+      a {
+        color: inherit;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 3px;
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.45;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .wrap {
+        width: min(1280px, calc(100% - 72px));
+        margin-inline: auto;
+      }
+      .mast {
+        background: var(--navy);
+        color: white;
+      }
+      .mastInner,
+      .brand,
+      .topActions,
+      .navigation,
+      .filters,
+      .filterControls,
+      .panelHead,
+      .legend,
+      .detailHead,
+      .pager,
+      .mastRight,
+      .dateTag,
+      .miniKey {
+        display: flex;
+        align-items: center;
+      }
+      .mastInner {
+        min-height: 62px;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand {
+        gap: 13px;
+        font-weight: 680;
+        letter-spacing: -0.03em;
+        font-size: 18px;
+      }
+      .brand small {
+        font-size: 13px;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        color: #dce8f2;
+        border-left: 1px solid #6b8093;
+        padding-left: 14px;
+      }
+      .mark {
+        display: grid;
+        grid-template-columns: repeat(3, 5px);
+        align-items: end;
+        gap: 3px;
+        height: 23px;
+      }
+      .mark i {
+        display: block;
+        background: #b9d9ef;
+        height: 12px;
+      }
+      .mark i:nth-child(2) {
+        height: 18px;
+      }
+      .mark i:nth-child(3) {
+        height: 23px;
+        background: #ffc477;
+      }
+      .mastRight {
+        gap: 22px;
+      }
+      .school {
+        font-size: 13px;
+        color: #d9e5ee;
+      }
+      .guide,
+      .outline,
+      .pager button,
+      .switch button,
+      .dialogClose {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .guide {
+        background: transparent;
+        border-color: #688096;
+        color: white;
+      }
+      .guide:hover {
+        background: #25425a;
+      }
+      .navBar {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .navigation {
+        gap: 32px;
+      }
+      .navTab {
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        padding: 17px 1px 13px;
+        color: var(--muted);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .navTab[aria-current="page"] {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .navTab:hover {
+        color: var(--blue);
+      }
+      main {
+        padding-bottom: 32px;
+      }
+      .intro {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin: 27px 0 19px;
+      }
+      .intro h1 {
+        font-size: clamp(27px, 3.2vw, 45px);
+        line-height: 1.12;
+        font-weight: 640;
+        letter-spacing: -0.052em;
+        margin: 0;
+      }
+      .dateTag {
+        gap: 8px;
+        white-space: nowrap;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .calendar {
+        display: inline-block;
+        width: 15px;
+        height: 14px;
+        border: 1.5px solid #72889b;
+        border-radius: 3px;
+        background: linear-gradient(
+          transparent 3px,
+          #72889b 3px,
+          #72889b 4.5px,
+          transparent 4.5px
+        );
+      }
+      .filters {
+        justify-content: space-between;
+        gap: 18px;
+        margin: 0 0 17px;
+      }
+      .filterControls {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .filterControls label {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 550;
+      }
+      select {
+        max-width: 310px;
+        background: white;
+        border: 1px solid #bfcdd6;
+        border-radius: 5px;
+        padding: 7px 26px 7px 10px;
+        color: var(--ink);
+        font-size: 13px;
+      }
+      .reset {
+        border: 0;
+        color: var(--blue);
+        font-weight: 600;
+        background: none;
+        padding: 7px;
+      }
+      .reset:hover {
+        text-decoration: underline;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .metrics {
+        margin-bottom: 18px;
+      }
+      .metric {
+        border: 1px solid #c9d9e7;
+        border-radius: 11px;
+        overflow: hidden;
+        position: relative;
+        padding: 18px 23px 16px;
+        background: #e3edf6;
+        color: var(--navy);
+      }
+      .metric.dark {
+        background: #1c466e;
+        color: white;
+        border-color: #1c466e;
+      }
+      .metricTitle {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        line-height: 1.4;
+      }
+      .idTag {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        font-weight: 700;
+        background: #c7dced;
+        border: 1px solid #b2cbdf;
+        border-radius: 4px;
+        padding: 2px 6px;
+        white-space: nowrap;
+      }
+      .dark .idTag {
+        background: #315b81;
+        color: #f3f9fe;
+        border-color: #577b9a;
+      }
+      .big {
+        font-size: clamp(38px, 4.2vw, 55px);
+        line-height: 1.06;
+        font-weight: 600;
+        letter-spacing: -0.055em;
+        font-variant-numeric: tabular-nums;
+      }
+      .unit {
+        margin-left: 9px;
+        font-size: 16px;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .metricFoot {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        flex-wrap: wrap;
+        font-size: 13px;
+        color: #3a536a;
+        margin-top: 9px;
+      }
+      .dark .metricFoot {
+        color: #e0eff9;
+      }
+      .metricFoot strong {
+        color: inherit;
+      }
+      .ratioStrip {
+        display: inline-block;
+        width: 72px;
+        height: 6px;
+        border-radius: 5px;
+        overflow: hidden;
+        background: #bad0e1;
+      }
+      .ratioStrip i {
+        display: block;
+        height: 100%;
+        background: #28659f;
+      }
+      .dark .ratioStrip {
+        background: #386487;
+      }
+      .dark .ratioStrip i {
+        background: #ffcc84;
+      }
+      .panel,
+      .details {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .panel {
+        padding: 20px 22px 17px;
+        min-height: 284px;
+        display: flex;
+        flex-direction: column;
+      }
+      .panel h2,
+      .details h2 {
+        font-size: 19px;
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+        margin: 0;
+        font-weight: 650;
+      }
+      .sub {
+        font-size: 13px;
+        color: var(--muted);
+        margin: 4px 0 0;
+      }
+      .chartBody {
+        margin-top: 15px;
+        flex: 1;
+      }
+      .barRow {
+        display: grid;
+        grid-template-columns: minmax(95px, 39%) 1fr 35px;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        padding: 4px 3px;
+        color: var(--ink);
+        min-height: 30px;
+      }
+      .barRow:hover,
+      .barRow.chosen {
+        background: #f0f5fa;
+        border-color: #d1deea;
+      }
+      .barLabel {
+        font-size: 12px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+      }
+      .track {
+        width: 100%;
+        height: 12px;
+        display: flex;
+        align-items: stretch;
+        border-left: 1px solid #90a2b1;
+        background-image: linear-gradient(
+          to right,
+          transparent calc(100% - 1px),
+          #e3eaf0 calc(100% - 1px)
+        );
+        background-size: 25% 100%;
+      }
+      .piece {
+        display: block;
+        background: var(--blue);
+        height: 100%;
+        box-shadow: inset 0 0 0 0.6px #184872;
+      }
+      .piece.alt {
+        background: var(--sky);
+        box-shadow: inset 0 0 0 0.6px #759dbb;
+      }
+      .piece.gray {
+        background: #9cafbf;
+        box-shadow: inset 0 0 0 0.6px #768896;
+      }
+      .count {
+        font-size: 13px;
+        font-weight: 700;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .axis {
+        display: grid;
+        grid-template-columns: minmax(95px, 39%) 1fr 35px;
+        gap: 10px;
+        margin: 3px 4px 1px;
+      }
+      .axisScale {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        color: var(--muted);
+        border-top: 1px solid var(--line);
+        padding-top: 3px;
+      }
+      .legend {
+        gap: 9px 14px;
+        flex-wrap: wrap;
+        color: var(--muted);
+        font-size: 11px;
+        margin-top: 12px;
+      }
+      .miniKey {
+        gap: 5px;
+      }
+      .swatch {
+        width: 10px;
+        height: 10px;
+        background: var(--blue);
+        border: 1px solid #184872;
+        border-radius: 2px;
+      }
+      .swatch.alt {
+        background: var(--sky);
+        border-color: #759dbb;
+      }
+      .swatch.gray {
+        background: #9cafbf;
+        border-color: #768896;
+      }
+      .chartNote {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .empty {
+        padding: 25px 12px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .details {
+        margin-top: 18px;
+        overflow: hidden;
+      }
+      .detailHead {
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 19px 22px 13px;
+      }
+      .tableTools {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .search {
+        border: 1px solid #bdcdd9;
+        border-radius: 5px;
+        padding: 7px 10px;
+        width: 205px;
+        font-size: 13px;
+      }
+      .switch {
+        display: flex;
+        align-items: center;
+      }
+      .switch button {
+        border-radius: 0;
+        padding: 6px 10px;
+      }
+      .switch button:first-child {
+        border-radius: 5px 0 0 5px;
+      }
+      .switch button:last-child {
+        border-radius: 0 5px 5px 0;
+        border-left: 0;
+      }
+      .switch button[aria-pressed="true"] {
+        background: var(--navy);
+        color: white;
+        border-color: var(--navy);
+      }
+      .scrollTable {
+        overflow-x: auto;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 9px 12px;
+        vertical-align: top;
+        border-bottom: 1px solid #e4eaef;
+      }
+      th:first-child,
+      td:first-child {
+        padding-left: 22px;
+      }
+      th {
+        background: #edf2f6;
+        font-size: 11px;
+        color: #41596b;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      td:first-child {
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      td.titleCell {
+        min-width: 180px;
+        max-width: 410px;
+        font-weight: 540;
+      }
+      tbody tr:nth-child(even) {
+        background: #fafcfd;
+      }
+      .pager {
+        justify-content: space-between;
+        padding: 10px 20px;
+        color: var(--muted);
+        font-size: 12px;
+        gap: 12px;
+      }
+      .pager div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .pager button {
+        padding: 4px 10px;
+      }
+      .source {
+        font-size: 12px;
+        color: var(--muted);
+        margin: 12px 2px;
+      }
+      .notice {
+        font-size: 12px;
+        background: #fff2db;
+        color: #714309;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 650;
+      }
+      .method {
+        width: min(580px, calc(100% - 30px));
+        max-height: 83vh;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 25px;
+        color: var(--ink);
+      }
+      .method::backdrop {
+        background: #10283db0;
+      }
+      .method h2 {
+        margin: 0;
+        font-size: 23px;
+      }
+      .method dl {
+        font-size: 14px;
+      }
+      .method dt {
+        font-weight: 700;
+        margin-top: 15px;
+      }
+      .method dd {
+        margin: 3px 0;
+        color: var(--muted);
+      }
+      .method .detailHead {
+        padding: 0;
+        align-items: center;
+      }
+      .sr {
+        position: absolute;
+        clip: rect(0, 0, 0, 0);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      @media (max-width: 950px) {
+        .wrap {
+          width: calc(100% - 36px);
+        }
+        .panel {
+          padding: 16px;
+        }
+        .filterControls label {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 3px;
+        }
+        .detailHead {
+          flex-wrap: wrap;
+        }
+        .dateTag {
+          white-space: normal;
+        }
+        .mastRight {
+          gap: 10px;
+        }
+      }
+      @media (max-width: 700px) {
+        .wrap {
+          width: calc(100% - 24px);
+        }
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .intro {
+          display: block;
+          margin-top: 20px;
+        }
+        .dateTag {
+          margin-top: 8px;
+        }
+        .brand small,
+        .school {
+          display: none;
+        }
+        .navigation {
+          gap: 17px;
+        }
+        .navTab {
+          font-size: 12px;
+          padding-block: 14px 10px;
+        }
+        .metrics {
+          gap: 10px;
+        }
+        .metric {
+          padding: 14px 17px;
+        }
+        .panel {
+          min-height: 0;
+        }
+        .filters {
+          align-items: flex-end;
+          gap: 5px;
+        }
+        .filterControls {
+          gap: 7px;
+          min-width: 0;
+        }
+        .filterControls select {
+          max-width: min(240px, 61vw);
+        }
+        .reset {
+          font-size: 12px;
+          white-space: nowrap;
+        }
+        .details h2,
+        .panel h2 {
+          font-size: 18px;
+        }
+        .detailHead {
+          padding: 15px 13px 10px;
+        }
+        .pager {
+          padding: 10px;
+        }
+        .source {
+          font-size: 11px;
+        }
+        .search {
+          max-width: 100%;
+        }
+      }
+
+      .partnerTable { margin-top: 14px; width: 100%; }
+      .partnerTable th, .partnerTable td { padding: 7px 8px; }
+      .partnerTable th:first-child, .partnerTable td:first-child { padding-left: 8px; }
+      .partnerTable .numeric { text-align: right; font-variant-numeric: tabular-nums; }
+      .partnerPick { background: none; border: 0; padding: 2px 0; text-align: left; color: var(--blue); font-weight: 600; line-height: 1.3; }
+      .partnerPick:hover, .partnerPick[aria-pressed="true"] { text-decoration: underline; }
+      .partnerTable .sale { display: inline-block; color: #145759; font-weight: 650; }
+      #charts.programLayout { grid-template-columns: 1fr; gap: 15px; }
+      .programBand { display: grid; grid-template-columns: minmax(230px, 30%) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 11px; background: white; overflow: hidden; }
+      .programBand .metric { border: 0; border-radius: 0; display: flex; flex-direction: column; justify-content: center; padding: 22px; }
+      .programBand .metric.dark { background: #174f55; }
+      .programBand .dark .idTag { background: #2d6369; border-color: #5e898c; }
+      .programBand .metricTitle { align-items: flex-start; }
+      .programBand .panel { min-height: 0; border: 0; border-radius: 0; padding: 18px 24px; }
+      .programBand .panel h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+      .activityBreakdown { display: grid; grid-template-columns: 106px minmax(0,1fr); gap: 18px; align-items: center; margin: 14px 0 0; }
+      .rateRing { width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#21747a var(--rate), #dce8e9 0); }
+      .ringCenter { display: grid; place-content: center; width: 74px; height: 74px; background: white; border-radius: 50%; text-align: center; }
+      .ringCenter strong { font-size: 19px; line-height: 1.1; }
+      .ringCenter small { font-size: 10px; color: var(--muted); }
+      .outcomes { width: 100%; }
+      .outcomes th, .outcomes td { padding: 5px 7px; text-align: right; }
+      .outcomes th:first-child, .outcomes td:first-child { text-align: left; padding-left: 7px; }
+      .outcomes th { white-space: normal; }
+      .cohortRows { display: grid; gap: 4px; margin-top: 10px; }
+      .cohortRow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; border-top: 1px solid var(--line); padding: 5px 0; }
+      .statusPick { width: 168px; font-weight: 550; font-size: 13px; text-align: left; display:flex; align-items:center; justify-content:space-between; background:none; border:1px solid transparent; border-radius:4px; padding:5px; }
+      .statusPick:hover,.statusPick[aria-pressed="true"] { background:var(--soft); border-color:var(--line); }
+      .dotGroup { display:flex; flex-wrap:wrap; max-width:100%; }
+      .teamDot { width:24px; height:26px; display:grid; place-items:center; background:transparent; border:0; border-radius:4px; padding:0; }
+      .teamDot::before { content:""; width:13px; height:13px; border:1px solid #77909a; border-radius:50%; background:#bccdd1; }
+      .funded::before { background:#26737a; border-color:#1a595f; }
+      .unfunded::before { background:#e6bb7b; border-color:#9d702d; }
+      .teamDot:hover,.teamDot[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--navy); }
+      @media (max-width: 760px) {
+        .programBand { grid-template-columns: 1fr; }
+        .programBand .panel, .programBand .metric { padding: 15px; }
+        .activityBreakdown { grid-template-columns: 1fr; gap: 10px; }
+        .outcomes { table-layout: fixed; }
+        .outcomes th:first-child { width: 45%; }
+        .partnerTable th { white-space: normal; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="wrap mastInner">
+        <div class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span
+          ><span>Analitik FIF</span><small>Inovasi dan Kewirausahaan</small>
+        </div>
+        <div class="mastRight">
+          <span class="school">Telkom University</span
+          ><button class="guide" id="guide">Panduan data</button>
+        </div>
+      </div>
+    </header>
+    <nav aria-label="Halaman dashboard" class="navBar">
+      <div class="wrap navigation">
+        <button class="navTab" id="nav1" data-page="inovasi">
+          Inovasi &amp; kolaborasi</button
+        ><button class="navTab" id="nav2" data-page="startup">
+          Penelitian &amp; startup
+        </button>
+      </div>
+    </nav>
+    <main class="wrap">
+      <div class="intro">
+        <h1 id="heading"></h1>
+        <span class="dateTag"
+          ><i class="calendar" aria-hidden="true"></i><span id="date"></span
+        ></span>
+      </div>
+      <div class="filters">
+        <div class="filterControls" id="filters"></div>
+        <button class="reset" id="reset">Reset filter</button>
+      </div>
+      <div class="grid metrics" id="metrics"></div>
+      <div class="grid" id="charts"></div>
+      <section class="details" aria-labelledby="detailName">
+        <div class="detailHead">
+          <div>
+            <h2 id="detailName"></h2>
+            <p class="sub" id="context"></p>
+          </div>
+          <div class="tableTools">
+            <div class="switch" id="viewSwitch" hidden>
+              <button data-view="activities">Kegiatan</button
+              ><button data-view="teams">Tim inkubasi</button>
+            </div>
+            <label
+              ><span class="sr">Cari dalam tabel rincian</span
+              ><input
+                id="search"
+                class="search"
+                type="search"
+                placeholder="Cari di tabel rincian…"
+            /></label>
+          </div>
+        </div>
+        <div class="scrollTable">
+          <table aria-labelledby="detailName">
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <span id="range" aria-live="polite"></span>
+          <div>
+            <button id="prev" aria-label="Halaman tabel sebelumnya">‹</button
+            ><span id="pageNo"></span
+            ><button id="next" aria-label="Halaman tabel berikutnya">›</button>
+          </div>
+        </div>
+      </section>
+      <p class="source" id="source"></p>
+    </main>
+    <dialog class="method" id="guideDialog" aria-labelledby="guideTitle">
+      <div class="detailHead">
+        <h2 id="guideTitle">Panduan data</h2>
+        <button class="dialogClose" id="closeGuide">Tutup</button>
+      </div>
+      <dl>
+        <dt>KPI 1 · Kolaborasi industri</dt>
+        <dd>
+          Jumlah baris fakta kolaborasi dengan mitra pada sektor Industri &amp;
+          Manufaktur. Komersialisasi mengikuti status pada data KI.
+        </dd>
+        <dt>KPI 3 · Penelitian dan PkM</dt>
+        <dd>
+          DWH menandai kegiatan melalui kecocokan nama startup dengan daftar
+          inkubasi. Persentase menggunakan jumlah kegiatan pada jenis yang
+          dipilih sebagai penyebut. Jumlah pelaksana dosen belum tersedia.
+        </dd>
+        <dt>KPI 4 · Kekayaan intelektual</dt>
+        <dd>
+          Setiap karya dihitung satu kali berdasarkan ID. Penerapan industri
+          mensyaratkan status sudah diterapkan dan mitra pada sektor Industri
+          &amp; Manufaktur. Periode sumber diberikan untuk keseluruhan data KI.
+        </dd>
+        <dt>KPI 5 · Tim startup</dt>
+        <dd>
+          Nama tim unik dihitung dari daftar keanggotaan inkubasi 2025. Data
+          batch belum membuktikan pendanaan. Pada mode Aktual seluruh status
+          pendanaan belum diketahui. Mode Simulasi menggunakan nama dan status
+          tim fiktif.
+        </dd>
+        <dt>Sumber dan cara penggunaan</dt>
+        <dd>
+          Salinan data tertanam berasal dari model Power BI Inovasi FIF. Pilih
+          filter, mitra, jenis kegiatan, batang, atau titik tim untuk menelusuri rincian. Pencarian hanya
+          menyaring isi tabel. Reset filter berlaku pada halaman aktif.
+        </dd>
+      </dl>
+    </dialog>
+    <noscript
+      >Aktifkan JavaScript di browser untuk menggunakan dashboard
+      interaktif.</noscript
+    >
+    <script type="application/json" id="snapshot">
+      {
+        "works": [
+          {
+            "id": 1,
+            "title": "Metode Prediksi Tipe Kepribadian Big Five Berdasarkan Unggahan di Mikroblog Twitter",
+            "kind": "Paten",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 2,
+            "title": "Metode Perhitungan Rating Produk Berskala 5 Di Situs Web Berdasarkan Personalisasi Fitur Produk",
+            "kind": "Paten",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 3,
+            "title": "Alat untuk Melakukan Presensi Berbasis Pengenalan Wajah yang dapat Dikendalikan dari Jarak Jauh",
+            "kind": "Paten",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 4,
+            "title": "FeelsQuest",
+            "kind": "Desain Industri",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 5,
+            "title": "Desain Antarmuka Aplikasi Web “Tel-u Class” dengan Generative AI sebagai Media Pembelajaran Kelas Virtual",
+            "kind": "Desain Industri",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 6,
+            "title": "DESAIN UI/UX SWARANA",
+            "kind": "Desain Industri",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 7,
+            "title": "PENGANTAR REKAYASA PERANGKAT LUNAK",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 8,
+            "title": "BASIS DATA RANTAI PERIWAYATAN HADITS SHAHIH BUKHARI UNTUK ANALISIS PENCOCOKAN NAMA",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 9,
+            "title": "APLIKASI MY TEL-U MOBILE VERSI 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 14,
+            "partner": "Pegawai dan Dosen",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 10,
+            "title": "TAS PUNDAK ECO-CYCLE MINIMALIST",
+            "kind": "Desain Industri",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Pengajuan DJKI",
+            "industry": false
+          },
+          {
+            "id": 11,
+            "title": "TAS PUNDAK ETHIC BOHO",
+            "kind": "Desain Industri",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Ya",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 12,
+            "title": "TAS JINJING ECO FROLIC",
+            "kind": "Desain Industri",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 13,
+            "title": "LITERASI KEBENCANAAN: HIDROLOGI, KONSEP ALIRAN AIR, PENYEBAB BANJIR DAN DINAMIKA LINGKUNGAN",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Ya",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 14,
+            "title": "APLIKASI OUTCOME BASED EDUCATION (OBE) RENCANA PEMBELAJARAN SEMESTER (RPS)",
+            "kind": "Hak Cipta",
+            "partnerId": 6,
+            "partner": "Kaprodi, Koordinator Mata Kuliah, dan Dosen Telkom University",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 15,
+            "title": "METODE PENGHENTIAN PUTARAN HARD DISK PADA SISTEM HARDWARE WRITE BLOCKER",
+            "kind": "Paten",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Pengajuan DJKI",
+            "industry": false
+          },
+          {
+            "id": 16,
+            "title": "APLIKASI PREDIKSI SAHAM AAPL",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 17,
+            "title": "Aplikasi ExplainMedQA",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 18,
+            "title": "Visual Analytical Tool untuk Wawasan Pertanian Berbasis Data",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 19,
+            "title": "Pendeteksi Kondisi Paru-Paru Berbasis Faster RCNN dan MobileNetV3",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 20,
+            "title": "Aplikasi Klasifikasi Objek Astronomi Berbasis Machine Learning",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 21,
+            "title": "Pengembangan Solusi Berbasis PWA untuk Keterlibatan Orang Tua pada Aktifitas Siswa",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Ya",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 22,
+            "title": "APLIKASI MOBILE BERBASIS ANDROID UNTUK PELAPORAN AKTIVITAS GENG MOTOR DENGAN DETEKSI ARTIFICIAL INTELLIGENCE",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Ya",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 23,
+            "title": "SISTEM INFORMASI PEMERIKSAAN KANKER SERVIKS",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 24,
+            "title": "INTEGRASI SISTEM PEMANTAUAN PENGEMUDI BERBASIS AI DAN SENSOR LIDAR UNTUK DETEKSI DINI RISIKO KECELAKAAN",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 25,
+            "title": "METODE MEDIA ASISTIF REALITAS VIRTUAL UNTUK KOMUNIKASI KELUARGA ANAK DIFABEL",
+            "kind": "Paten",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Pengajuan DJKI",
+            "industry": false
+          },
+          {
+            "id": 26,
+            "title": "LOGO NETIVA.ID",
+            "kind": "Merek",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 27,
+            "title": "Aplikasi backwash Filter Air berbasis IoT",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 28,
+            "title": "AIOT-TRACKEDGE: SISTEM PELACAKAN PENGIRIMAN BARANG BERBASIS ARTIFICIAL INTELLIGENCE (AI) DAN EDGE COMPUTING",
+            "kind": "Paten",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Pengajuan DJKI",
+            "industry": false
+          },
+          {
+            "id": 29,
+            "title": "Sistem Automasi Segmentasi Nasabah Bank Berbasis Analisis Data Demografi dan Finansial",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 30,
+            "title": "Self-Assessment Digital Forensic Readiness for Incident Data Breach",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 31,
+            "title": "SIMAPEL (Sistem Manajemen Pembelajaran)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 32,
+            "title": "SiNESA (Sistem Nilai dan Evaluasi Siswa Aktif)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 33,
+            "title": "KMS Digital Desa Lebakwangi",
+            "kind": "Hak Cipta",
+            "partnerId": 3,
+            "partner": "Desa",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 34,
+            "title": "Aplikasi Pengolahan Data Lansia",
+            "kind": "Hak Cipta",
+            "partnerId": 24,
+            "partner": "Tim Penggerak PKK Kelurahan Cipamokolan Kota Bandung",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 35,
+            "title": "Website Aplikasi Digital Marketing dan GIS pada Koperasi Anugerah Batik Ciwaringin",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 36,
+            "title": "Sistem Manajemen Dokumen untuk Sekolah",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 37,
+            "title": "SIKESA (Sistem Indeks Kebahagiaan Siswa)",
+            "kind": "Hak Cipta",
+            "partnerId": 19,
+            "partner": "SMP Ar Rafi' Drajat Bandung",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 38,
+            "title": "APLIKASI SSO DAN APLIKASI AGENDA KEGIATAN PESANTREN AL-BAHJAH",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 39,
+            "title": "Antarmuka Modul Lowongan Magang dan Approval",
+            "kind": "Desain Industri",
+            "partnerId": 5,
+            "partner": "Fakultas Ilmu Terapan, Universitas Telkom",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Pengajuan DJKI",
+            "industry": false
+          },
+          {
+            "id": 40,
+            "title": "APLIKASI KEPEGAWAIAN AL-BAHJAH",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 41,
+            "title": "Belajar Mabrur V.2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 42,
+            "title": "Adaptive Reconnaissance Detection - IDS (ARD-IDS) Sistem Pendeteksi Aktivitas Reconnaissance Berbasis Anomali",
+            "kind": "Hak Cipta",
+            "partnerId": 17,
+            "partner": "Perum PERURI",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": true
+          },
+          {
+            "id": 43,
+            "title": "FlowForge",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 44,
+            "title": "APLIKASI PREDIKSI NPM SEKURITAS",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 45,
+            "title": "Aplikasi Dashboard Analytics Mesin Sawit",
+            "kind": "Hak Cipta",
+            "partnerId": 11,
+            "partner": "PKS Pagar Merbau PTPN IV Regional II KSO PalmCo",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": true
+          },
+          {
+            "id": 46,
+            "title": "PDP Awareness Scoring System (PASS-PDP)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 47,
+            "title": "Aplikasi Home Face Guard",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 48,
+            "title": "Aplikasi Deepfake Image Detector",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 49,
+            "title": "Deteksi Aritmia EKG Menggunakan Model Berbasis Transformer: Autoencoder",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 50,
+            "title": "Modul Website Desa Galuga",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 51,
+            "title": "Aplikasi Infinite Storage Glitch",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 52,
+            "title": "Aplikasi Animal AR",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 53,
+            "title": "Aplikasi Asesmen Karakter Harmony, Excellence, dan Integrity pada Mahasiswa",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 54,
+            "title": "Exploratory Vehicle Market Visualization",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 55,
+            "title": "WEB PEMAKAMAN YAYASAN TIMBANGANTEN BANDUNG",
+            "kind": "Hak Cipta",
+            "partnerId": 28,
+            "partner": "Yayasan Timbanganten Bandung",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 56,
+            "title": "Aplikasi Sigedung",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 57,
+            "title": "Aplikasi Web Edukatif",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 58,
+            "title": "Aplikasi Admisi versi 5.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 59,
+            "title": "Aplikasi Admisi versi 4.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 60,
+            "title": "Aplikasi Admisi versi 5.2",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 61,
+            "title": "Aplikasi Admisi versi 5.1",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 62,
+            "title": "Web Security and Personal Data Protection Maturity",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 63,
+            "title": "Aplikasi digi-TRAIN versi 1.2",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 64,
+            "title": "Aplikasi digi-TRAIN versi 1.1",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 65,
+            "title": "Aplikasi digi-TRAIN versi 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 66,
+            "title": "Aplikasi Permit Services versi 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 67,
+            "title": "Aplikasi Registrasi Mahasiswa Baru Internasional versi 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 68,
+            "title": "Aplikasi Waskita – Radical Content Classification System",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 69,
+            "title": "IndoSpamDetect",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 70,
+            "title": "Aplikasi BaSO versi 1.4",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 71,
+            "title": "Aplikasi BaSO (Pembuatan Surat Online) versi 1.3",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 72,
+            "title": "Aplikasi BaSO versi 1.5",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 73,
+            "title": "e-Purchasing Consumable",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 74,
+            "title": "Guidance layout project NSCIS (web design)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 75,
+            "title": "Meningkatkan skill pemrograman web : HTML, CSS, PHP-MySqli, PHP-OOP, Bootstrap framework, dan MVC-Yii2, framework",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 76,
+            "title": "DailyBloom: Platform Digital Gratitude Journal",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 77,
+            "title": "Melanotect: Aplikasi Cerdas Deteksi Kanker Kulit Berbasis Website",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 78,
+            "title": "Agora: Platform Komunitas Berbasis Website untuk Berbagi Informasi dalam Bentuk Catatan Digital",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 79,
+            "title": "MUE: Aplikasi Web untuk Pelacakan Mood dan Journaling Kesehatan Mental",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 80,
+            "title": "Internify: Aplikasi Manajemen Pendaftaran Magang Terintegrasi",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 81,
+            "title": "Landing Page Humic Prototyping",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 82,
+            "title": "Katalog Product Humic",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 83,
+            "title": "Humic Conference System",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 84,
+            "title": "AI4WellBeing",
+            "kind": "Merek",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Pengajuan DJKI",
+            "industry": false
+          },
+          {
+            "id": 85,
+            "title": "Aplikasi SOANG versi 3.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 86,
+            "title": "Aplikasi digi-SIJAB versi 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 87,
+            "title": "Aplikasi TelU Point TPA versi 1.3",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 88,
+            "title": "Aplikasi SOANG versi 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 89,
+            "title": "APLIKASI EDUKASI : SI UGA (UGAHARI)",
+            "kind": "Hak Cipta",
+            "partnerId": 23,
+            "partner": "TK Telkom Dayeuhkolot",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 90,
+            "title": "AI Chatbot Assistant Home Decor Indonesia",
+            "kind": "Hak Cipta",
+            "partnerId": 13,
+            "partner": "PT. Home Decor",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": true
+          },
+          {
+            "id": 91,
+            "title": "Aplikasi Pelatihan IoT",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 92,
+            "title": "Aplikasi User Management - Change and Forgot Password versi 3.1",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 93,
+            "title": "FDP Mirror ver.1",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 94,
+            "title": "Aplikasi Merpati versi 1.1",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 95,
+            "title": "SIABDes Maxy",
+            "kind": "Hak Cipta",
+            "partnerId": 12,
+            "partner": "PT. Aiesha Cahaya Gemilang",
+            "applied": "Ya",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": true
+          },
+          {
+            "id": 96,
+            "title": "Seerumah: Platform Digital Integrasi Layanan Properti",
+            "kind": "Hak Cipta",
+            "partnerId": 9,
+            "partner": "Masyarakat umum (Pencari hunian/investor properti), Agen Properti Independen, dan kantor-kantor pemasaran properti.",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 97,
+            "title": "Website Desa Wisata Banjarsari Pengalengan",
+            "kind": "Hak Cipta",
+            "partnerId": 16,
+            "partner": "Pemerintah Desa Banjarsari",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 98,
+            "title": "Green Fertile: Sistem Monitoring Kesuburan Tanah Berbasis Aplikasi Mobile",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 99,
+            "title": "Aplikasi Merpati versi 1.2",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 100,
+            "title": "Aplikasi Generate Tagihan",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Ya",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 101,
+            "title": "Aplikasi User Management - Dasboard Versi 2.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 102,
+            "title": "MathSolver Pro AI-Powered Step-by-Step Mathematics Learning for Every Student",
+            "kind": "Hak Cipta",
+            "partnerId": 8,
+            "partner": "Mahasiswa Universitas Telkom",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 103,
+            "title": "Aplikasi Perankingan Karya Ilmiah",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 104,
+            "title": "Aplikasi SEEDS versi 3.0",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 105,
+            "title": "Sistem Donasi Yayasan Amanah Ummah",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 106,
+            "title": "Aplikasi SI-DiA (Sistem Informasi Studi Lanjut)",
+            "kind": "Hak Cipta",
+            "partnerId": 25,
+            "partner": "Universitas Telkom",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 107,
+            "title": "Sistem Booking Yoga Minimalist Studio",
+            "kind": "Hak Cipta",
+            "partnerId": 10,
+            "partner": "Minimalist Studio",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 108,
+            "title": "Sistem Booking pada Foto Studio berbasis PWA",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 109,
+            "title": "Aplikasi Trans Tuc-Tuc",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 110,
+            "title": "FotosisAR: Media Pembelajaran Berbasis Augmented Reality pada Materi Fotosintesis untuk Siswa Sekolah Dasar",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 111,
+            "title": "Aplikasi Petualangan Angka Ajaib",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 112,
+            "title": "Aplikasi Pinjaman Kita",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 113,
+            "title": "Aplikasi GMMSales",
+            "kind": "Hak Cipta",
+            "partnerId": 2,
+            "partner": "CV Global Mandiri Mobilindo",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": true
+          },
+          {
+            "id": 114,
+            "title": "DIGITALISASI KATALOG PRODUK DAUR ULANG DAN PENGUATAN BRANDING MELALUI PENGEMBANGAN WEBSITE KOMUNITAS TEMAN PILAH UNTUK MENINGKATKAN AKSESIBILITAS DAN PERLUASAN PASAR PRODUK RAMAH LINGKUNGAN",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 115,
+            "title": "Aplikasi Web WAREG (Wise Asset for Real Economy & Grocery)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 116,
+            "title": "Aplikasi Website LOKERIA.ID",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 117,
+            "title": "APLIKASI UMKM HEALTH PREDICTOR (UHP)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 118,
+            "title": "Website e-Dasawisma",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 119,
+            "title": "IMPLEMENTASI TEKNOLOGI VIRTUAL TOUR 360° BERBASIS WEB UNTUK DIGITALISASI WISATA RELIGI MASJID AGUNG KOTA SUKABUMI MENGGUNAKAN DATA CITRA",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 120,
+            "title": "APLIKASI PRESENSI MOBILE PESANTREN YAYASAN AL-BAHJAH",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 121,
+            "title": "APLIKASI PPDB PESANTREN YAYASAN AL-BAHJAH",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 122,
+            "title": "Kms Digital Desa Lebakwangi V.2",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 123,
+            "title": "ECHO WEBSITE: Platform Evaluasi Pembelajaran untuk Pendamping Siswa Tunanetra",
+            "kind": "Hak Cipta",
+            "partnerId": 22,
+            "partner": "Sentra Wyata Guna",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 124,
+            "title": "Aplikasi Front-End pangandaran-ai",
+            "kind": "Hak Cipta",
+            "partnerId": 15,
+            "partner": "Pemerintah Daerah Kabupaten Pangandaran",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 125,
+            "title": "Website Perancangan Virtual Tour 360 Desa Cimaragas untuk Meningkatkan Awareness Masyarakat Terhadap Potensi Wilayah Cimaragas",
+            "kind": "Hak Cipta",
+            "partnerId": 4,
+            "partner": "Desa Cimaragas Kecamatan Pangatikan Garut, Wanaraja, Jawa Barat, Indonesia",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 126,
+            "title": "APLIKASI EDUKASI : FINQUEST (Financial Quest)",
+            "kind": "Hak Cipta",
+            "partnerId": 21,
+            "partner": "SMP TELKOM BANDUNG",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 127,
+            "title": "SIARA (Sistem Arrafi Cerdas)",
+            "kind": "Hak Cipta",
+            "partnerId": 20,
+            "partner": "SMP Ar Rafi’ Drajat Bandung",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 128,
+            "title": "Pengembangan Pengelolaan Kehadiran Alumni pada Event Pesantren Berbasis Web",
+            "kind": "Hak Cipta",
+            "partnerId": 18,
+            "partner": "Pondok Pesantren Al-Quran Al-Falah 2 Nagreg",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 129,
+            "title": "Sistem Manajemen Bengkel GarasiBMW (SMB-GarasiBMW)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 130,
+            "title": "Sistem IDAMAN TSL Jawa Barat",
+            "kind": "Hak Cipta",
+            "partnerId": 1,
+            "partner": "Balai Besar Konservasi Sumber Daya Alam Jawa Barat (BBKSDA JAWA BARAT)",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 131,
+            "title": "LogiLearn",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 132,
+            "title": "ReTide",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 133,
+            "title": "Pengembangan SIstem Digital Storytelling Berbasis Komunitas sebagai Teknologi Tepat Guna untuk Penguatan Branding Kriya Gerabah Sitiwinangun",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 134,
+            "title": "website Virtual Tour 360 untuk Digital Teknik Kriya Desa Sitiwinangun",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 135,
+            "title": "SENTRY : Secure Network Threat Response System",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 136,
+            "title": "Squad Hub Website FIFA Time Picker",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 137,
+            "title": "GEOCIMA (Geospasial Cimaragas Mapping Application)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 138,
+            "title": "Aplikasi LaundryKu",
+            "kind": "Hak Cipta",
+            "partnerId": 7,
+            "partner": "Laundry Putri",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 139,
+            "title": "SiKGN (Sistem Knowledge Graph Novel)",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 140,
+            "title": "ASPIRA: Aplikasi Aspirasi dan Pengaduan Mahasiswa",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 141,
+            "title": "MindCare Mobile : Klasifikasi Kesehatan Mental Berbasis AI: Stress, Depresi, dan Kecemasan",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 142,
+            "title": "SalsaTrack: Sistem Tracking dan Prediksi Keterlambatan Pesanan Berbasis Web",
+            "kind": "Hak Cipta",
+            "partnerId": 26,
+            "partner": "Warung Salsabila",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 143,
+            "title": "SISTEM INFORMASI MANAJEMEN RANTAI PASOK DAN MARKETPLACE TEKSTIL BERBASIS WEB UNTUK OPTIMALISASI OPERASIONAL MITRA ABADI",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 144,
+            "title": "Website TIMGRAVID V.2",
+            "kind": "Hak Cipta",
+            "partnerId": 27,
+            "partner": "Yayasan Sajarah Timbanganten Bandung",
+            "applied": "Ya",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 145,
+            "title": "Transport Fraud Detection in Smart Farming: A Hybrid Statistical Method Based on GPS Data Analysi",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 146,
+            "title": "aplikasi alat bantu pengenalan objek untuk orang buta",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Belum diketahui",
+            "sale": "Belum diketahui",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          },
+          {
+            "id": 147,
+            "title": "JPEG Signature-Based Camera Verifier",
+            "kind": "Hak Cipta",
+            "partnerId": 0,
+            "partner": "Belum tercatat",
+            "applied": "Tidak",
+            "sale": "Tidak",
+            "status": "Sertifikat Selesai",
+            "industry": false
+          }
+        ],
+        "links": [
+          { "id": 1, "work": 9, "sector": "Lainnya", "sale": "Ya" },
+          { "id": 2, "work": 14, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          {
+            "id": 3,
+            "work": 34,
+            "sector": "Pemerintahan & Publik",
+            "sale": "Tidak"
+          },
+          {
+            "id": 4,
+            "work": 37,
+            "sector": "Pendidikan Dasar & Menengah",
+            "sale": "Ya"
+          },
+          {
+            "id": 5,
+            "work": 42,
+            "sector": "Industri & Manufaktur",
+            "sale": "Tidak"
+          },
+          {
+            "id": 6,
+            "work": 45,
+            "sector": "Industri & Manufaktur",
+            "sale": "Ya"
+          },
+          {
+            "id": 7,
+            "work": 55,
+            "sector": "Sosial & Keagamaan",
+            "sale": "Tidak"
+          },
+          { "id": 8, "work": 58, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 9, "work": 59, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 10, "work": 60, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 11, "work": 61, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 12, "work": 63, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 13, "work": 64, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 14, "work": 65, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 15, "work": 66, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 16, "work": 67, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 17, "work": 70, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 18, "work": 71, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 19, "work": 72, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          {
+            "id": 20,
+            "work": 84,
+            "sector": "Pendidikan Tinggi",
+            "sale": "Tidak"
+          },
+          { "id": 21, "work": 85, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 22, "work": 86, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 23, "work": 87, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 24, "work": 88, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 25, "work": 89, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          {
+            "id": 26,
+            "work": 90,
+            "sector": "Industri & Manufaktur",
+            "sale": "Tidak"
+          },
+          { "id": 27, "work": 92, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          { "id": 28, "work": 94, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          {
+            "id": 29,
+            "work": 95,
+            "sector": "Industri & Manufaktur",
+            "sale": "Belum diketahui"
+          },
+          { "id": 30, "work": 96, "sector": "UMKM & Masyarakat", "sale": "Ya" },
+          { "id": 31, "work": 99, "sector": "Pendidikan Tinggi", "sale": "Ya" },
+          {
+            "id": 32,
+            "work": 100,
+            "sector": "Pendidikan Tinggi",
+            "sale": "Ya"
+          },
+          {
+            "id": 33,
+            "work": 101,
+            "sector": "Pendidikan Tinggi",
+            "sale": "Tidak"
+          },
+          {
+            "id": 34,
+            "work": 104,
+            "sector": "Pendidikan Tinggi",
+            "sale": "Tidak"
+          },
+          {
+            "id": 35,
+            "work": 106,
+            "sector": "Pendidikan Tinggi",
+            "sale": "Tidak"
+          },
+          { "id": 36, "work": 107, "sector": "Lainnya", "sale": "Tidak" },
+          {
+            "id": 37,
+            "work": 113,
+            "sector": "Industri & Manufaktur",
+            "sale": "Tidak"
+          },
+          { "id": 38, "work": 123, "sector": "Lainnya", "sale": "Tidak" },
+          {
+            "id": 39,
+            "work": 124,
+            "sector": "Pemerintahan & Publik",
+            "sale": "Tidak"
+          },
+          {
+            "id": 40,
+            "work": 126,
+            "sector": "Pendidikan Tinggi",
+            "sale": "Tidak"
+          },
+          {
+            "id": 41,
+            "work": 127,
+            "sector": "Pendidikan Dasar & Menengah",
+            "sale": "Tidak"
+          },
+          {
+            "id": 42,
+            "work": 128,
+            "sector": "Sosial & Keagamaan",
+            "sale": "Tidak"
+          },
+          {
+            "id": 43,
+            "work": 130,
+            "sector": "Pendidikan Dasar & Menengah",
+            "sale": "Tidak"
+          },
+          {
+            "id": 44,
+            "work": 138,
+            "sector": "UMKM & Masyarakat",
+            "sale": "Tidak"
+          },
+          {
+            "id": 45,
+            "work": 144,
+            "sector": "Sosial & Keagamaan",
+            "sale": "Tidak"
+          }
+        ],
+        "activities": [
+          {
+            "id": "K-001",
+            "name": "Safea Indonesia",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 1
+          },
+          {
+            "id": "K-002",
+            "name": "Jatim Bissa",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 8
+          },
+          {
+            "id": "K-003",
+            "name": "Handai Coffee",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 3
+          },
+          {
+            "id": "K-004",
+            "name": "CoHive",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 4
+          },
+          {
+            "id": "K-005",
+            "name": "KLINIKU",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-006",
+            "name": "Tabrizah",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 3
+          },
+          {
+            "id": "K-007",
+            "name": "Berdaya",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 4
+          },
+          {
+            "id": "K-008",
+            "name": "ClickCar",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-009",
+            "name": "Matching Freelance",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 2
+          },
+          {
+            "id": "K-010",
+            "name": "FlicknFit",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-011",
+            "name": "Atomix",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-012",
+            "name": "Farmingo",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-013",
+            "name": "PintuCakrawala",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 3
+          },
+          {
+            "id": "K-014",
+            "name": "PoolUp!",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 3
+          },
+          {
+            "id": "K-015",
+            "name": "Kompetisia",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 2
+          },
+          {
+            "id": "K-016",
+            "name": "Nexilium",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 3
+          },
+          {
+            "id": "K-017",
+            "name": "AplikaSekolah",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-018",
+            "name": "Starticas",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 1
+          },
+          {
+            "id": "K-019",
+            "name": "Redooceit",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-020",
+            "name": "Nexilium",
+            "kind": "Program Inkubasi Startup",
+            "year": "2025",
+            "result": "Terindikasi",
+            "students": 3
+          },
+          {
+            "id": "K-021",
+            "name": "Adosistering",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-022",
+            "name": "DataByte Solution Indonesia",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-023",
+            "name": "ADA4Career",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-024",
+            "name": "FlicknFit",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-025",
+            "name": "TED.Estate",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-026",
+            "name": "DIGIN",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-027",
+            "name": "Warestock.ai",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-028",
+            "name": "CuanTelligent",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-029",
+            "name": "BengkelGo",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-030",
+            "name": "Ulyn AI",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-031",
+            "name": "Kerja Kuy!",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-032",
+            "name": "Unova",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-033",
+            "name": "PulangSehat",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-034",
+            "name": "EDGEYRA",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-035",
+            "name": "Akses Belajar",
+            "kind": "PKM Kewirausahaan",
+            "year": "2025",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-036",
+            "name": "Archon",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-037",
+            "name": "HozThink!",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-038",
+            "name": "Reliv",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-039",
+            "name": "Hydrosmart",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-040",
+            "name": "Pandai NeuroLearn 2.0",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-041",
+            "name": "ThinkSpace",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-042",
+            "name": "Visiora",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-043",
+            "name": "Zetech",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-044",
+            "name": "NextCode",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-045",
+            "name": "KitaBelajar",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-046",
+            "name": "My School Mate",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-047",
+            "name": "Kosnect",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-048",
+            "name": "Yugma-IoT",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-049",
+            "name": "Diagonal Robotics",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-050",
+            "name": "MyMealsKost",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-051",
+            "name": "Pathfind",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-052",
+            "name": "MedGo",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          },
+          {
+            "id": "K-053",
+            "name": "EduFlow",
+            "kind": "PKM Kewirausahaan",
+            "year": "2026",
+            "result": "Belum terindikasi",
+            "students": 0
+          }
+        ],
+        "teams": [
+          {
+            "id": "T-001",
+            "name": "AplikaPKL",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 3
+          },
+          {
+            "id": "T-002",
+            "name": "Berdaya",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 4
+          },
+          {
+            "id": "T-003",
+            "name": "CoHive",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 4
+          },
+          {
+            "id": "T-004",
+            "name": "FLICKNFIT",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 1
+          },
+          {
+            "id": "T-005",
+            "name": "Handai Coffee",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 3
+          },
+          {
+            "id": "T-006",
+            "name": "Jatim Bissa",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 8
+          },
+          {
+            "id": "T-007",
+            "name": "Kompetisia",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 2
+          },
+          {
+            "id": "T-008",
+            "name": "Matching Freelance",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 2
+          },
+          {
+            "id": "T-009",
+            "name": "Nexilium",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 3
+          },
+          {
+            "id": "T-010",
+            "name": "PintuCakrawala",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 3
+          },
+          {
+            "id": "T-011",
+            "name": "PoolUp!",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 3
+          },
+          {
+            "id": "T-012",
+            "name": "Redooceit",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 1
+          },
+          {
+            "id": "T-013",
+            "name": "Safea Indonesia",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 1
+          },
+          {
+            "id": "T-014",
+            "name": "Start Smart",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 2
+          },
+          {
+            "id": "T-015",
+            "name": "Starticas",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 1
+          },
+          {
+            "id": "T-016",
+            "name": "Tabrizah",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Aktual",
+            "size": 3
+          },
+          {
+            "id": "S-001",
+            "name": "Tim simulasi 01",
+            "year": "2025",
+            "status": "Didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-002",
+            "name": "Tim simulasi 02",
+            "year": "2025",
+            "status": "Didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-003",
+            "name": "Tim simulasi 03",
+            "year": "2025",
+            "status": "Didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-004",
+            "name": "Tim simulasi 04",
+            "year": "2025",
+            "status": "Didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-005",
+            "name": "Tim simulasi 05",
+            "year": "2025",
+            "status": "Didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-006",
+            "name": "Tim simulasi 06",
+            "year": "2025",
+            "status": "Didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-007",
+            "name": "Tim simulasi 07",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-008",
+            "name": "Tim simulasi 08",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-009",
+            "name": "Tim simulasi 09",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-010",
+            "name": "Tim simulasi 10",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-011",
+            "name": "Tim simulasi 11",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-012",
+            "name": "Tim simulasi 12",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-013",
+            "name": "Tim simulasi 13",
+            "year": "2025",
+            "status": "Tidak didanai",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-014",
+            "name": "Tim simulasi 14",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-015",
+            "name": "Tim simulasi 15",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Simulasi",
+            "size": null
+          },
+          {
+            "id": "S-016",
+            "name": "Tim simulasi 16",
+            "year": "2025",
+            "status": "Belum diketahui",
+            "mode": "Simulasi",
+            "size": null
+          }
+        ]
+      }
+    </script>
+    <script>
+      "use strict";
+      const db = JSON.parse(document.getElementById("snapshot").textContent);
+      const el = (id) => document.getElementById(id);
+      const fmt = new Intl.NumberFormat("id-ID");
+      const percent = new Intl.NumberFormat("id-ID", {
+        style: "percent",
+        maximumFractionDigits: 1,
+      });
+      const pageSize = 8;
+      const worksById = new Map(db.works.map((work) => [work.id, work]));
+      const industryLinks = db.links.filter(
+        (link) => link.sector === "Industri & Manufaktur",
+      );
+      const partners = unique(
+        industryLinks.map((link) => worksById.get(link.work).partner),
+      );
+      const kinds = unique(db.works.map((work) => work.kind));
+      const programs = unique(db.activities.map((activity) => activity.kind));
+      let active = location.hash === "#startup" ? "startup" : "inovasi";
+      let states = { inovasi: initialState(), startup: initialState() };
+      let tableData = { headers: [], rows: [] };
+      // Mulai setiap halaman dengan sumber aktual dan seluruh kategori.
+      function initialState() {
+        return {
+          partner: "",
+          kind: "",
+          program: "",
+          mode: "Aktual",
+          funding: "",
+          team: "",
+          view: "activities",
+          search: "",
+          page: 0,
+        };
+      }
+      // Urutkan pilihan menurut nama Indonesia dan singkirkan duplikasi.
+      function unique(values) {
+        return Array.from(new Set(values)).sort((a, b) =>
+          a.localeCompare(b, "id"),
+        );
+      }
+      // Lindungi karakter khusus pada label yang berasal dari dataset.
+      function esc(value) {
+        return String(value ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+      // Susun dropdown dengan pilihan aktif yang tetap terlihat setelah pembaruan.
+      function dropdown(key, label, values, current, allLabel) {
+        const opts = allLabel
+          ? [["", allLabel], ...values.map((v) => [v, v])]
+          : values.map((v) => [v, v]);
+        return (
+          "<label>" +
+          esc(label) +
+          '<select id="f-' +
+          key +
+          '" data-filter="' +
+          key +
+          '">' +
+          opts
+            .map(
+              ([v, n]) =>
+                '<option value="' +
+                esc(v) +
+                '"' +
+                (v === current ? " selected" : "") +
+                ">" +
+                esc(n) +
+                "</option>",
+            )
+            .join("") +
+          "</select></label>"
+        );
+      }
+      // Sajikan satuan, penyebut, dan angka pendamping bersama nilai utama KPI.
+      function card(id, title, value, unit, note, fraction, dark) {
+        const strip =
+          fraction === null
+            ? ""
+            : '<span class="ratioStrip" aria-hidden="true"><i style="width:' +
+              Math.min(100, Math.max(0, 100 * fraction)) +
+              '%"></i></span>';
+        return (
+          '<article class="metric' +
+          (dark ? " dark" : "") +
+          '"><h2 class="metricTitle"><span class="idTag">KPI ' +
+          id +
+          "</span>" +
+          esc(title) +
+          '</h2><div class="big">' +
+          fmt.format(value) +
+          '<span class="unit">' +
+          esc(unit) +
+          '</span></div><div class="metricFoot">' +
+          strip +
+          "<span>" +
+          note +
+          "</span></div></article>"
+        );
+      }
+      // Hitung total setiap kategori dan bagian yang disorot di dalamnya.
+      function groups(rows, key, highlight) {
+        const grouped = new Map();
+        for (const row of rows) {
+          const label = row[key];
+          if (!grouped.has(label))
+            grouped.set(label, { label, primary: 0, other: 0 });
+          const bin = grouped.get(label);
+          if (!highlight || highlight(row)) bin.primary++;
+          else bin.other++;
+        }
+        return [...grouped.values()].sort(
+          (a, b) =>
+            b.primary + b.other - a.primary - a.other ||
+            a.label.localeCompare(b.label, "id"),
+        );
+      }
+      // Tentukan batas sumbu bulat dari nilai terbesar pada grafik.
+      function axisEnd(maximum) {
+        if (maximum <= 2) return Math.max(1, maximum);
+        const step = 10 ** Math.floor(Math.log10(maximum));
+        return Math.ceil(maximum / (step / 2)) * (step / 2);
+      }
+      // Bangun grafik batang dengan sumbu nol dan tombol untuk menelusuri rincian.
+      function chart({
+        title,
+        sub,
+        rows,
+        action,
+        selected,
+        keys,
+        unit,
+        note,
+        gray = false,
+      }) {
+        const limit = axisEnd(
+          Math.max(0, ...rows.map((r) => r.primary + r.other)),
+        );
+        const body = rows
+          .map((r) => {
+            const total = r.primary + r.other;
+            const info =
+              keys.length === 2
+                ? r.label +
+                  " · " +
+                  keys[0] +
+                  ": " +
+                  r.primary +
+                  " (" +
+                  percent.format(r.primary / total) +
+                  ") · " +
+                  keys[1] +
+                  ": " +
+                  r.other +
+                  " (" +
+                  percent.format(r.other / total) +
+                  ")"
+                : r.label + " · " + total + " " + unit;
+            return (
+              '<button class="barRow' +
+              (selected === r.label ? " chosen" : "") +
+              '" data-action="' +
+              action +
+              '" data-value="' +
+              esc(r.label) +
+              '" aria-pressed="' +
+              (selected === r.label) +
+              '" aria-label="' +
+              esc(info) +
+              '" title="' +
+              esc(info) +
+              '"><span class="barLabel">' +
+              esc(r.label) +
+              '</span><span class="track" aria-hidden="true"><i class="piece' +
+              (gray ? " gray" : "") +
+              '" style="width:' +
+              (r.primary / limit) * 100 +
+              '%"></i><i class="piece alt" style="width:' +
+              (r.other / limit) * 100 +
+              '%"></i></span><span class="count">' +
+              fmt.format(total) +
+              "</span></button>"
+            );
+          })
+          .join("");
+        const axis =
+          '<div class="axis" aria-hidden="true"><div></div><div class="axisScale"><span>0</span><span>' +
+          fmt.format(limit) +
+          "</span></div></div>";
+        const legend = keys
+          .map(
+            (key, i) =>
+              '<span class="miniKey"><i class="swatch ' +
+              (i ? "alt" : gray ? "gray" : "") +
+              '"></i>' +
+              esc(key) +
+              "</span>",
+          )
+          .join("");
+        return (
+          '<section class="panel"><h2>' +
+          esc(title) +
+          '</h2><p class="sub">' +
+          esc(sub) +
+          '</p><div class="chartBody">' +
+          (rows.length
+            ? body + axis
+            : '<div class="empty">Tidak ada catatan untuk pilihan ini.</div>') +
+          '</div><div class="legend">' +
+          legend +
+          '</div><p class="chartNote">' +
+          esc(note) +
+          "</p></section>"
+        );
+      }
+
+      // Bandingkan jumlah dan status komersialisasi ketika jumlah kolaborasi antarmitra berimbang.
+      function partnerDirectory(collab, selected) {
+        const rows = groups(collab, "partner").map(({label, primary}) => {
+          const statuses = groups(collab.filter(c => c.partner === label), "sale");
+          const summary = statuses.map(item => {
+            const text = item.primary === primary ? item.label : item.label + " (" + item.primary + ")";
+            return item.label === "Ya" ? '<span class="sale">' + esc(text) + '</span>' : esc(text);
+          }).join(", ");
+          return '<tr><td><button class="partnerPick" data-action="partner" data-value="' + esc(label) +
+            '" aria-pressed="' + (selected === label) + '">' + esc(label) + '</button></td><td class="numeric">' +
+            primary + '</td><td>' + summary + '</td></tr>';
+        });
+        return '<section class="panel"><h2>Kolaborasi dan komersialisasi per mitra</h2>' +
+          '<table class="partnerTable"><thead><tr><th scope="col">Mitra industri</th><th scope="col" class="numeric">Kolaborasi</th>' +
+          '<th scope="col">Dikomersialisasikan</th></tr></thead><tbody>' +
+          (rows.join("") || '<tr><td colspan="3" class="empty">Tidak ada kolaborasi industri untuk pilihan ini.</td></tr>') +
+          '</tbody></table><p class="chartNote">Pilih nama mitra untuk melihat judul karya pada tabel rincian.</p></section>';
+      }
+
+      // Tampilkan proporsi kegiatan terindikasi dan jumlah penyusunnya per jenis.
+      function activityBreakdown(activities, rate, selected) {
+        const rows = groups(activities, "kind", a => a.result === "Terindikasi").map(item =>
+          '<tr><td><button class="partnerPick" data-action="program" data-value="' + esc(item.label) +
+          '" aria-pressed="' + (selected === item.label) + '">' + esc(item.label) +
+          '</button></td><td>' + item.primary + '</td><td>' + item.other + '</td></tr>'
+        ).join("");
+        return '<div class="panel"><h3>Proporsi kegiatan yang terindikasi</h3><div class="activityBreakdown">' +
+          '<div class="rateRing" style="--rate:' + (100 * rate) + '%"><div class="ringCenter"><strong>' +
+          percent.format(rate) + '</strong><small>terindikasi</small></div></div>' +
+          '<table class="outcomes"><thead><tr><th scope="col">Jenis kegiatan</th><th scope="col">Terindikasi</th>' +
+          '<th scope="col">Belum terindikasi</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+          '<p class="chartNote">Indikator dihitung dari kecocokan nama startup dengan daftar inkubasi.</p></div>';
+      }
+
+      // Wakili setiap tim dengan satu titik yang membuka nama dan rincian pendanaannya.
+      function teamMap(cohort, state) {
+        const rows = unique(cohort.map(t => t.status)).map(status => {
+          const members = cohort.filter(t => t.status === status);
+          const fill = status === "Didanai" ? "funded" : status === "Tidak didanai" ? "unfunded" : "";
+          const dots = members.map(t => {
+            const label = esc(t.name + " · " + status);
+            return '<button class="teamDot ' + fill + '" data-action="team" data-value="' + esc(t.id) +
+              '" aria-label="' + label + '" title="' + label + '" aria-pressed="' + (state.team === t.id) + '"></button>';
+          }).join("");
+          return '<div class="cohortRow"><button class="statusPick" data-action="funding" data-value="' + esc(status) +
+            '" aria-pressed="' + (state.funding === status) + '">' + esc(status) + '<strong>' + members.length +
+            '</strong></button><div class="dotGroup">' + dots + '</div></div>';
+        }).join("");
+        return '<div class="panel"><h3>Tim per status pendanaan</h3><p class="sub">Inkubasi 2025 · ' +
+          (state.mode === "Aktual" ? "Data aktual" : "Simulasi dengan tim fiktif") + '</p><div class="cohortRows">' +
+          rows + '</div><p class="chartNote">Satu titik mewakili satu tim. Pilih titik untuk membuka rincian tim tersebut.</p></div>';
+      }
+      // Sesuaikan karya dan kolaborasi dengan dua filter halaman inovasi.
+      function innovationPage(s) {
+        el("heading").textContent = "Inovasi dan kolaborasi industri";
+        el("date").textContent = "Desember 2025 – Juli 2026";
+        el("filters").innerHTML =
+          dropdown(
+            "partner",
+            "Mitra industri",
+            partners,
+            s.partner,
+            "Semua mitra",
+          ) + dropdown("kind", "Jenis KI", kinds, s.kind, "Semua jenis KI");
+        const works = db.works.filter(
+          (w) =>
+            (!s.partner || w.partner === s.partner) &&
+            (!s.kind || w.kind === s.kind),
+        );
+        const ids = new Set(works.map((w) => w.id));
+        const collab = industryLinks
+          .filter((l) => ids.has(l.work))
+          .map((l) => ({ ...l, partner: worksById.get(l.work).partner }));
+        const commercial = collab.filter((c) => c.sale === "Ya").length;
+        const applied = works.filter((w) => w.industry).length;
+        el("metrics").innerHTML =
+          card(
+            1,
+            "Kolaborasi industri",
+            collab.length,
+            "kolaborasi",
+            "<strong>" +
+              commercial +
+              "</strong> dengan karya yang dikomersialisasikan",
+            collab.length ? commercial / collab.length : 0,
+            true,
+          ) +
+          card(
+            4,
+            "Kekayaan intelektual",
+            works.length,
+            "karya KI",
+            "<strong>" + applied + "</strong> tercatat diterapkan di industri",
+            works.length ? applied / works.length : 0,
+            false,
+          );
+        el("charts").innerHTML =
+          partnerDirectory(collab, s.partner) +
+          chart({
+            title: "Penerapan industri per jenis KI",
+            sub: "Jumlah seluruh karya dan bagian yang diterapkan di industri.",
+            rows: groups(works, "kind", (w) => w.industry),
+            action: "kind",
+            selected: s.kind,
+            keys: ["Diterapkan di industri", "KI lainnya"],
+            unit: "karya KI",
+            note: "Angka di ujung batang menunjukkan total karya pada setiap jenis KI.",
+          });
+        el("viewSwitch").hidden = true;
+        el("detailName").textContent = "Rincian karya dan penerapan";
+        el("context").textContent = [
+          s.partner || "Seluruh mitra dan karya tanpa mitra",
+          s.kind || "Semua jenis KI",
+        ].join(" · ");
+        el("source").textContent =
+          "Sumber: DWH Inovasi FIF dan CSV bersih KI. Sektor industri mengikuti klasifikasi mitra dalam DWH.";
+        tableData = {
+          headers: [
+            "ID",
+            "Judul karya",
+            "Jenis KI",
+            "Mitra penerapan",
+            "Diterapkan",
+            "Komersialisasi",
+            "Status DJKI",
+          ],
+          rows: works.map((w) => [
+            w.id,
+            w.title,
+            w.kind,
+            w.partner,
+            w.applied,
+            w.sale,
+            w.status,
+          ]),
+        };
+      }
+      // Hitung kegiatan dan tim secara terpisah sesuai ruang lingkup filternya.
+      function startupPage(s) {
+        el("heading").textContent = "Penelitian, PkM, dan startup";
+        el("date").textContent = "Kegiatan 2025–2026 · Inkubasi 2025";
+        el("filters").innerHTML =
+          dropdown(
+            "program",
+            "Jenis kegiatan",
+            programs,
+            s.program,
+            "Semua kegiatan",
+          ) +
+          dropdown(
+            "mode",
+            "Data pendanaan",
+            ["Aktual", "Simulasi"],
+            s.mode,
+            null,
+          );
+        const activities = db.activities.filter(
+          (a) => !s.program || a.kind === s.program,
+        );
+        const hit = activities.filter((a) => a.result === "Terindikasi").length;
+        const cohort = db.teams.filter((t) => t.mode === s.mode);
+        const teams = cohort.filter(
+          (t) => !s.funding || t.status === s.funding,
+        );
+        const size = teams.reduce((n, t) => n + (t.size ?? 0), 0);
+        const rate = activities.length ? hit / activities.length : 0;
+        const teamNote =
+          s.mode === "Simulasi"
+            ? '<span class="notice">Simulasi</span> Nama dan status tim fiktif'
+            : "<strong>" +
+              size +
+              " keanggotaan</strong> · Status pendanaan belum diketahui";
+        el("metrics").replaceChildren();
+        const activityCard = card(3, "Kegiatan bermuara pada startup", hit, "terindikasi",
+          "Dari <strong>" + activities.length + " kegiatan</strong> dalam pilihan", null, true);
+        const teamCard = card(5, "Tim startup menurut pendanaan", teams.length, "tim", teamNote, null, false);
+        el("charts").innerHTML =
+          '<section class="programBand">' + activityCard + activityBreakdown(activities, rate, s.program) + '</section>' +
+          '<section class="programBand">' + teamCard + teamMap(cohort, s) + '</section>';
+        el("viewSwitch").hidden = false;
+        for (const btn of el("viewSwitch").querySelectorAll("button"))
+          btn.setAttribute("aria-pressed", String(btn.dataset.view === s.view));
+        const activityView = s.view === "activities";
+        el("detailName").textContent = activityView
+          ? "Rincian kegiatan"
+          : "Rincian tim inkubasi";
+        el("context").textContent = activityView
+          ? (s.program || "Semua jenis kegiatan") + " · Data aktual"
+          : s.mode +
+            " · Inkubasi 2025 · " +
+            (s.funding || "Semua status pendanaan");
+        const detailTeams = teams.filter(t => !s.team || s.team === t.id);
+        if (!activityView && s.team && detailTeams.length) el("context").textContent += " · " + detailTeams[0].name;
+        tableData = activityView
+          ? {
+              headers: [
+                "Kode",
+                "Nama startup",
+                "Jenis kegiatan",
+                "Tahun",
+                "Hasil kegiatan",
+                "Pelaksana mahasiswa",
+              ],
+              rows: activities.map((a) => [
+                a.id,
+                a.name,
+                a.kind,
+                a.year,
+                a.result,
+                a.students,
+              ]),
+            }
+          : {
+              headers: [
+                "Kode",
+                "Nama tim",
+                "Periode",
+                "Keanggotaan",
+                "Status pendanaan",
+                "Sumber",
+              ],
+              rows: detailTeams.map((t) => [
+                t.id,
+                t.name,
+                t.year,
+                t.size ?? "—",
+                t.status,
+                t.mode,
+              ]),
+            };
+        el("source").textContent =
+          "Sumber: DWH Inovasi FIF dan daftar peserta inkubasi 2025. Jumlah pelaksana dosen belum tersedia.";
+      }
+      // Batasi pencarian dan penomoran halaman pada rincian yang sedang dilihat.
+      function renderTable() {
+        const s = states[active],
+          term = s.search.trim().toLocaleLowerCase("id");
+        const rows = tableData.rows.filter(
+          (row) =>
+            !term ||
+            row.some((v) => String(v).toLocaleLowerCase("id").includes(term)),
+        );
+        const pages = Math.max(1, Math.ceil(rows.length / pageSize));
+        s.page = Math.max(0, Math.min(s.page, pages - 1));
+        const start = s.page * pageSize,
+          visible = rows.slice(start, start + pageSize);
+        el("tableHead").innerHTML =
+          "<tr>" +
+          tableData.headers
+            .map((h) => '<th scope="col">' + esc(h) + "</th>")
+            .join("") +
+          "</tr>";
+        el("tableBody").innerHTML =
+          visible
+            .map(
+              (row) =>
+                "<tr>" +
+                row
+                  .map(
+                    (v, i) =>
+                      "<td" +
+                      (i === 1 ? ' class="titleCell"' : "") +
+                      ">" +
+                      esc(v) +
+                      "</td>",
+                  )
+                  .join("") +
+                "</tr>",
+            )
+            .join("") ||
+          '<tr><td class="empty" colspan="' +
+            tableData.headers.length +
+            '">Tidak ada catatan yang cocok.</td></tr>';
+        el("range").textContent = rows.length
+          ? "Menampilkan " +
+            (start + 1) +
+            "–" +
+            (start + visible.length) +
+            " dari " +
+            rows.length +
+            " catatan"
+          : "0 catatan";
+        el("pageNo").textContent = s.page + 1 + " / " + pages;
+        el("prev").disabled = s.page === 0;
+        el("next").disabled = s.page + 1 >= pages;
+      }
+      // Tampilkan konteks halaman dan kembalikan fokus ketika kontrol dibuat ulang.
+      function render() {
+        const prior = document.activeElement;
+        const ref = prior?.dataset.filter
+          ? ["filter", prior.dataset.filter]
+          : prior?.dataset.action
+            ? ["action", prior.dataset.action, prior.dataset.value]
+            : null;
+        const s = states[active];
+        for (const b of document.querySelectorAll(".navTab")) {
+          if (b.dataset.page === active) b.setAttribute("aria-current", "page");
+          else b.removeAttribute("aria-current");
+        }
+        el("metrics").hidden = active === "startup";
+        el("charts").classList.toggle("programLayout", active === "startup");
+        if (active === "inovasi") innovationPage(s);
+        else startupPage(s);
+        el("search").value = s.search;
+        renderTable();
+        if (ref) {
+          const target =
+            ref[0] === "filter"
+              ? el("f-" + ref[1])
+              : [...el("charts").querySelectorAll("button")].find(
+                  (b) =>
+                    b.dataset.action === ref[1] && b.dataset.value === ref[2],
+                );
+          target?.focus({ preventScroll: true });
+        }
+      }
+      // Perbarui pilihan grafik dan arahkan tabel ke jenis catatan yang relevan.
+      function updateSelection(key, value, toggle = false) {
+        const s = states[active];
+        s[key] = toggle && s[key] === value ? "" : value;
+        if (key === "program") s.view = "activities";
+        if (["mode", "funding", "team"].includes(key)) s.view = "teams";
+        if (key === "mode" || key === "funding") s.team = "";
+        if (key === "team" && s.team && s.funding) {
+          const selected = db.teams.find(t => t.id === s.team);
+          if (selected.status !== s.funding) s.funding = "";
+        }
+        if (key === "mode") s.funding = "";
+        s.page = 0;
+        s.search = "";
+        render();
+      }
+      // Pindah tab melalui alamat lokal agar tombol kembali browser tetap berfungsi.
+      function navigate() {
+        active = location.hash === "#startup" ? "startup" : "inovasi";
+        render();
+      }
+      document.querySelector(".navigation").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-page]");
+        if (b) location.hash = b.dataset.page;
+      });
+      window.addEventListener("hashchange", navigate);
+      el("filters").addEventListener("change", (e) => {
+        if (e.target.dataset.filter)
+          updateSelection(e.target.dataset.filter, e.target.value);
+      });
+      el("charts").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-action]");
+        if (b) updateSelection(b.dataset.action, b.dataset.value, true);
+      });
+      el("viewSwitch").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-view]");
+        if (b) updateSelection("view", b.dataset.view);
+      });
+      el("reset").addEventListener("click", () => {
+        states[active] = initialState();
+        render();
+      });
+      el("search").addEventListener("input", (e) => {
+        states[active].search = e.target.value;
+        states[active].page = 0;
+        renderTable();
+      });
+      el("prev").addEventListener("click", () => {
+        states[active].page--;
+        renderTable();
+      });
+      el("next").addEventListener("click", () => {
+        states[active].page++;
+        renderTable();
+      });
+      el("guide").addEventListener("click", () =>
+        el("guideDialog").showModal(),
+      );
+      el("closeGuide").addEventListener("click", () =>
+        el("guideDialog").close(),
+      );
+      render();
+    </script>
+  </body>
+</html>
