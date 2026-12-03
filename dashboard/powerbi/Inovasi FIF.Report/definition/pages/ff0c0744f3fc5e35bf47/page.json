@@ -1,0 +1,76 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "ff0c0744f3fc5e35bf47",
+  "displayName": "Inovasi dan kolaborasi industri",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 932,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F0F5F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "6cf80ecd98e556829cb1",
+      "target": "4f15afd44ddd5a308dec",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6cf80ecd98e556829cb1",
+      "target": "7c7b71c11d195b01a0fa",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6cf80ecd98e556829cb1",
+      "target": "c64c2b62d4bf512daa83",
+      "type": "DataFilter"
+    },
+    {
+      "source": "6cf80ecd98e556829cb1",
+      "target": "832e5ac5e59654b5882b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "832e5ac5e59654b5882b",
+      "target": "4f15afd44ddd5a308dec",
+      "type": "DataFilter"
+    },
+    {
+      "source": "832e5ac5e59654b5882b",
+      "target": "7c7b71c11d195b01a0fa",
+      "type": "DataFilter"
+    },
+    {
+      "source": "832e5ac5e59654b5882b",
+      "target": "c64c2b62d4bf512daa83",
+      "type": "DataFilter"
+    },
+    {
+      "source": "832e5ac5e59654b5882b",
+      "target": "6cf80ecd98e556829cb1",
+      "type": "DataFilter"
+    }
+  ]
+}

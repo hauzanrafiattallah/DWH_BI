@@ -1,0 +1,126 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "217499b694d35843ac80",
+  "displayName": "Penelitian, PkM, dan startup",
+  "displayOption": "FitToPage",
+  "width": 1440,
+  "height": 932,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F0F5F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "6b4818740f67519dbc96",
+      "target": "376a9ebe01b15d3da8a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6b4818740f67519dbc96",
+      "target": "49ed5fb85a4c53faa4b2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6b4818740f67519dbc96",
+      "target": "bfbdbc159163528e9d92",
+      "type": "NoFilter"
+    },
+    {
+      "source": "6b4818740f67519dbc96",
+      "target": "c9ad96cd96cd569fa1b8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f4f419f93d9653e6880c",
+      "target": "376a9ebe01b15d3da8a1",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4f419f93d9653e6880c",
+      "target": "49ed5fb85a4c53faa4b2",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4f419f93d9653e6880c",
+      "target": "bfbdbc159163528e9d92",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f4f419f93d9653e6880c",
+      "target": "c9ad96cd96cd569fa1b8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "376a9ebe01b15d3da8a1",
+      "target": "6b4818740f67519dbc96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a9ebe01b15d3da8a1",
+      "target": "f4f419f93d9653e6880c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a9ebe01b15d3da8a1",
+      "target": "1cc0a920652c5bfdb954",
+      "type": "NoFilter"
+    },
+    {
+      "source": "376a9ebe01b15d3da8a1",
+      "target": "c9ad96cd96cd569fa1b8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "49ed5fb85a4c53faa4b2",
+      "target": "6b4818740f67519dbc96",
+      "type": "NoFilter"
+    },
+    {
+      "source": "49ed5fb85a4c53faa4b2",
+      "target": "f4f419f93d9653e6880c",
+      "type": "NoFilter"
+    },
+    {
+      "source": "49ed5fb85a4c53faa4b2",
+      "target": "1cc0a920652c5bfdb954",
+      "type": "NoFilter"
+    },
+    {
+      "source": "49ed5fb85a4c53faa4b2",
+      "target": "c9ad96cd96cd569fa1b8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "49ed5fb85a4c53faa4b2",
+      "target": "bfbdbc159163528e9d92",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f4f419f93d9653e6880c",
+      "target": "1cc0a920652c5bfdb954",
+      "type": "DataFilter"
+    }
+  ]
+}

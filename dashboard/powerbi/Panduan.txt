@@ -1,0 +1,18 @@
+Inovasi dan Kewirausahaan FIF
+Laporan Power BI Desktop
+
+Membuka laporan
+1. Ekstrak seluruh ZIP ke folder lokal di Windows.
+2. Buka Inovasi FIF.pbip dengan Power BI Desktop versi terbaru.
+3. Klik Home > Refresh untuk memuat salinan data yang disertakan.
+4. Gunakan tab di bagian bawah untuk berpindah halaman. Untuk menyimpan satu berkas PBIX, pilih File > Save as.
+
+Menggunakan filter
+Pilih nilai dari daftar di atas halaman, atau klik batang untuk menelusuri rincian. Klik kembali batang atau area kosong grafik untuk melepas pilihan. Tombol Reset filter membersihkan slicer. Dalam mode edit Desktop, gunakan Ctrl+klik untuk menjalankan tombol.
+
+Membaca angka
+KPI 1 mencakup kolaborasi yang mitranya berlabel Industri & Manufaktur dalam DWH. KPI 4 mencakup seluruh karya dan menghitung penerapan industri dari KI yang sudah diterapkan pada mitra di sektor tersebut.
+KPI 3 menggunakan indikator DWH yang dibentuk dari kecocokan nama startup dengan data inkubasi. Sumber belum memuat jumlah pelaksana dosen.
+KPI 5 menghitung nama tim unik dari daftar peserta inkubasi 2025. Nama dalam CSV bersih melengkapi baris fakta dengan kunci tim yang kosong. Status batch dan inkubasi tidak membuktikan adanya pendanaan.
+Pilihan Aktual memuat status pendanaan yang dapat dibuktikan dari data. Pilihan Simulasi menampilkan 16 tim fiktif untuk mendemonstrasikan tiga kategori pendanaan. Pilihan tersebut hanya memengaruhi informasi tim.
+Refresh memuat kembali snapshot yang tertanam di model. Pembaruan CSV setelah snapshot dibuat memerlukan pembaruan model.

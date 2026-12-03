@@ -1,0 +1,877 @@
+{
+  "name": "Inovasi FIF",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "id-ID",
+    "sourceQueryCulture": "id-ID",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "Mitra",
+        "lineageTag": "e7cfab37-2a35-524a-bb63-47ac16beeda7",
+        "columns": [
+          {
+            "name": "ID mitra",
+            "dataType": "int64",
+            "sourceColumn": "ID mitra",
+            "summarizeBy": "none",
+            "lineageTag": "aa545ae6-1adb-511e-bb1f-0ec216b01a92"
+          },
+          {
+            "name": "Nama mitra",
+            "dataType": "string",
+            "sourceColumn": "Nama mitra",
+            "summarizeBy": "none",
+            "lineageTag": "63daf68a-16b8-5a33-95b6-f19d01f8a35b"
+          },
+          {
+            "name": "Sektor",
+            "dataType": "string",
+            "sourceColumn": "Sektor",
+            "summarizeBy": "none",
+            "lineageTag": "6a50e6a7-6098-571e-a8cd-9b94de80a914"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Mitra",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(",
+                "    type table [#\"ID mitra\" = Int64.Type, #\"Nama mitra\" = nullable text, #\"Sektor\" = nullable text],",
+                "    {",
+                "        {1, \"Balai Besar Konservasi Sumber Daya Alam Jawa Barat (BBKSDA JAWA BARAT)\", \"Pendidikan Dasar & Menengah\"},",
+                "        {2, \"CV Global Mandiri Mobilindo\", \"Industri & Manufaktur\"},",
+                "        {3, \"Desa\", \"Pemerintahan & Publik\"},",
+                "        {4, \"Desa Cimaragas Kecamatan Pangatikan Garut, Wanaraja, Jawa Barat, Indonesia\", \"Pemerintahan & Publik\"},",
+                "        {5, \"Fakultas Ilmu Terapan, Universitas Telkom\", \"Pendidikan Tinggi\"},",
+                "        {6, \"Kaprodi, Koordinator Mata Kuliah, dan Dosen Telkom University\", \"Pendidikan Tinggi\"},",
+                "        {7, \"Laundry Putri\", \"UMKM & Masyarakat\"},",
+                "        {8, \"Mahasiswa Universitas Telkom\", \"Pendidikan Tinggi\"},",
+                "        {9, \"Masyarakat umum (Pencari hunian/investor properti), Agen Properti Independen, dan kantor-kantor pemasaran properti.\", \"UMKM & Masyarakat\"},",
+                "        {10, \"Minimalist Studio\", \"Lainnya\"},",
+                "        {11, \"PKS Pagar Merbau PTPN IV Regional II KSO PalmCo\", \"Industri & Manufaktur\"},",
+                "        {12, \"PT. Aiesha Cahaya Gemilang\", \"Industri & Manufaktur\"},",
+                "        {13, \"PT. Home Decor\", \"Industri & Manufaktur\"},",
+                "        {14, \"Pegawai dan Dosen\", \"Lainnya\"},",
+                "        {15, \"Pemerintah Daerah Kabupaten Pangandaran\", \"Pemerintahan & Publik\"},",
+                "        {16, \"Pemerintah Desa Banjarsari\", \"Pemerintahan & Publik\"},",
+                "        {17, \"Perum PERURI\", \"Industri & Manufaktur\"},",
+                "        {18, \"Pondok Pesantren Al-Quran Al-Falah 2 Nagreg\", \"Sosial & Keagamaan\"},",
+                "        {19, \"SMP Ar Rafi' Drajat Bandung\", \"Pendidikan Dasar & Menengah\"},",
+                "        {20, \"SMP Ar Rafi’ Drajat Bandung\", \"Pendidikan Dasar & Menengah\"},",
+                "        {21, \"SMP TELKOM BANDUNG\", \"Pendidikan Tinggi\"},",
+                "        {22, \"Sentra Wyata Guna\", \"Lainnya\"},",
+                "        {23, \"TK Telkom Dayeuhkolot\", \"Pendidikan Tinggi\"},",
+                "        {24, \"Tim Penggerak PKK Kelurahan Cipamokolan Kota Bandung\", \"Pemerintahan & Publik\"},",
+                "        {25, \"Universitas Telkom\", \"Pendidikan Tinggi\"},",
+                "        {26, \"Warung Salsabila\", \"UMKM & Masyarakat\"},",
+                "        {27, \"Yayasan Sajarah Timbanganten Bandung\", \"Sosial & Keagamaan\"},",
+                "        {28, \"Yayasan Timbanganten Bandung\", \"Sosial & Keagamaan\"},",
+                "        {0, \"Belum tercatat\", \"Belum diketahui\"}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Karya",
+        "lineageTag": "d4105f6e-6af1-505d-9829-59ba7f5fb331",
+        "columns": [
+          {
+            "name": "ID karya",
+            "dataType": "int64",
+            "sourceColumn": "ID karya",
+            "summarizeBy": "none",
+            "lineageTag": "007b921b-8ced-51b7-82d9-426e52d05c96"
+          },
+          {
+            "name": "Judul karya",
+            "dataType": "string",
+            "sourceColumn": "Judul karya",
+            "summarizeBy": "none",
+            "lineageTag": "20f2b087-fda6-54b3-b4c7-41b4dc106138"
+          },
+          {
+            "name": "Jenis KI",
+            "dataType": "string",
+            "sourceColumn": "Jenis KI",
+            "summarizeBy": "none",
+            "lineageTag": "1971005a-f7a4-585e-8fa1-a8fcb390987f"
+          },
+          {
+            "name": "ID mitra",
+            "dataType": "int64",
+            "sourceColumn": "ID mitra",
+            "summarizeBy": "none",
+            "lineageTag": "e9d7761a-6872-58d5-b738-9cf8ac450859"
+          },
+          {
+            "name": "Mitra penerapan",
+            "dataType": "string",
+            "sourceColumn": "Mitra penerapan",
+            "summarizeBy": "none",
+            "lineageTag": "c1552ae3-a6da-595e-8f18-3c49d9a88d39"
+          },
+          {
+            "name": "Diterapkan",
+            "dataType": "string",
+            "sourceColumn": "Diterapkan",
+            "summarizeBy": "none",
+            "lineageTag": "c62d9702-47f0-5f42-ba53-443e8dbae72c"
+          },
+          {
+            "name": "Dikomersialisasikan",
+            "dataType": "string",
+            "sourceColumn": "Dikomersialisasikan",
+            "summarizeBy": "none",
+            "lineageTag": "a2fbae06-accf-5599-b563-8aaf6082fe6f"
+          },
+          {
+            "name": "Status DJKI",
+            "dataType": "string",
+            "sourceColumn": "Status DJKI",
+            "summarizeBy": "none",
+            "lineageTag": "a8be685d-afb2-576d-8a1d-1309a856bbd7"
+          },
+          {
+            "name": "Penerapan industri",
+            "dataType": "string",
+            "sourceColumn": "Penerapan industri",
+            "summarizeBy": "none",
+            "lineageTag": "e1772266-3d40-541f-b6e1-61d8006439d5"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Karya",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(",
+                "    type table [#\"ID karya\" = Int64.Type, #\"Judul karya\" = nullable text, #\"Jenis KI\" = nullable text, #\"ID mitra\" = Int64.Type, #\"Mitra penerapan\" = nullable text, #\"Diterapkan\" = nullable text, #\"Dikomersialisasikan\" = nullable text, #\"Status DJKI\" = nullable text, #\"Penerapan industri\" = nullable text],",
+                "    {",
+                "        {1, \"Metode Prediksi Tipe Kepribadian Big Five Berdasarkan Unggahan di Mikroblog Twitter\", \"Paten\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {2, \"Metode Perhitungan Rating Produk Berskala 5 Di Situs Web Berdasarkan Personalisasi Fitur Produk\", \"Paten\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {3, \"Alat untuk Melakukan Presensi Berbasis Pengenalan Wajah yang dapat Dikendalikan dari Jarak Jauh\", \"Paten\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {4, \"FeelsQuest\", \"Desain Industri\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {5, \"Desain Antarmuka Aplikasi Web “Tel-u Class” dengan Generative AI sebagai Media Pembelajaran Kelas Virtual\", \"Desain Industri\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {6, \"DESAIN UI/UX SWARANA\", \"Desain Industri\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {7, \"PENGANTAR REKAYASA PERANGKAT LUNAK\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {8, \"BASIS DATA RANTAI PERIWAYATAN HADITS SHAHIH BUKHARI UNTUK ANALISIS PENCOCOKAN NAMA\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {9, \"APLIKASI MY TEL-U MOBILE VERSI 2.0\", \"Hak Cipta\", 14, \"Pegawai dan Dosen\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {10, \"TAS PUNDAK ECO-CYCLE MINIMALIST\", \"Desain Industri\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Pengajuan DJKI\", \"KI lainnya\"},",
+                "        {11, \"TAS PUNDAK ETHIC BOHO\", \"Desain Industri\", 0, \"Belum tercatat\", \"Ya\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {12, \"TAS JINJING ECO FROLIC\", \"Desain Industri\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {13, \"LITERASI KEBENCANAAN: HIDROLOGI, KONSEP ALIRAN AIR, PENYEBAB BANJIR DAN DINAMIKA LINGKUNGAN\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Ya\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {14, \"APLIKASI OUTCOME BASED EDUCATION (OBE) RENCANA PEMBELAJARAN SEMESTER (RPS)\", \"Hak Cipta\", 6, \"Kaprodi, Koordinator Mata Kuliah, dan Dosen Telkom University\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {15, \"METODE PENGHENTIAN PUTARAN HARD DISK PADA SISTEM HARDWARE WRITE BLOCKER\", \"Paten\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Pengajuan DJKI\", \"KI lainnya\"},",
+                "        {16, \"APLIKASI PREDIKSI SAHAM AAPL\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {17, \"Aplikasi ExplainMedQA\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {18, \"Visual Analytical Tool untuk Wawasan Pertanian Berbasis Data\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {19, \"Pendeteksi Kondisi Paru-Paru Berbasis Faster RCNN dan MobileNetV3\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {20, \"Aplikasi Klasifikasi Objek Astronomi Berbasis Machine Learning\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {21, \"Pengembangan Solusi Berbasis PWA untuk Keterlibatan Orang Tua pada Aktifitas Siswa\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Ya\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {22, \"APLIKASI MOBILE BERBASIS ANDROID UNTUK PELAPORAN AKTIVITAS GENG MOTOR DENGAN DETEKSI ARTIFICIAL INTELLIGENCE\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Ya\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {23, \"SISTEM INFORMASI PEMERIKSAAN KANKER SERVIKS\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {24, \"INTEGRASI SISTEM PEMANTAUAN PENGEMUDI BERBASIS AI DAN SENSOR LIDAR UNTUK DETEKSI DINI RISIKO KECELAKAAN\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {25, \"METODE MEDIA ASISTIF REALITAS VIRTUAL UNTUK KOMUNIKASI KELUARGA ANAK DIFABEL\", \"Paten\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Pengajuan DJKI\", \"KI lainnya\"},",
+                "        {26, \"LOGO NETIVA.ID\", \"Merek\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {27, \"Aplikasi backwash Filter Air berbasis IoT\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {28, \"AIOT-TRACKEDGE: SISTEM PELACAKAN PENGIRIMAN BARANG BERBASIS ARTIFICIAL INTELLIGENCE (AI) DAN EDGE COMPUTING\", \"Paten\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Pengajuan DJKI\", \"KI lainnya\"},",
+                "        {29, \"Sistem Automasi Segmentasi Nasabah Bank Berbasis Analisis Data Demografi dan Finansial\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {30, \"Self-Assessment Digital Forensic Readiness for Incident Data Breach\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {31, \"SIMAPEL (Sistem Manajemen Pembelajaran)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {32, \"SiNESA (Sistem Nilai dan Evaluasi Siswa Aktif)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {33, \"KMS Digital Desa Lebakwangi\", \"Hak Cipta\", 3, \"Desa\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {34, \"Aplikasi Pengolahan Data Lansia\", \"Hak Cipta\", 24, \"Tim Penggerak PKK Kelurahan Cipamokolan Kota Bandung\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {35, \"Website Aplikasi Digital Marketing dan GIS pada Koperasi Anugerah Batik Ciwaringin\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {36, \"Sistem Manajemen Dokumen untuk Sekolah\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {37, \"SIKESA (Sistem Indeks Kebahagiaan Siswa)\", \"Hak Cipta\", 19, \"SMP Ar Rafi' Drajat Bandung\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {38, \"APLIKASI SSO DAN APLIKASI AGENDA KEGIATAN PESANTREN AL-BAHJAH\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {39, \"Antarmuka Modul Lowongan Magang dan Approval\", \"Desain Industri\", 5, \"Fakultas Ilmu Terapan, Universitas Telkom\", \"Tidak\", \"Ya\", \"Pengajuan DJKI\", \"KI lainnya\"},",
+                "        {40, \"APLIKASI KEPEGAWAIAN AL-BAHJAH\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {41, \"Belajar Mabrur V.2.0\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {42, \"Adaptive Reconnaissance Detection - IDS (ARD-IDS) Sistem Pendeteksi Aktivitas Reconnaissance Berbasis Anomali\", \"Hak Cipta\", 17, \"Perum PERURI\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"Diterapkan di industri\"},",
+                "        {43, \"FlowForge\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {44, \"APLIKASI PREDIKSI NPM SEKURITAS\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {45, \"Aplikasi Dashboard Analytics Mesin Sawit\", \"Hak Cipta\", 11, \"PKS Pagar Merbau PTPN IV Regional II KSO PalmCo\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"Diterapkan di industri\"},",
+                "        {46, \"PDP Awareness Scoring System (PASS-PDP)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {47, \"Aplikasi Home Face Guard\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {48, \"Aplikasi Deepfake Image Detector\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {49, \"Deteksi Aritmia EKG Menggunakan Model Berbasis Transformer: Autoencoder\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {50, \"Modul Website Desa Galuga\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {51, \"Aplikasi Infinite Storage Glitch\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {52, \"Aplikasi Animal AR\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {53, \"Aplikasi Asesmen Karakter Harmony, Excellence, dan Integrity pada Mahasiswa\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {54, \"Exploratory Vehicle Market Visualization\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {55, \"WEB PEMAKAMAN YAYASAN TIMBANGANTEN BANDUNG\", \"Hak Cipta\", 28, \"Yayasan Timbanganten Bandung\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {56, \"Aplikasi Sigedung\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {57, \"Aplikasi Web Edukatif\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {58, \"Aplikasi Admisi versi 5.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {59, \"Aplikasi Admisi versi 4.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {60, \"Aplikasi Admisi versi 5.2\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {61, \"Aplikasi Admisi versi 5.1\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {62, \"Web Security and Personal Data Protection Maturity\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {63, \"Aplikasi digi-TRAIN versi 1.2\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {64, \"Aplikasi digi-TRAIN versi 1.1\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {65, \"Aplikasi digi-TRAIN versi 2.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {66, \"Aplikasi Permit Services versi 2.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {67, \"Aplikasi Registrasi Mahasiswa Baru Internasional versi 2.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {68, \"Aplikasi Waskita – Radical Content Classification System\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {69, \"IndoSpamDetect\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {70, \"Aplikasi BaSO versi 1.4\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {71, \"Aplikasi BaSO (Pembuatan Surat Online) versi 1.3\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {72, \"Aplikasi BaSO versi 1.5\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {73, \"e-Purchasing Consumable\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {74, \"Guidance layout project NSCIS (web design)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {75, \"Meningkatkan skill pemrograman web : HTML, CSS, PHP-MySqli, PHP-OOP, Bootstrap framework, dan MVC-Yii2, framework\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {76, \"DailyBloom: Platform Digital Gratitude Journal\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {77, \"Melanotect: Aplikasi Cerdas Deteksi Kanker Kulit Berbasis Website\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {78, \"Agora: Platform Komunitas Berbasis Website untuk Berbagi Informasi dalam Bentuk Catatan Digital\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {79, \"MUE: Aplikasi Web untuk Pelacakan Mood dan Journaling Kesehatan Mental\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {80, \"Internify: Aplikasi Manajemen Pendaftaran Magang Terintegrasi\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {81, \"Landing Page Humic Prototyping\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {82, \"Katalog Product Humic\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {83, \"Humic Conference System\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {84, \"AI4WellBeing\", \"Merek\", 25, \"Universitas Telkom\", \"Ya\", \"Tidak\", \"Pengajuan DJKI\", \"KI lainnya\"},",
+                "        {85, \"Aplikasi SOANG versi 3.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {86, \"Aplikasi digi-SIJAB versi 2.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {87, \"Aplikasi TelU Point TPA versi 1.3\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {88, \"Aplikasi SOANG versi 2.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {89, \"APLIKASI EDUKASI : SI UGA (UGAHARI)\", \"Hak Cipta\", 23, \"TK Telkom Dayeuhkolot\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {90, \"AI Chatbot Assistant Home Decor Indonesia\", \"Hak Cipta\", 13, \"PT. Home Decor\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"Diterapkan di industri\"},",
+                "        {91, \"Aplikasi Pelatihan IoT\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {92, \"Aplikasi User Management - Change and Forgot Password versi 3.1\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {93, \"FDP Mirror ver.1\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {94, \"Aplikasi Merpati versi 1.1\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {95, \"SIABDes Maxy\", \"Hak Cipta\", 12, \"PT. Aiesha Cahaya Gemilang\", \"Ya\", \"Belum diketahui\", \"Sertifikat Selesai\", \"Diterapkan di industri\"},",
+                "        {96, \"Seerumah: Platform Digital Integrasi Layanan Properti\", \"Hak Cipta\", 9, \"Masyarakat umum (Pencari hunian/investor properti), Agen Properti Independen, dan kantor-kantor pemasaran properti.\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {97, \"Website Desa Wisata Banjarsari Pengalengan\", \"Hak Cipta\", 16, \"Pemerintah Desa Banjarsari\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {98, \"Green Fertile: Sistem Monitoring Kesuburan Tanah Berbasis Aplikasi Mobile\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {99, \"Aplikasi Merpati versi 1.2\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {100, \"Aplikasi Generate Tagihan\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Ya\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {101, \"Aplikasi User Management - Dasboard Versi 2.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {102, \"MathSolver Pro AI-Powered Step-by-Step Mathematics Learning for Every Student\", \"Hak Cipta\", 8, \"Mahasiswa Universitas Telkom\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {103, \"Aplikasi Perankingan Karya Ilmiah\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {104, \"Aplikasi SEEDS versi 3.0\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {105, \"Sistem Donasi Yayasan Amanah Ummah\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {106, \"Aplikasi SI-DiA (Sistem Informasi Studi Lanjut)\", \"Hak Cipta\", 25, \"Universitas Telkom\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {107, \"Sistem Booking Yoga Minimalist Studio\", \"Hak Cipta\", 10, \"Minimalist Studio\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {108, \"Sistem Booking pada Foto Studio berbasis PWA\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {109, \"Aplikasi Trans Tuc-Tuc\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {110, \"FotosisAR: Media Pembelajaran Berbasis Augmented Reality pada Materi Fotosintesis untuk Siswa Sekolah Dasar\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {111, \"Aplikasi Petualangan Angka Ajaib\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {112, \"Aplikasi Pinjaman Kita\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {113, \"Aplikasi GMMSales\", \"Hak Cipta\", 2, \"CV Global Mandiri Mobilindo\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"Diterapkan di industri\"},",
+                "        {114, \"DIGITALISASI KATALOG PRODUK DAUR ULANG DAN PENGUATAN BRANDING MELALUI PENGEMBANGAN WEBSITE KOMUNITAS TEMAN PILAH UNTUK MENINGKATKAN AKSESIBILITAS DAN PERLUASAN PASAR PRODUK RAMAH LINGKUNGAN\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {115, \"Aplikasi Web WAREG (Wise Asset for Real Economy & Grocery)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {116, \"Aplikasi Website LOKERIA.ID\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {117, \"APLIKASI UMKM HEALTH PREDICTOR (UHP)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {118, \"Website e-Dasawisma\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {119, \"IMPLEMENTASI TEKNOLOGI VIRTUAL TOUR 360° BERBASIS WEB UNTUK DIGITALISASI WISATA RELIGI MASJID AGUNG KOTA SUKABUMI MENGGUNAKAN DATA CITRA\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {120, \"APLIKASI PRESENSI MOBILE PESANTREN YAYASAN AL-BAHJAH\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {121, \"APLIKASI PPDB PESANTREN YAYASAN AL-BAHJAH\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {122, \"Kms Digital Desa Lebakwangi V.2\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {123, \"ECHO WEBSITE: Platform Evaluasi Pembelajaran untuk Pendamping Siswa Tunanetra\", \"Hak Cipta\", 22, \"Sentra Wyata Guna\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {124, \"Aplikasi Front-End pangandaran-ai\", \"Hak Cipta\", 15, \"Pemerintah Daerah Kabupaten Pangandaran\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {125, \"Website Perancangan Virtual Tour 360 Desa Cimaragas untuk Meningkatkan Awareness Masyarakat Terhadap Potensi Wilayah Cimaragas\", \"Hak Cipta\", 4, \"Desa Cimaragas Kecamatan Pangatikan Garut, Wanaraja, Jawa Barat, Indonesia\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {126, \"APLIKASI EDUKASI : FINQUEST (Financial Quest)\", \"Hak Cipta\", 21, \"SMP TELKOM BANDUNG\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {127, \"SIARA (Sistem Arrafi Cerdas)\", \"Hak Cipta\", 20, \"SMP Ar Rafi’ Drajat Bandung\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {128, \"Pengembangan Pengelolaan Kehadiran Alumni pada Event Pesantren Berbasis Web\", \"Hak Cipta\", 18, \"Pondok Pesantren Al-Quran Al-Falah 2 Nagreg\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {129, \"Sistem Manajemen Bengkel GarasiBMW (SMB-GarasiBMW)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {130, \"Sistem IDAMAN TSL Jawa Barat\", \"Hak Cipta\", 1, \"Balai Besar Konservasi Sumber Daya Alam Jawa Barat (BBKSDA JAWA BARAT)\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {131, \"LogiLearn\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {132, \"ReTide\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {133, \"Pengembangan SIstem Digital Storytelling Berbasis Komunitas sebagai Teknologi Tepat Guna untuk Penguatan Branding Kriya Gerabah Sitiwinangun\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {134, \"website Virtual Tour 360 untuk Digital Teknik Kriya Desa Sitiwinangun\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {135, \"SENTRY : Secure Network Threat Response System\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {136, \"Squad Hub Website FIFA Time Picker\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {137, \"GEOCIMA (Geospasial Cimaragas Mapping Application)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {138, \"Aplikasi LaundryKu\", \"Hak Cipta\", 7, \"Laundry Putri\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {139, \"SiKGN (Sistem Knowledge Graph Novel)\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {140, \"ASPIRA: Aplikasi Aspirasi dan Pengaduan Mahasiswa\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {141, \"MindCare Mobile : Klasifikasi Kesehatan Mental Berbasis AI: Stress, Depresi, dan Kecemasan\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {142, \"SalsaTrack: Sistem Tracking dan Prediksi Keterlambatan Pesanan Berbasis Web\", \"Hak Cipta\", 26, \"Warung Salsabila\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {143, \"SISTEM INFORMASI MANAJEMEN RANTAI PASOK DAN MARKETPLACE TEKSTIL BERBASIS WEB UNTUK OPTIMALISASI OPERASIONAL MITRA ABADI\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {144, \"Website TIMGRAVID V.2\", \"Hak Cipta\", 27, \"Yayasan Sajarah Timbanganten Bandung\", \"Ya\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {145, \"Transport Fraud Detection in Smart Farming: A Hybrid Statistical Method Based on GPS Data Analysi\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {146, \"aplikasi alat bantu pengenalan objek untuk orang buta\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Belum diketahui\", \"Belum diketahui\", \"Sertifikat Selesai\", \"KI lainnya\"},",
+                "        {147, \"JPEG Signature-Based Camera Verifier\", \"Hak Cipta\", 0, \"Belum tercatat\", \"Tidak\", \"Tidak\", \"Sertifikat Selesai\", \"KI lainnya\"}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Jumlah karya",
+            "expression": [
+              "DISTINCTCOUNT(Karya[ID karya])"
+            ],
+            "lineageTag": "90090c35-fcbd-50f5-a726-db3453830432",
+            "formatString": "#,0"
+          },
+          {
+            "name": "KI di industri",
+            "expression": [
+              "CALCULATE([Jumlah karya], KEEPFILTERS(Karya[Penerapan industri] = \"Diterapkan di industri\"))"
+            ],
+            "lineageTag": "bd5e7844-5353-5f08-88d9-a9a8879c4ae4",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Ringkasan KI",
+            "expression": [
+              "FORMAT(COALESCE([Jumlah karya], 0), \"#,0\") & \" karya   ·   \" & FORMAT(COALESCE([KI di industri], 0), \"#,0\") & \" di industri\""
+            ],
+            "lineageTag": "901a8f11-7098-5f1e-ad1a-40183408e305"
+          }
+        ]
+      },
+      {
+        "name": "Kolaborasi",
+        "lineageTag": "f64328c3-4aa1-5ed6-ae63-b5f132f2d2fd",
+        "columns": [
+          {
+            "name": "ID kolaborasi",
+            "dataType": "int64",
+            "sourceColumn": "ID kolaborasi",
+            "summarizeBy": "none",
+            "lineageTag": "b90508fc-5c57-51f8-bcb8-26c1f6020328"
+          },
+          {
+            "name": "ID karya",
+            "dataType": "int64",
+            "sourceColumn": "ID karya",
+            "summarizeBy": "none",
+            "lineageTag": "d44dca83-e295-5177-a7e9-695f170f4b65"
+          },
+          {
+            "name": "Sektor mitra",
+            "dataType": "string",
+            "sourceColumn": "Sektor mitra",
+            "summarizeBy": "none",
+            "lineageTag": "13be1fc8-2568-50f5-97f6-470fff04f95e"
+          },
+          {
+            "name": "Komersialisasi",
+            "dataType": "string",
+            "sourceColumn": "Komersialisasi",
+            "summarizeBy": "none",
+            "lineageTag": "03a349de-21f9-53fa-9df5-130164a38751"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Kolaborasi",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(",
+                "    type table [#\"ID kolaborasi\" = Int64.Type, #\"ID karya\" = Int64.Type, #\"Sektor mitra\" = nullable text, #\"Komersialisasi\" = nullable text],",
+                "    {",
+                "        {1, 9, \"Lainnya\", \"Ya\"},",
+                "        {2, 14, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {3, 34, \"Pemerintahan & Publik\", \"Tidak\"},",
+                "        {4, 37, \"Pendidikan Dasar & Menengah\", \"Ya\"},",
+                "        {5, 42, \"Industri & Manufaktur\", \"Tidak\"},",
+                "        {6, 45, \"Industri & Manufaktur\", \"Ya\"},",
+                "        {7, 55, \"Sosial & Keagamaan\", \"Tidak\"},",
+                "        {8, 58, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {9, 59, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {10, 60, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {11, 61, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {12, 63, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {13, 64, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {14, 65, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {15, 66, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {16, 67, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {17, 70, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {18, 71, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {19, 72, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {20, 84, \"Pendidikan Tinggi\", \"Tidak\"},",
+                "        {21, 85, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {22, 86, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {23, 87, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {24, 88, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {25, 89, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {26, 90, \"Industri & Manufaktur\", \"Tidak\"},",
+                "        {27, 92, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {28, 94, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {29, 95, \"Industri & Manufaktur\", \"Belum diketahui\"},",
+                "        {30, 96, \"UMKM & Masyarakat\", \"Ya\"},",
+                "        {31, 99, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {32, 100, \"Pendidikan Tinggi\", \"Ya\"},",
+                "        {33, 101, \"Pendidikan Tinggi\", \"Tidak\"},",
+                "        {34, 104, \"Pendidikan Tinggi\", \"Tidak\"},",
+                "        {35, 106, \"Pendidikan Tinggi\", \"Tidak\"},",
+                "        {36, 107, \"Lainnya\", \"Tidak\"},",
+                "        {37, 113, \"Industri & Manufaktur\", \"Tidak\"},",
+                "        {38, 123, \"Lainnya\", \"Tidak\"},",
+                "        {39, 124, \"Pemerintahan & Publik\", \"Tidak\"},",
+                "        {40, 126, \"Pendidikan Tinggi\", \"Tidak\"},",
+                "        {41, 127, \"Pendidikan Dasar & Menengah\", \"Tidak\"},",
+                "        {42, 128, \"Sosial & Keagamaan\", \"Tidak\"},",
+                "        {43, 130, \"Pendidikan Dasar & Menengah\", \"Tidak\"},",
+                "        {44, 138, \"UMKM & Masyarakat\", \"Tidak\"},",
+                "        {45, 144, \"Sosial & Keagamaan\", \"Tidak\"}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Kolaborasi industri",
+            "expression": [
+              "CALCULATE(COUNTROWS(Kolaborasi), KEEPFILTERS(Kolaborasi[Sektor mitra] = \"Industri & Manufaktur\"))"
+            ],
+            "lineageTag": "6558b6e1-c33a-5623-aca6-d5ad482776a3",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Kolaborasi komersial",
+            "expression": [
+              "CALCULATE([Kolaborasi industri], KEEPFILTERS(Kolaborasi[Komersialisasi] = \"Ya\"))"
+            ],
+            "lineageTag": "f4f71c89-fd5b-5e5f-92e3-5e3d7b4d56a9",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Ringkasan kolaborasi",
+            "expression": [
+              "FORMAT(COALESCE([Kolaborasi industri], 0), \"#,0\") & \" kolaborasi   ·   \" & FORMAT(COALESCE([Kolaborasi komersial], 0), \"#,0\") & \" komersial\""
+            ],
+            "lineageTag": "df4794f1-c4e3-5242-ab40-c4a72b90d232"
+          }
+        ]
+      },
+      {
+        "name": "Kegiatan",
+        "lineageTag": "ea4b8abf-f62e-55cc-97b0-83b52099fcd6",
+        "columns": [
+          {
+            "name": "Kode",
+            "dataType": "string",
+            "sourceColumn": "Kode",
+            "summarizeBy": "none",
+            "lineageTag": "d65a6053-283a-5a46-bd2e-6639239d3fba"
+          },
+          {
+            "name": "Nama startup",
+            "dataType": "string",
+            "sourceColumn": "Nama startup",
+            "summarizeBy": "none",
+            "lineageTag": "4dbdf2f3-cba6-54e7-be18-15f598460e42"
+          },
+          {
+            "name": "Jenis kegiatan",
+            "dataType": "string",
+            "sourceColumn": "Jenis kegiatan",
+            "summarizeBy": "none",
+            "lineageTag": "36751a3e-504d-53b6-a423-9ee7646daa40"
+          },
+          {
+            "name": "Tahun",
+            "dataType": "string",
+            "sourceColumn": "Tahun",
+            "summarizeBy": "none",
+            "lineageTag": "48149aa5-5024-56b8-aaa9-70c65cbe2850"
+          },
+          {
+            "name": "Hasil kegiatan",
+            "dataType": "string",
+            "sourceColumn": "Hasil kegiatan",
+            "summarizeBy": "none",
+            "lineageTag": "8bdde1f6-c806-5471-a901-d5941253a9da"
+          },
+          {
+            "name": "Pelaksana mahasiswa",
+            "dataType": "int64",
+            "sourceColumn": "Pelaksana mahasiswa",
+            "summarizeBy": "none",
+            "lineageTag": "ecbee8b9-cf2f-5bc2-af26-dd531165e6aa"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Kegiatan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(",
+                "    type table [#\"Kode\" = nullable text, #\"Nama startup\" = nullable text, #\"Jenis kegiatan\" = nullable text, #\"Tahun\" = nullable text, #\"Hasil kegiatan\" = nullable text, #\"Pelaksana mahasiswa\" = Int64.Type],",
+                "    {",
+                "        {\"K-001\", \"Safea Indonesia\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 1},",
+                "        {\"K-002\", \"Jatim Bissa\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 8},",
+                "        {\"K-003\", \"Handai Coffee\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 3},",
+                "        {\"K-004\", \"CoHive\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 4},",
+                "        {\"K-005\", \"KLINIKU\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-006\", \"Tabrizah\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 3},",
+                "        {\"K-007\", \"Berdaya\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 4},",
+                "        {\"K-008\", \"ClickCar\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-009\", \"Matching Freelance\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 2},",
+                "        {\"K-010\", \"FlicknFit\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-011\", \"Atomix\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-012\", \"Farmingo\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-013\", \"PintuCakrawala\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 3},",
+                "        {\"K-014\", \"PoolUp!\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 3},",
+                "        {\"K-015\", \"Kompetisia\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 2},",
+                "        {\"K-016\", \"Nexilium\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 3},",
+                "        {\"K-017\", \"AplikaSekolah\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-018\", \"Starticas\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 1},",
+                "        {\"K-019\", \"Redooceit\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 0},",
+                "        {\"K-020\", \"Nexilium\", \"Program Inkubasi Startup\", \"2025\", \"Terindikasi\", 3},",
+                "        {\"K-021\", \"Adosistering\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-022\", \"DataByte Solution Indonesia\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-023\", \"ADA4Career\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-024\", \"FlicknFit\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-025\", \"TED.Estate\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-026\", \"DIGIN\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-027\", \"Warestock.ai\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-028\", \"CuanTelligent\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-029\", \"BengkelGo\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-030\", \"Ulyn AI\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-031\", \"Kerja Kuy!\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-032\", \"Unova\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-033\", \"PulangSehat\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-034\", \"EDGEYRA\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-035\", \"Akses Belajar\", \"PKM Kewirausahaan\", \"2025\", \"Belum terindikasi\", 0},",
+                "        {\"K-036\", \"Archon\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-037\", \"HozThink!\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-038\", \"Reliv\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-039\", \"Hydrosmart\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-040\", \"Pandai NeuroLearn 2.0\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-041\", \"ThinkSpace\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-042\", \"Visiora\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-043\", \"Zetech\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-044\", \"NextCode\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-045\", \"KitaBelajar\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-046\", \"My School Mate\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-047\", \"Kosnect\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-048\", \"Yugma-IoT\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-049\", \"Diagonal Robotics\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-050\", \"MyMealsKost\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-051\", \"Pathfind\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-052\", \"MedGo\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0},",
+                "        {\"K-053\", \"EduFlow\", \"PKM Kewirausahaan\", \"2026\", \"Belum terindikasi\", 0}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Keterlibatan mahasiswa",
+            "expression": [
+              "SUM(Kegiatan[Pelaksana mahasiswa])"
+            ],
+            "lineageTag": "83d64edd-e601-5453-9e75-d9139f5b5160",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Jumlah kegiatan",
+            "expression": [
+              "COUNTROWS(Kegiatan)"
+            ],
+            "lineageTag": "0726f81c-0a76-539d-b848-9f67acfe7d11",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Seluruh kegiatan terpilih",
+            "expression": [
+              "CALCULATE([Jumlah kegiatan], REMOVEFILTERS(Kegiatan[Hasil kegiatan]))"
+            ],
+            "lineageTag": "d46b31c8-f68b-5b9c-bda1-fc3e73c4dc93",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Kegiatan terindikasi",
+            "expression": [
+              "CALCULATE([Jumlah kegiatan], KEEPFILTERS(Kegiatan[Hasil kegiatan] = \"Terindikasi\"))"
+            ],
+            "lineageTag": "642cfa8d-7f06-553b-af9b-515e2cc91455",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Bagian dari jenis kegiatan",
+            "expression": [
+              "DIVIDE([Jumlah kegiatan], [Seluruh kegiatan terpilih])"
+            ],
+            "lineageTag": "878aa3de-e932-521d-a28e-03a567097754",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "Ringkasan kegiatan",
+            "expression": [
+              "VAR totalKegiatan = [Seluruh kegiatan terpilih]",
+              "VAR terindikasi = COALESCE([Kegiatan terindikasi], 0)",
+              "RETURN IF(ISBLANK(totalKegiatan), \"0 kegiatan\", FORMAT(terindikasi, \"#,0\") & \" dari \" & FORMAT(totalKegiatan, \"#,0\") & \"   ·   \" & FORMAT(DIVIDE(terindikasi, totalKegiatan), \"0.0%\", \"id-ID\"))"
+            ],
+            "lineageTag": "cb432d41-bac3-5268-965c-d43f2ab276f5"
+          }
+        ]
+      },
+      {
+        "name": "Pilihan pendanaan",
+        "lineageTag": "7c3ec60c-3885-55ab-8e11-96edd29a94a3",
+        "columns": [
+          {
+            "name": "Skenario",
+            "dataType": "string",
+            "sourceColumn": "Skenario",
+            "summarizeBy": "none",
+            "lineageTag": "7d728d3a-5d07-5d89-933f-b5e523ddda59"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Pilihan pendanaan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(",
+                "    type table [#\"Skenario\" = nullable text],",
+                "    {",
+                "        {\"Aktual\"},",
+                "        {\"Simulasi\"}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Tim",
+        "lineageTag": "88c4001d-b69f-5b71-bb9f-d8f59292d229",
+        "columns": [
+          {
+            "name": "Kode",
+            "dataType": "string",
+            "sourceColumn": "Kode",
+            "summarizeBy": "none",
+            "lineageTag": "da480dbd-aacb-5344-a05f-e1a7cdbcbce1"
+          },
+          {
+            "name": "Nama tim",
+            "dataType": "string",
+            "sourceColumn": "Nama tim",
+            "summarizeBy": "none",
+            "lineageTag": "79443583-ebd8-5dce-a1f1-dfaef4872da5"
+          },
+          {
+            "name": "Periode",
+            "dataType": "string",
+            "sourceColumn": "Periode",
+            "summarizeBy": "none",
+            "lineageTag": "5c57898e-9e8f-589b-b3a9-719f0e73ce98"
+          },
+          {
+            "name": "Status pendanaan",
+            "dataType": "string",
+            "sourceColumn": "Status pendanaan",
+            "summarizeBy": "none",
+            "lineageTag": "4f2d2fbe-3140-59ed-b711-3b656a993849"
+          },
+          {
+            "name": "Skenario",
+            "dataType": "string",
+            "sourceColumn": "Skenario",
+            "summarizeBy": "none",
+            "lineageTag": "6e3d784f-3220-58e3-bd2f-1bcfdb18ea3c"
+          },
+          {
+            "name": "Keanggotaan",
+            "dataType": "int64",
+            "sourceColumn": "Keanggotaan",
+            "summarizeBy": "none",
+            "lineageTag": "c59a545c-c430-55e8-9870-e42a99bf672e"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Tim",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(",
+                "    type table [#\"Kode\" = nullable text, #\"Nama tim\" = nullable text, #\"Periode\" = nullable text, #\"Status pendanaan\" = nullable text, #\"Skenario\" = nullable text, #\"Keanggotaan\" = Int64.Type],",
+                "    {",
+                "        {\"T-001\", \"AplikaPKL\", \"2025\", \"Belum diketahui\", \"Aktual\", 3},",
+                "        {\"T-002\", \"Berdaya\", \"2025\", \"Belum diketahui\", \"Aktual\", 4},",
+                "        {\"T-003\", \"CoHive\", \"2025\", \"Belum diketahui\", \"Aktual\", 4},",
+                "        {\"T-004\", \"FLICKNFIT\", \"2025\", \"Belum diketahui\", \"Aktual\", 1},",
+                "        {\"T-005\", \"Handai Coffee\", \"2025\", \"Belum diketahui\", \"Aktual\", 3},",
+                "        {\"T-006\", \"Jatim Bissa\", \"2025\", \"Belum diketahui\", \"Aktual\", 8},",
+                "        {\"T-007\", \"Kompetisia\", \"2025\", \"Belum diketahui\", \"Aktual\", 2},",
+                "        {\"T-008\", \"Matching Freelance\", \"2025\", \"Belum diketahui\", \"Aktual\", 2},",
+                "        {\"T-009\", \"Nexilium\", \"2025\", \"Belum diketahui\", \"Aktual\", 3},",
+                "        {\"T-010\", \"PintuCakrawala\", \"2025\", \"Belum diketahui\", \"Aktual\", 3},",
+                "        {\"T-011\", \"PoolUp!\", \"2025\", \"Belum diketahui\", \"Aktual\", 3},",
+                "        {\"T-012\", \"Redooceit\", \"2025\", \"Belum diketahui\", \"Aktual\", 1},",
+                "        {\"T-013\", \"Safea Indonesia\", \"2025\", \"Belum diketahui\", \"Aktual\", 1},",
+                "        {\"T-014\", \"Start Smart\", \"2025\", \"Belum diketahui\", \"Aktual\", 2},",
+                "        {\"T-015\", \"Starticas\", \"2025\", \"Belum diketahui\", \"Aktual\", 1},",
+                "        {\"T-016\", \"Tabrizah\", \"2025\", \"Belum diketahui\", \"Aktual\", 3},",
+                "        {\"S-001\", \"Tim simulasi 01\", \"2025\", \"Didanai\", \"Simulasi\", null},",
+                "        {\"S-002\", \"Tim simulasi 02\", \"2025\", \"Didanai\", \"Simulasi\", null},",
+                "        {\"S-003\", \"Tim simulasi 03\", \"2025\", \"Didanai\", \"Simulasi\", null},",
+                "        {\"S-004\", \"Tim simulasi 04\", \"2025\", \"Didanai\", \"Simulasi\", null},",
+                "        {\"S-005\", \"Tim simulasi 05\", \"2025\", \"Didanai\", \"Simulasi\", null},",
+                "        {\"S-006\", \"Tim simulasi 06\", \"2025\", \"Didanai\", \"Simulasi\", null},",
+                "        {\"S-007\", \"Tim simulasi 07\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-008\", \"Tim simulasi 08\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-009\", \"Tim simulasi 09\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-010\", \"Tim simulasi 10\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-011\", \"Tim simulasi 11\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-012\", \"Tim simulasi 12\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-013\", \"Tim simulasi 13\", \"2025\", \"Tidak didanai\", \"Simulasi\", null},",
+                "        {\"S-014\", \"Tim simulasi 14\", \"2025\", \"Belum diketahui\", \"Simulasi\", null},",
+                "        {\"S-015\", \"Tim simulasi 15\", \"2025\", \"Belum diketahui\", \"Simulasi\", null},",
+                "        {\"S-016\", \"Tim simulasi 16\", \"2025\", \"Belum diketahui\", \"Simulasi\", null}",
+                "    }",
+                ")"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Jumlah tim",
+            "expression": [
+              "VAR pilihan = SELECTEDVALUE('Pilihan pendanaan'[Skenario], \"Aktual\")",
+              "RETURN CALCULATE(DISTINCTCOUNT(Tim[Nama tim]), KEEPFILTERS(Tim[Skenario] = pilihan))"
+            ],
+            "lineageTag": "2b687889-33b6-50db-8fd5-5f6241fe9d1b",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Ringkasan tim",
+            "expression": [
+              "FORMAT(COALESCE([Jumlah tim], 0), \"#,0\") & \" tim   ·   \" & SELECTEDVALUE('Pilihan pendanaan'[Skenario], \"Aktual\")"
+            ],
+            "lineageTag": "4f4c7824-749a-558d-843d-065183201041"
+          }
+        ]
+      },
+      {
+        "name": "Rincian program",
+        "lineageTag": "8ada074c-fe94-52f4-ae8a-e78ea412aab0",
+        "columns": [
+          {
+            "name": "Kode",
+            "dataType": "string",
+            "sourceColumn": "Kode",
+            "summarizeBy": "none",
+            "lineageTag": "bf6b398a-dd9d-5653-ac06-dd5ea2b9b0f2"
+          },
+          {
+            "name": "Startup atau tim",
+            "dataType": "string",
+            "sourceColumn": "Startup atau tim",
+            "summarizeBy": "none",
+            "lineageTag": "00593cb8-9b28-506d-b1a7-822c1268994f"
+          },
+          {
+            "name": "Kelompok",
+            "dataType": "string",
+            "sourceColumn": "Kelompok",
+            "summarizeBy": "none",
+            "lineageTag": "61cd1da5-2164-5fb2-9c91-36a38953c3b2"
+          },
+          {
+            "name": "Periode",
+            "dataType": "string",
+            "sourceColumn": "Periode",
+            "summarizeBy": "none",
+            "lineageTag": "d5b2b7d9-419c-509d-8562-6d914a04c061"
+          },
+          {
+            "name": "Hasil atau status",
+            "dataType": "string",
+            "sourceColumn": "Hasil atau status",
+            "summarizeBy": "none",
+            "lineageTag": "5f8db78b-e5e8-54b0-a417-7985f552716e"
+          },
+          {
+            "name": "Sumber",
+            "dataType": "string",
+            "sourceColumn": "Sumber",
+            "summarizeBy": "none",
+            "lineageTag": "2c1b7471-cf83-596c-a3f6-14ebee496a93"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Rincian program",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    DetailKegiatan = Table.RenameColumns(Kegiatan, {{\"Nama startup\", \"Startup atau tim\"}, {\"Jenis kegiatan\", \"Kelompok\"}, {\"Tahun\", \"Periode\"}, {\"Hasil kegiatan\", \"Hasil atau status\"}}),",
+                "    KegiatanAktual = Table.AddColumn(DetailKegiatan, \"Sumber\", each \"Aktual\", type text),",
+                "    DetailTim = Table.RenameColumns(Tim, {{\"Nama tim\", \"Startup atau tim\"}, {\"Status pendanaan\", \"Hasil atau status\"}, {\"Skenario\", \"Sumber\"}}),",
+                "    TimMenurutPeriode = Table.AddColumn(DetailTim, \"Kelompok\", each \"Tim inkubasi\", type text)",
+                "in",
+                "    Table.Combine({KegiatanAktual, TimMenurutPeriode})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Tampilkan baris",
+            "expression": [
+              "VAR kodeBaris = SELECTEDVALUE('Rincian program'[Kode])",
+              "VAR pilihan = SELECTEDVALUE('Pilihan pendanaan'[Skenario], \"Aktual\")",
+              "VAR fokusKegiatan = ISFILTERED(Kegiatan[Jenis kegiatan]) || ISFILTERED(Kegiatan[Hasil kegiatan])",
+              "VAR fokusTim = ISFILTERED(Tim[Status pendanaan])",
+              "VAR kegiatanCocok = CONTAINS(Kegiatan, Kegiatan[Kode], kodeBaris)",
+              "VAR timCocok = CONTAINS(FILTER(Tim, Tim[Skenario] = pilihan), Tim[Kode], kodeBaris)",
+              "RETURN IF((kegiatanCocok && (fokusKegiatan || NOT(fokusTim))) || (timCocok && (fokusTim || NOT(fokusKegiatan))), 1, 0)"
+            ],
+            "lineageTag": "4c3549c1-2acb-5f11-af8d-5783d7555c04",
+            "formatString": "0"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d0c76041-3a5d-5605-8a50-858d01ce5319",
+        "fromTable": "Karya",
+        "fromColumn": "ID mitra",
+        "toTable": "Mitra",
+        "toColumn": "ID mitra",
+        "crossFilteringBehavior": "oneDirection"
+      },
+      {
+        "name": "cd6e08cc-d5b5-59a5-a295-f06606b1f9b9",
+        "fromTable": "Kolaborasi",
+        "fromColumn": "ID karya",
+        "toTable": "Karya",
+        "toColumn": "ID karya",
+        "crossFilteringBehavior": "oneDirection"
+      }
+    ]
+  }
+}
