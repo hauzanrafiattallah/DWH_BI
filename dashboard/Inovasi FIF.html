@@ -713,47 +713,216 @@
         }
       }
 
-      .partnerTable { margin-top: 14px; width: 100%; }
-      .partnerTable th, .partnerTable td { padding: 7px 8px; }
-      .partnerTable th:first-child, .partnerTable td:first-child { padding-left: 8px; }
-      .partnerTable .numeric { text-align: right; font-variant-numeric: tabular-nums; }
-      .partnerPick { background: none; border: 0; padding: 2px 0; text-align: left; color: var(--blue); font-weight: 600; line-height: 1.3; }
-      .partnerPick:hover, .partnerPick[aria-pressed="true"] { text-decoration: underline; }
-      .partnerTable .sale { display: inline-block; color: #145759; font-weight: 650; }
-      #charts.programLayout { grid-template-columns: 1fr; gap: 15px; }
-      .programBand { display: grid; grid-template-columns: minmax(230px, 30%) minmax(0, 1fr); border: 1px solid var(--line); border-radius: 11px; background: white; overflow: hidden; }
-      .programBand .metric { border: 0; border-radius: 0; display: flex; flex-direction: column; justify-content: center; padding: 22px; }
-      .programBand .metric.dark { background: #174f55; }
-      .programBand .dark .idTag { background: #2d6369; border-color: #5e898c; }
-      .programBand .metricTitle { align-items: flex-start; }
-      .programBand .panel { min-height: 0; border: 0; border-radius: 0; padding: 18px 24px; }
-      .programBand .panel h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
-      .activityBreakdown { display: grid; grid-template-columns: 106px minmax(0,1fr); gap: 18px; align-items: center; margin: 14px 0 0; }
-      .rateRing { width: 100px; height: 100px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(#21747a var(--rate), #dce8e9 0); }
-      .ringCenter { display: grid; place-content: center; width: 74px; height: 74px; background: white; border-radius: 50%; text-align: center; }
-      .ringCenter strong { font-size: 19px; line-height: 1.1; }
-      .ringCenter small { font-size: 10px; color: var(--muted); }
-      .outcomes { width: 100%; }
-      .outcomes th, .outcomes td { padding: 5px 7px; text-align: right; }
-      .outcomes th:first-child, .outcomes td:first-child { text-align: left; padding-left: 7px; }
-      .outcomes th { white-space: normal; }
-      .cohortRows { display: grid; gap: 4px; margin-top: 10px; }
-      .cohortRow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; border-top: 1px solid var(--line); padding: 5px 0; }
-      .statusPick { width: 168px; font-weight: 550; font-size: 13px; text-align: left; display:flex; align-items:center; justify-content:space-between; background:none; border:1px solid transparent; border-radius:4px; padding:5px; }
-      .statusPick:hover,.statusPick[aria-pressed="true"] { background:var(--soft); border-color:var(--line); }
-      .dotGroup { display:flex; flex-wrap:wrap; max-width:100%; }
-      .teamDot { width:24px; height:26px; display:grid; place-items:center; background:transparent; border:0; border-radius:4px; padding:0; }
-      .teamDot::before { content:""; width:13px; height:13px; border:1px solid #77909a; border-radius:50%; background:#bccdd1; }
-      .funded::before { background:#26737a; border-color:#1a595f; }
-      .unfunded::before { background:#e6bb7b; border-color:#9d702d; }
-      .teamDot:hover,.teamDot[aria-pressed="true"] { box-shadow:inset 0 0 0 2px var(--navy); }
+      .partnerTable {
+        margin-top: 14px;
+        width: 100%;
+      }
+      .partnerTable th,
+      .partnerTable td {
+        padding: 7px 8px;
+      }
+      .partnerTable th:first-child,
+      .partnerTable td:first-child {
+        padding-left: 8px;
+      }
+      .partnerTable .numeric {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .partnerPick {
+        background: none;
+        border: 0;
+        padding: 2px 0;
+        text-align: left;
+        color: var(--blue);
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .partnerPick:hover,
+      .partnerPick[aria-pressed="true"] {
+        text-decoration: underline;
+      }
+      .partnerTable .sale {
+        display: inline-block;
+        color: #145759;
+        font-weight: 650;
+      }
+      #charts.programLayout {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+      .programBand {
+        display: grid;
+        grid-template-columns: minmax(230px, 30%) minmax(0, 1fr);
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        background: white;
+        overflow: hidden;
+      }
+      .programBand .metric {
+        border: 0;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 22px;
+      }
+      .programBand .metric.dark {
+        background: #174f55;
+      }
+      .programBand .dark .idTag {
+        background: #2d6369;
+        border-color: #5e898c;
+      }
+      .programBand .metricTitle {
+        align-items: flex-start;
+      }
+      .programBand .panel {
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        padding: 18px 24px;
+      }
+      .programBand .panel h3 {
+        margin: 0;
+        font-size: 17px;
+        letter-spacing: -0.025em;
+      }
+      .activityBreakdown {
+        display: grid;
+        grid-template-columns: 106px minmax(0, 1fr);
+        gap: 18px;
+        align-items: center;
+        margin: 14px 0 0;
+      }
+      .rateRing {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: conic-gradient(#21747a var(--rate), #dce8e9 0);
+      }
+      .ringCenter {
+        display: grid;
+        place-content: center;
+        width: 74px;
+        height: 74px;
+        background: white;
+        border-radius: 50%;
+        text-align: center;
+      }
+      .ringCenter strong {
+        font-size: 19px;
+        line-height: 1.1;
+      }
+      .ringCenter small {
+        font-size: 10px;
+        color: var(--muted);
+      }
+      .outcomes {
+        width: 100%;
+      }
+      .outcomes th,
+      .outcomes td {
+        padding: 5px 7px;
+        text-align: right;
+      }
+      .outcomes th:first-child,
+      .outcomes td:first-child {
+        text-align: left;
+        padding-left: 7px;
+      }
+      .outcomes th {
+        white-space: normal;
+      }
+      .cohortRows {
+        display: grid;
+        gap: 4px;
+        margin-top: 10px;
+      }
+      .cohortRow {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        border-top: 1px solid var(--line);
+        padding: 5px 0;
+      }
+      .statusPick {
+        width: 168px;
+        font-weight: 550;
+        font-size: 13px;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: none;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        padding: 5px;
+      }
+      .statusPick:hover,
+      .statusPick[aria-pressed="true"] {
+        background: var(--soft);
+        border-color: var(--line);
+      }
+      .dotGroup {
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 100%;
+      }
+      .teamDot {
+        width: 24px;
+        height: 26px;
+        display: grid;
+        place-items: center;
+        background: transparent;
+        border: 0;
+        border-radius: 4px;
+        padding: 0;
+      }
+      .teamDot::before {
+        content: "";
+        width: 13px;
+        height: 13px;
+        border: 1px solid #77909a;
+        border-radius: 50%;
+        background: #bccdd1;
+      }
+      .funded::before {
+        background: #26737a;
+        border-color: #1a595f;
+      }
+      .unfunded::before {
+        background: #e6bb7b;
+        border-color: #9d702d;
+      }
+      .teamDot:hover,
+      .teamDot[aria-pressed="true"] {
+        box-shadow: inset 0 0 0 2px var(--navy);
+      }
       @media (max-width: 760px) {
-        .programBand { grid-template-columns: 1fr; }
-        .programBand .panel, .programBand .metric { padding: 15px; }
-        .activityBreakdown { grid-template-columns: 1fr; gap: 10px; }
-        .outcomes { table-layout: fixed; }
-        .outcomes th:first-child { width: 45%; }
-        .partnerTable th { white-space: normal; }
+        .programBand {
+          grid-template-columns: 1fr;
+        }
+        .programBand .panel,
+        .programBand .metric {
+          padding: 15px;
+        }
+        .activityBreakdown {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        .outcomes {
+          table-layout: fixed;
+        }
+        .outcomes th:first-child {
+          width: 45%;
+        }
+        .partnerTable th {
+          white-space: normal;
+        }
       }
     </style>
   </head>
@@ -863,8 +1032,9 @@
         <dt>Sumber dan cara penggunaan</dt>
         <dd>
           Salinan data tertanam berasal dari model Power BI Inovasi FIF. Pilih
-          filter, mitra, jenis kegiatan, batang, atau titik tim untuk menelusuri rincian. Pencarian hanya
-          menyaring isi tabel. Reset filter berlaku pada halaman aktif.
+          filter, mitra, jenis kegiatan, batang, atau titik tim untuk menelusuri
+          rincian. Pencarian hanya menyaring isi tabel. Reset filter berlaku
+          pada halaman aktif.
         </dd>
       </dl>
     </dialog>
@@ -3554,55 +3724,136 @@
 
       // Bandingkan jumlah dan status komersialisasi ketika jumlah kolaborasi antarmitra berimbang.
       function partnerDirectory(collab, selected) {
-        const rows = groups(collab, "partner").map(({label, primary}) => {
-          const statuses = groups(collab.filter(c => c.partner === label), "sale");
-          const summary = statuses.map(item => {
-            const text = item.primary === primary ? item.label : item.label + " (" + item.primary + ")";
-            return item.label === "Ya" ? '<span class="sale">' + esc(text) + '</span>' : esc(text);
-          }).join(", ");
-          return '<tr><td><button class="partnerPick" data-action="partner" data-value="' + esc(label) +
-            '" aria-pressed="' + (selected === label) + '">' + esc(label) + '</button></td><td class="numeric">' +
-            primary + '</td><td>' + summary + '</td></tr>';
+        const rows = groups(collab, "partner").map(({ label, primary }) => {
+          const statuses = groups(
+            collab.filter((c) => c.partner === label),
+            "sale",
+          );
+          const summary = statuses
+            .map((item) => {
+              const text =
+                item.primary === primary
+                  ? item.label
+                  : item.label + " (" + item.primary + ")";
+              return item.label === "Ya"
+                ? '<span class="sale">' + esc(text) + "</span>"
+                : esc(text);
+            })
+            .join(", ");
+          return (
+            '<tr><td><button class="partnerPick" data-action="partner" data-value="' +
+            esc(label) +
+            '" aria-pressed="' +
+            (selected === label) +
+            '">' +
+            esc(label) +
+            '</button></td><td class="numeric">' +
+            primary +
+            "</td><td>" +
+            summary +
+            "</td></tr>"
+          );
         });
-        return '<section class="panel"><h2>Kolaborasi dan komersialisasi per mitra</h2>' +
+        return (
+          '<section class="panel"><h2>Kolaborasi dan komersialisasi per mitra</h2>' +
           '<table class="partnerTable"><thead><tr><th scope="col">Mitra industri</th><th scope="col" class="numeric">Kolaborasi</th>' +
           '<th scope="col">Dikomersialisasikan</th></tr></thead><tbody>' +
-          (rows.join("") || '<tr><td colspan="3" class="empty">Tidak ada kolaborasi industri untuk pilihan ini.</td></tr>') +
-          '</tbody></table><p class="chartNote">Pilih nama mitra untuk melihat judul karya pada tabel rincian.</p></section>';
+          (rows.join("") ||
+            '<tr><td colspan="3" class="empty">Tidak ada kolaborasi industri untuk pilihan ini.</td></tr>') +
+          '</tbody></table><p class="chartNote">Pilih nama mitra untuk melihat judul karya pada tabel rincian.</p></section>'
+        );
       }
 
       // Tampilkan proporsi kegiatan terindikasi dan jumlah penyusunnya per jenis.
       function activityBreakdown(activities, rate, selected) {
-        const rows = groups(activities, "kind", a => a.result === "Terindikasi").map(item =>
-          '<tr><td><button class="partnerPick" data-action="program" data-value="' + esc(item.label) +
-          '" aria-pressed="' + (selected === item.label) + '">' + esc(item.label) +
-          '</button></td><td>' + item.primary + '</td><td>' + item.other + '</td></tr>'
-        ).join("");
-        return '<div class="panel"><h3>Proporsi kegiatan yang terindikasi</h3><div class="activityBreakdown">' +
-          '<div class="rateRing" style="--rate:' + (100 * rate) + '%"><div class="ringCenter"><strong>' +
-          percent.format(rate) + '</strong><small>terindikasi</small></div></div>' +
+        const rows = groups(
+          activities,
+          "kind",
+          (a) => a.result === "Terindikasi",
+        )
+          .map(
+            (item) =>
+              '<tr><td><button class="partnerPick" data-action="program" data-value="' +
+              esc(item.label) +
+              '" aria-pressed="' +
+              (selected === item.label) +
+              '">' +
+              esc(item.label) +
+              "</button></td><td>" +
+              item.primary +
+              "</td><td>" +
+              item.other +
+              "</td></tr>",
+          )
+          .join("");
+        return (
+          '<div class="panel"><h3>Proporsi kegiatan yang terindikasi</h3><div class="activityBreakdown">' +
+          '<div class="rateRing" style="--rate:' +
+          100 * rate +
+          '%"><div class="ringCenter"><strong>' +
+          percent.format(rate) +
+          "</strong><small>terindikasi</small></div></div>" +
           '<table class="outcomes"><thead><tr><th scope="col">Jenis kegiatan</th><th scope="col">Terindikasi</th>' +
-          '<th scope="col">Belum terindikasi</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-          '<p class="chartNote">Indikator dihitung dari kecocokan nama startup dengan daftar inkubasi.</p></div>';
+          '<th scope="col">Belum terindikasi</th></tr></thead><tbody>' +
+          rows +
+          "</tbody></table></div>" +
+          '<p class="chartNote">Indikator dihitung dari kecocokan nama startup dengan daftar inkubasi.</p></div>'
+        );
       }
 
       // Wakili setiap tim dengan satu titik yang membuka nama dan rincian pendanaannya.
       function teamMap(cohort, state) {
-        const rows = unique(cohort.map(t => t.status)).map(status => {
-          const members = cohort.filter(t => t.status === status);
-          const fill = status === "Didanai" ? "funded" : status === "Tidak didanai" ? "unfunded" : "";
-          const dots = members.map(t => {
-            const label = esc(t.name + " · " + status);
-            return '<button class="teamDot ' + fill + '" data-action="team" data-value="' + esc(t.id) +
-              '" aria-label="' + label + '" title="' + label + '" aria-pressed="' + (state.team === t.id) + '"></button>';
-          }).join("");
-          return '<div class="cohortRow"><button class="statusPick" data-action="funding" data-value="' + esc(status) +
-            '" aria-pressed="' + (state.funding === status) + '">' + esc(status) + '<strong>' + members.length +
-            '</strong></button><div class="dotGroup">' + dots + '</div></div>';
-        }).join("");
-        return '<div class="panel"><h3>Tim per status pendanaan</h3><p class="sub">Inkubasi 2025 · ' +
-          (state.mode === "Aktual" ? "Data aktual" : "Simulasi dengan tim fiktif") + '</p><div class="cohortRows">' +
-          rows + '</div><p class="chartNote">Satu titik mewakili satu tim. Pilih titik untuk membuka rincian tim tersebut.</p></div>';
+        const rows = unique(cohort.map((t) => t.status))
+          .map((status) => {
+            const members = cohort.filter((t) => t.status === status);
+            const fill =
+              status === "Didanai"
+                ? "funded"
+                : status === "Tidak didanai"
+                  ? "unfunded"
+                  : "";
+            const dots = members
+              .map((t) => {
+                const label = esc(t.name + " · " + status);
+                return (
+                  '<button class="teamDot ' +
+                  fill +
+                  '" data-action="team" data-value="' +
+                  esc(t.id) +
+                  '" aria-label="' +
+                  label +
+                  '" title="' +
+                  label +
+                  '" aria-pressed="' +
+                  (state.team === t.id) +
+                  '"></button>'
+                );
+              })
+              .join("");
+            return (
+              '<div class="cohortRow"><button class="statusPick" data-action="funding" data-value="' +
+              esc(status) +
+              '" aria-pressed="' +
+              (state.funding === status) +
+              '">' +
+              esc(status) +
+              "<strong>" +
+              members.length +
+              '</strong></button><div class="dotGroup">' +
+              dots +
+              "</div></div>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="panel"><h3>Tim per status pendanaan</h3><p class="sub">Inkubasi 2025 · ' +
+          (state.mode === "Aktual"
+            ? "Data aktual"
+            : "Simulasi dengan tim fiktif") +
+          '</p><div class="cohortRows">' +
+          rows +
+          '</div><p class="chartNote">Satu titik mewakili satu tim. Pilih titik untuk membuka rincian tim tersebut.</p></div>'
+        );
       }
       // Sesuaikan karya dan kolaborasi dengan dua filter halaman inovasi.
       function innovationPage(s) {
@@ -3725,12 +3976,35 @@
               size +
               " keanggotaan</strong> · Status pendanaan belum diketahui";
         el("metrics").replaceChildren();
-        const activityCard = card(3, "Kegiatan bermuara pada startup", hit, "terindikasi",
-          "Dari <strong>" + activities.length + " kegiatan</strong> dalam pilihan", null, true);
-        const teamCard = card(5, "Tim startup menurut pendanaan", teams.length, "tim", teamNote, null, false);
+        const activityCard = card(
+          3,
+          "Kegiatan bermuara pada startup",
+          hit,
+          "terindikasi",
+          "Dari <strong>" +
+            activities.length +
+            " kegiatan</strong> dalam pilihan",
+          null,
+          true,
+        );
+        const teamCard = card(
+          5,
+          "Tim startup menurut pendanaan",
+          teams.length,
+          "tim",
+          teamNote,
+          null,
+          false,
+        );
         el("charts").innerHTML =
-          '<section class="programBand">' + activityCard + activityBreakdown(activities, rate, s.program) + '</section>' +
-          '<section class="programBand">' + teamCard + teamMap(cohort, s) + '</section>';
+          '<section class="programBand">' +
+          activityCard +
+          activityBreakdown(activities, rate, s.program) +
+          "</section>" +
+          '<section class="programBand">' +
+          teamCard +
+          teamMap(cohort, s) +
+          "</section>";
         el("viewSwitch").hidden = false;
         for (const btn of el("viewSwitch").querySelectorAll("button"))
           btn.setAttribute("aria-pressed", String(btn.dataset.view === s.view));
@@ -3743,8 +4017,9 @@
           : s.mode +
             " · Inkubasi 2025 · " +
             (s.funding || "Semua status pendanaan");
-        const detailTeams = teams.filter(t => !s.team || s.team === t.id);
-        if (!activityView && s.team && detailTeams.length) el("context").textContent += " · " + detailTeams[0].name;
+        const detailTeams = teams.filter((t) => !s.team || s.team === t.id);
+        if (!activityView && s.team && detailTeams.length)
+          el("context").textContent += " · " + detailTeams[0].name;
         tableData = activityView
           ? {
               headers: [
@@ -3876,7 +4151,7 @@
         if (["mode", "funding", "team"].includes(key)) s.view = "teams";
         if (key === "mode" || key === "funding") s.team = "";
         if (key === "team" && s.team && s.funding) {
-          const selected = db.teams.find(t => t.id === s.team);
+          const selected = db.teams.find((t) => t.id === s.team);
           if (selected.status !== s.funding) s.funding = "";
         }
         if (key === "mode") s.funding = "";
